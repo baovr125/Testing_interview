@@ -4191,6 +4191,8 @@ pytest --browser firefox     # chạy trên Firefox
 
 ## 8. Situation-Based Questions
 
+### 8.1. Tình huống trong quy trình Testing
+
 #### SI01. Nếu Requirement không rõ ràng, bạn sẽ làm gì?
 
 **Trả lời mẫu:**
@@ -4291,7 +4293,51 @@ Cache: tải lại trang không dùng cache (Ctrl + Shift + R)
 **Điểm cần nhớ:**
 - **DB → API → UI**: chỗ **đầu tiên lệch** là nơi có lỗi.
 
-#### SI08. Nếu Automation Test bị Fail nhưng Manual Test vẫn Pass, bạn xử lý thế nào?
+#### SI08. Nếu được giao Test một chức năng mới nhưng chưa có Test Case, bạn sẽ bắt đầu như thế nào?
+
+**Trả lời mẫu:**
+> Em bắt đầu bằng việc đọc requirement, user story, acceptance criteria và design để hiểu chức năng. Những điểm chưa rõ em hỏi BA, PO hoặc dev. Sau đó em liệt kê các test scenario, áp dụng các kỹ thuật như EP, BVA, Decision Table để viết test case gồm positive, negative, boundary, và xác định cần kiểm tra thêm API hay Database không. Em chuẩn bị test data, nhờ lead hoặc đồng nghiệp review test case, rồi mới thực thi. Nếu thời gian gấp, em có thể kết hợp exploratory testing trong lúc hoàn thiện test case.
+
+**Giải thích:**
+
+```text
+Đọc requirement → Hỏi điểm chưa rõ → Liệt kê scenario
+→ Áp dụng kỹ thuật thiết kế → Viết test case (UI / API / DB)
+→ Chuẩn bị test data → Review → Thực thi
+```
+
+**Điểm cần nhớ:**
+- **Requirement → Scenario → Test Case → Review → Execute.**
+
+#### SI09. Nếu bạn gặp một bug nhưng không reproduce lại được, bạn làm gì?
+
+**Trả lời mẫu:**
+> Em ghi lại ngay tất cả thông tin lúc gặp lỗi: thời điểm, môi trường, tài khoản, dữ liệu, các bước đã làm, screenshot, video và log ở Console, Network nếu có. Sau đó em thử lại với các biến thể khác nhau như dữ liệu khác, trình duyệt khác, thao tác nhanh hoặc chậm, tài khoản có quyền khác. Nếu vẫn không reproduce được, em vẫn log bug kèm tần suất xuất hiện và đầy đủ evidence, hoặc trao đổi trước với dev, nhờ dev kiểm tra log server theo thời điểm đã ghi lại.
+
+**Giải thích:** Thói quen tốt: khi thấy hiện tượng lạ, **chụp/quay màn hình ngay** và ghi lại thời điểm.
+
+**Điểm cần nhớ:**
+- Ghi lại thông tin ngay → Thử biến thể → Log bug kèm **tần suất** (ví dụ 1/10 lần) và **timestamp**.
+
+#### SI10. Nếu một bug bạn bỏ sót bị phát hiện trên Production, bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Em nhận trách nhiệm và không đổ lỗi. Trước tiên em hỗ trợ team xử lý nhanh: reproduce, cung cấp thông tin để dev sửa, retest bản sửa lỗi. Sau đó em phân tích vì sao bị bỏ sót: thiếu test case, khác dữ liệu, khác môi trường, hiểu sai requirement hay thiếu thời gian. Cuối cùng em đưa ra hành động cải thiện như bổ sung test case vào bộ regression, cập nhật checklist và chia sẻ với team để tránh lặp lại.
+
+**Điểm cần nhớ:**
+- **Nhận trách nhiệm** → Hỗ trợ fix → Phân tích nguyên nhân → **Cải thiện** (bổ sung test case, checklist).
+
+#### SI11. Dev báo đã fix bug nhưng bạn retest vẫn thấy lỗi. Bạn làm gì?
+
+**Trả lời mẫu:**
+> Trước tiên em kiểm tra mình đang test trên đúng build có chứa bản fix chưa, và xóa cache trình duyệt. Sau đó em retest đúng các bước trong bug. Nếu vẫn lỗi, em chuyển bug sang Reopen, comment rõ build version, các bước, kèm evidence mới. Nếu lỗi cũ đã hết nhưng phát sinh lỗi khác, em log bug mới và liên kết với bug cũ, thay vì reopen.
+
+**Điểm cần nhớ:**
+- Kiểm tra **đúng build** + xóa cache → Retest → Còn lỗi cũ: **Reopen** / Lỗi mới: **log bug mới** và liên kết.
+
+### 8.2. Tình huống Automation — Wait và xử lý lỗi
+
+#### SI12. Nếu Automation Test bị Fail nhưng Manual Test vẫn Pass, bạn xử lý thế nào?
 
 **Trả lời mẫu:**
 > Em không vội kết luận mà phân tích nguyên nhân. Em đọc thông báo lỗi, stack trace và screenshot lúc fail, rồi xác định thuộc nhóm nào: do script — như locator thay đổi, thiếu wait, test data hết hạn, expected result cũ; do môi trường — như server chậm, phiên bản trình duyệt; hay là bug thật chỉ xuất hiện khi thao tác nhanh. Em chạy lại và debug từng bước để so sánh với các bước manual. Nếu lỗi do script thì em sửa script; nếu là bug thật thì em log bug.
@@ -4307,7 +4353,7 @@ Cache: tải lại trang không dùng cache (Ctrl + Shift + R)
 **Điểm cần nhớ:**
 - **Phân tích trước, kết luận sau.** Không "chạy lại đến khi pass" rồi bỏ qua.
 
-#### SI09. Nếu Automation Script không ổn định (lúc pass lúc fail), bạn tìm nguyên nhân ra sao?
+#### SI13. Nếu Automation Script không ổn định (lúc pass lúc fail), bạn tìm nguyên nhân ra sao?
 
 **Trả lời mẫu:**
 > Script lúc pass lúc fail gọi là flaky test. Em chạy lại nhiều lần để tìm quy luật, xem log và screenshot những lần fail, chạy riêng từng test để kiểm tra test có phụ thuộc nhau không. Các nguyên nhân thường gặp là dùng Thread.sleep hoặc thiếu wait, locator không ổn định, test phụ thuộc dữ liệu của test khác, dữ liệu dùng chung bị thay đổi, môi trường chậm hoặc popup xuất hiện bất ngờ. Cách khắc phục là dùng Explicit Wait theo điều kiện, chọn locator ổn định, mỗi test độc lập và tự chuẩn bị dữ liệu riêng.
@@ -4324,48 +4370,360 @@ Cache: tải lại trang không dùng cache (Ctrl + Shift + R)
 
 **Điểm cần nhớ:**
 - Flaky thường do **wait, locator, phụ thuộc giữa các test, dữ liệu**.
+- Cách xử lý từng lỗi cụ thể: xem SI14–SI27.
 
-#### SI10. Nếu được giao Test một chức năng mới nhưng chưa có Test Case, bạn sẽ bắt đầu như thế nào?
+#### SI14. Script báo `NoSuchElementException` nhưng kiểm tra trên DevTools vẫn thấy element và locator đúng. Bạn xử lý thế nào?
 
 **Trả lời mẫu:**
-> Em bắt đầu bằng việc đọc requirement, user story, acceptance criteria và design để hiểu chức năng. Những điểm chưa rõ em hỏi BA, PO hoặc dev. Sau đó em liệt kê các test scenario, áp dụng các kỹ thuật như EP, BVA, Decision Table để viết test case gồm positive, negative, boundary, và xác định cần kiểm tra thêm API hay Database không. Em chuẩn bị test data, nhờ lead hoặc đồng nghiệp review test case, rồi mới thực thi. Nếu thời gian gấp, em có thể kết hợp exploratory testing trong lúc hoàn thiện test case.
+> Locator đúng mà vẫn không tìm thấy thường là do **thời điểm** hoặc **ngữ cảnh**. Về thời điểm: element chỉ được tạo ra sau khi trang gọi API, nhưng script tìm ngay lập tức nên chưa có — em thay bằng Explicit Wait chờ element hiển thị. Về ngữ cảnh: element nằm trong iframe hoặc ở tab mới thì phải switch vào trước. Em cũng xem screenshot lúc fail để chắc bước trước đó đã thành công, ví dụ đăng nhập thất bại thì trang Dashboard sẽ không bao giờ xuất hiện.
 
 **Giải thích:**
 
-```text
-Đọc requirement → Hỏi điểm chưa rõ → Liệt kê scenario
-→ Áp dụng kỹ thuật thiết kế → Viết test case (UI / API / DB)
-→ Chuẩn bị test data → Review → Thực thi
+| Nguyên nhân | Dấu hiệu | Cách xử lý |
+|---|---|---|
+| Element tải chậm (gọi API, render bằng JavaScript) | Debug từng bước thì pass, chạy liền một mạch thì fail | Explicit Wait `visibilityOfElementLocated` |
+| Element nằm trong `<iframe>` | Trên DevTools, element nằm bên trong thẻ `iframe` | `frameToBeAvailableAndSwitchToIt` |
+| Element ở tab/cửa sổ mới | Click link mở ra tab mới | Chờ đủ số cửa sổ rồi `switchTo().window()` |
+| Bước trước bị lỗi | Screenshot cho thấy vẫn ở trang cũ hoặc có thông báo lỗi | Sửa bước trước hoặc log bug |
+
+**Ví dụ:**
+
+```java
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+// 1. Element xuất hiện sau khi trang gọi API
+WebElement result = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".search-result")));
+
+// 2. Element nằm trong iframe
+wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(By.id("payment-frame")));
+driver.findElement(By.id("card-number")).sendKeys("4111111111111111");
+driver.switchTo().defaultContent();
+
+// 3. Element ở tab mới: chờ đủ 2 cửa sổ rồi mới switch
+wait.until(ExpectedConditions.numberOfWindowsToBe(2));
 ```
 
 **Điểm cần nhớ:**
-- **Requirement → Scenario → Test Case → Review → Execute.**
+- Locator đúng mà không thấy → kiểm tra **thời điểm** (wait) và **ngữ cảnh** (iframe, tab mới).
+- Luôn xem **screenshot lúc fail** trước khi sửa script.
 
-#### SI11. Nếu bạn gặp một bug nhưng không reproduce lại được, bạn làm gì?
-
-**Trả lời mẫu:**
-> Em ghi lại ngay tất cả thông tin lúc gặp lỗi: thời điểm, môi trường, tài khoản, dữ liệu, các bước đã làm, screenshot, video và log ở Console, Network nếu có. Sau đó em thử lại với các biến thể khác nhau như dữ liệu khác, trình duyệt khác, thao tác nhanh hoặc chậm, tài khoản có quyền khác. Nếu vẫn không reproduce được, em vẫn log bug kèm tần suất xuất hiện và đầy đủ evidence, hoặc trao đổi trước với dev, nhờ dev kiểm tra log server theo thời điểm đã ghi lại.
-
-**Giải thích:** Thói quen tốt: khi thấy hiện tượng lạ, **chụp/quay màn hình ngay** và ghi lại thời điểm.
-
-**Điểm cần nhớ:**
-- Ghi lại thông tin ngay → Thử biến thể → Log bug kèm **tần suất** (ví dụ 1/10 lần) và **timestamp**.
-
-#### SI12. Nếu một bug bạn bỏ sót bị phát hiện trên Production, bạn xử lý thế nào?
+#### SI15. Script click nút "Thanh toán" thì báo `ElementClickInterceptedException`. Bạn xử lý thế nào?
 
 **Trả lời mẫu:**
-> Em nhận trách nhiệm và không đổ lỗi. Trước tiên em hỗ trợ team xử lý nhanh: reproduce, cung cấp thông tin để dev sửa, retest bản sửa lỗi. Sau đó em phân tích vì sao bị bỏ sót: thiếu test case, khác dữ liệu, khác môi trường, hiểu sai requirement hay thiếu thời gian. Cuối cùng em đưa ra hành động cải thiện như bổ sung test case vào bộ regression, cập nhật checklist và chia sẻ với team để tránh lặp lại.
+> Lỗi này nghĩa là element đã có trên trang nhưng đang bị một phần tử khác che, nên cú click rơi vào phần tử kia. Em đọc thông báo lỗi — Selenium ghi rõ phần tử nào sẽ nhận click, thường là lớp loading, popup, banner cookie hoặc header cố định. Nếu là loading, em chờ loading biến mất rồi chờ nút có thể click. Nếu là popup hay banner, em đóng nó trước. Nếu nút bị header che, em cuộn nút vào giữa màn hình. Em chỉ dùng JavaScript click khi thật cần, vì cách này bỏ qua hành vi thật của người dùng và có thể che mất bug.
+
+**Giải thích:** Thông báo lỗi thường có dạng:
+
+```text
+element click intercepted: Element <button id="pay-btn"> is not clickable at point (640, 520).
+Other element would receive the click: <div class="loading-overlay">
+```
+
+Phần `Other element would receive the click` cho biết phần tử nào đang che. Lưu ý: `elementToBeClickable` chỉ kiểm tra element **hiển thị** và **enabled**, không kiểm tra có bị che hay không — vì vậy phải chờ lớp loading biến mất trước.
+
+**Ví dụ:**
+
+```java
+// Chờ lớp loading biến mất, rồi chờ nút có thể click
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".loading-overlay")));
+wait.until(ExpectedConditions.elementToBeClickable(By.id("pay-btn"))).click();
+
+// Nút bị header cố định che: cuộn nút vào giữa màn hình rồi click
+WebElement payButton = driver.findElement(By.id("pay-btn"));
+((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", payButton);
+wait.until(ExpectedConditions.elementToBeClickable(payButton)).click();
+```
 
 **Điểm cần nhớ:**
-- **Nhận trách nhiệm** → Hỗ trợ fix → Phân tích nguyên nhân → **Cải thiện** (bổ sung test case, checklist).
+- Đọc phần **"Other element would receive the click"** để biết thứ đang che.
+- Chờ loading **biến mất** → chờ nút **clickable** → click. JavaScript click là phương án cuối cùng.
 
-#### SI13. Dev báo đã fix bug nhưng bạn retest vẫn thấy lỗi. Bạn làm gì?
+#### SI16. Script báo `ElementNotInteractableException` khi nhập liệu hoặc click. Bạn xử lý thế nào?
 
 **Trả lời mẫu:**
-> Trước tiên em kiểm tra mình đang test trên đúng build có chứa bản fix chưa, và xóa cache trình duyệt. Sau đó em retest đúng các bước trong bug. Nếu vẫn lỗi, em chuyển bug sang Reopen, comment rõ build version, các bước, kèm evidence mới. Nếu lỗi cũ đã hết nhưng phát sinh lỗi khác, em log bug mới và liên kết với bug cũ, thay vì reopen.
+> Lỗi này nghĩa là Selenium tìm thấy element trong DOM nhưng không thao tác được, vì element đang bị ẩn, chưa hiển thị hoặc bị khóa. Em kiểm tra ba khả năng. Thứ nhất, locator khớp nhiều element và phần tử đầu tiên là bản bị ẩn — ví dụ trang có cả menu cho desktop và menu cho mobile — em sửa locator để chỉ khớp element đang hiển thị. Thứ hai, element nằm trong menu hoặc dropdown chưa mở — em thao tác mở menu trước. Thứ ba, element chỉ hiện ra hoặc được enable sau một bước khác — em dùng Explicit Wait chờ element visible hoặc clickable.
+
+**Ví dụ:**
+
+```java
+// Kiểm tra locator đang khớp bao nhiêu element và element nào đang hiển thị
+List<WebElement> buttons = driver.findElements(By.cssSelector(".btn-logout"));
+System.out.println("Số element khớp: " + buttons.size());
+for (WebElement button : buttons) {
+    System.out.println(button.isDisplayed());
+}
+
+// Mở menu tài khoản trước, rồi chờ nút Logout trong menu hiển thị
+driver.findElement(By.id("account-menu")).click();
+wait.until(ExpectedConditions.visibilityOfElementLocated(
+        By.cssSelector("#account-dropdown .btn-logout"))).click();
+```
 
 **Điểm cần nhớ:**
-- Kiểm tra **đúng build** + xóa cache → Retest → Còn lỗi cũ: **Reopen** / Lỗi mới: **log bug mới** và liên kết.
+- **Presence** (có trong DOM) ≠ **visibility** (đang hiển thị) ≠ **clickable** (hiển thị + enabled).
+- Locator khớp **nhiều element** là nguyên nhân hay gặp → kiểm tra bằng `findElements(...).size()` hoặc DevTools.
+
+#### SI17. Script báo `StaleElementReferenceException` sau khi tìm kiếm hoặc lọc dữ liệu. Nguyên nhân và cách xử lý?
+
+**Trả lời mẫu:**
+> Lỗi này xảy ra khi script giữ tham chiếu tới một element cũ, nhưng trang đã tải lại hoặc vẽ lại phần đó, nên element cũ không còn gắn với DOM. Ví dụ em lấy dòng đầu tiên của bảng, sau đó bấm tìm kiếm, bảng được tải lại và dòng cũ trở thành "stale". Cách xử lý là tìm lại element sau mỗi thao tác làm thay đổi trang và không giữ WebElement quá lâu — trong Page Object em lưu `By` locator thay vì WebElement. Khi cần, em chờ element cũ biến mất bằng `stalenessOf` rồi mới tìm element mới.
+
+**Ví dụ:**
+
+```java
+WebElement firstRow = driver.findElement(By.cssSelector("#result-table tbody tr"));
+
+driver.findElement(By.id("keyword")).sendKeys("Phone");
+driver.findElement(By.id("search-btn")).click();
+
+// Bảng được tải lại → firstRow cũ đã "stale"
+wait.until(ExpectedConditions.stalenessOf(firstRow));
+
+// Tìm lại element mới rồi mới kiểm tra
+WebElement newFirstRow = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#result-table tbody tr")));
+Assert.assertTrue(newFirstRow.getText().contains("Phone"));
+```
+
+**Điểm cần nhớ:**
+- Trang hoặc bảng **tải lại** → element cũ **stale** → **tìm lại** element.
+- Page Object nên lưu **`By` locator** và tìm element tại thời điểm thao tác.
+
+#### SI18. Explicit Wait báo `TimeoutException`. Bạn điều tra nguyên nhân như thế nào?
+
+**Trả lời mẫu:**
+> Trước tiên em đọc thông báo lỗi để biết đang chờ điều kiện gì, với locator nào. Sau đó em xem screenshot lúc fail để biết trang đang ở trạng thái nào: vẫn đang loading, đang hiện popup lỗi hay đã sang trang khác. Em kiểm tra locator trên DevTools và xem điều kiện chờ có phù hợp không — ví dụ element có trong DOM nhưng bị ẩn thì chờ `visibility` sẽ không bao giờ đạt. Em thao tác tay để xem thực tế mất bao lâu. Nếu môi trường chậm một cách hợp lý thì tăng timeout vừa phải qua file cấu hình; nếu element không bao giờ xuất hiện thì có thể là bug — em reproduce bằng tay rồi log bug. Em không tăng timeout một cách mù quáng.
+
+**Giải thích:** Thông báo lỗi thường có dạng:
+
+```text
+Expected condition failed: waiting for visibility of element located by By.id: welcome
+(tried for 10 second(s) with 500 milliseconds interval)
+```
+
+→ Điều kiện: **visibility** · Locator: **`By.id: welcome`** · Thời gian chờ: **10 giây**.
+
+**Ví dụ:** Tự động chụp màn hình khi test fail (TestNG) để có bằng chứng phân tích:
+
+```java
+@AfterMethod
+public void tearDown(ITestResult result) throws IOException {
+    try {
+        if (result.getStatus() == ITestResult.FAILURE) {
+            File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+            Path target = Paths.get("screenshots", result.getName() + ".png");
+            Files.createDirectories(target.getParent());
+            Files.copy(screenshot.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
+        }
+    } finally {
+        driver.quit();
+    }
+}
+```
+
+**Điểm cần nhớ:**
+- Đọc lỗi: **chờ điều kiện gì – locator nào – bao lâu**.
+- Screenshot lúc fail + thao tác tay → quyết định **sửa script**, **chỉnh timeout** hay **log bug**.
+
+#### SI19. Sau khi áp mã giảm giá, script đọc tổng tiền ngay thì lúc đúng lúc sai. Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Nguyên nhân là tổng tiền được cập nhật bất đồng bộ: sau khi bấm áp mã, trang gọi API rồi mới cập nhật số tiền, nên nếu script đọc ngay thì có lúc đọc phải giá trị cũ. Element tổng tiền lúc nào cũng hiển thị, nên chờ `visibility` không giải quyết được — em phải chờ đúng điều kiện là **text đã đổi** thành giá trị mong đợi, hoặc chờ biểu tượng loading biến mất rồi mới đọc. Em không dùng Thread.sleep vì không biết API trả về sau bao lâu.
+
+**Ví dụ:**
+
+```java
+driver.findElement(By.id("coupon")).sendKeys("SALE10");
+driver.findElement(By.id("apply-coupon")).click();
+
+// Cách 1: chờ text bằng đúng giá trị mong đợi
+wait.until(ExpectedConditions.textToBe(By.id("total"), "900.000đ"));
+
+// Cách 2: chờ loading biến mất rồi mới đọc và so sánh
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".total-loading")));
+Assert.assertEquals(driver.findElement(By.id("total")).getText(), "900.000đ");
+```
+
+Với Playwright, `expect(page.locator("#total")).to_have_text("900.000đ")` tự thử lại cho đến khi đúng hoặc hết thời gian chờ.
+
+**Điểm cần nhớ:**
+- Element **luôn hiển thị** nhưng **nội dung thay đổi** → chờ **text/giá trị**, không chờ visibility.
+- Không dùng Thread.sleep cho dữ liệu chờ API.
+
+#### SI20. Dropdown "Thành phố" chỉ có dữ liệu sau khi chọn "Quốc gia", hoặc danh sách sản phẩm tải thêm khi cuộn trang. Bạn viết script chờ như thế nào?
+
+**Trả lời mẫu:**
+> Cả hai trường hợp đều là dữ liệu được tải động bằng API sau một thao tác, nên em chờ theo **số lượng dữ liệu**. Với dropdown phụ thuộc, sau khi chọn Quốc gia, em chờ đến khi dropdown Thành phố có nhiều hơn một option — option đầu tiên thường là "-- Chọn --" — rồi mới chọn. Với danh sách tải thêm khi cuộn, em ghi lại số sản phẩm hiện tại, cuộn xuống cuối trang, rồi chờ đến khi số sản phẩm lớn hơn số cũ.
+
+**Ví dụ:**
+
+```java
+// Dropdown phụ thuộc
+new Select(driver.findElement(By.id("country"))).selectByVisibleText("Vietnam");
+wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.cssSelector("#city option"), 1));
+new Select(driver.findElement(By.id("city"))).selectByVisibleText("Nha Trang");
+
+// Danh sách tải thêm khi cuộn (lazy loading)
+By productItem = By.cssSelector(".product-item");
+int before = driver.findElements(productItem).size();
+((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(productItem, before));
+```
+
+**Điểm cần nhớ:**
+- Dữ liệu tải động sau một thao tác → chờ theo **số lượng** (`numberOfElementsToBeMoreThan`).
+- Lazy loading: **đếm trước → cuộn → chờ số lượng tăng**.
+
+#### SI21. Thông báo (toast) "Lưu thành công" chỉ hiện khoảng 2 giây rồi biến mất. Bạn verify bằng automation thế nào?
+
+**Trả lời mẫu:**
+> Toast xuất hiện rất ngắn nên em không đặt Thread.sleep trước bước kiểm tra, vì lúc đó toast có thể đã biến mất. Ngay sau khi bấm Lưu, em dùng Explicit Wait chờ toast hiển thị, đọc text và so sánh với kết quả mong đợi. Nếu requirement yêu cầu toast tự ẩn, em kiểm tra thêm bằng cách chờ toast biến mất. Ngoài ra toast chỉ là thông báo trên giao diện, nên với chức năng quan trọng em verify thêm dữ liệu thực sự đã được lưu, ví dụ tải lại trang hoặc kiểm tra database.
+
+**Ví dụ:**
+
+```java
+driver.findElement(By.id("save-btn")).click();
+
+// Đọc toast ngay khi xuất hiện — không sleep trước bước này
+WebElement toast = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast-message")));
+Assert.assertEquals(toast.getText(), "Lưu thành công");
+
+// Nếu requirement yêu cầu: toast phải tự ẩn
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".toast-message")));
+```
+
+**Điểm cần nhớ:**
+- Toast hiện ngắn → **chờ hiển thị và đọc ngay**, không sleep.
+- Toast "thành công" chưa chắc dữ liệu đã lưu → **verify thêm dữ liệu**.
+
+#### SI22. Bạn cần kiểm tra một element đã biến mất hoặc không tồn tại, nhưng script chạy rất chậm hoặc bị lỗi. Vì sao và xử lý thế nào?
+
+**Trả lời mẫu:**
+> Có hai lỗi hay gặp. Thứ nhất, dùng `findElement(...).isDisplayed()` cho element không tồn tại sẽ ném NoSuchElementException thay vì trả về false. Thứ hai, nếu đã đặt Implicit Wait, ví dụ 10 giây, thì khi element không có trên trang, `findElements` và điều kiện chờ "biến mất" đều phải chờ hết 10 giây, làm test rất chậm. Đây cũng là lý do không nên trộn Implicit Wait với Explicit Wait — thời gian chờ thực tế trở nên khó đoán. Cách em làm: để Implicit Wait bằng 0, chỉ dùng Explicit Wait, và dùng `invisibilityOfElementLocated` để kiểm tra element đã biến mất hoặc không còn tồn tại.
+
+**Ví dụ:**
+
+```java
+// Chỉ dùng Explicit Wait: tắt Implicit Wait
+driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+
+// Sau khi đóng popup: popup phải biến mất
+// (trả về true khi element bị ẩn hoặc không còn trong DOM)
+driver.findElement(By.cssSelector(".modal .btn-close")).click();
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".modal")));
+
+// Kiểm tra thông báo lỗi KHÔNG xuất hiện
+Assert.assertTrue(driver.findElements(By.id("error-message")).isEmpty());
+```
+
+**Điểm cần nhớ:**
+- Kiểm tra **biến mất**: `invisibilityOfElementLocated`. Kiểm tra **không tồn tại**: `findElements(...).isEmpty()`.
+- **Không trộn** Implicit + Explicit Wait → thời gian chờ khó đoán, test chậm.
+
+### 8.3. Tình huống Automation — Locator, dữ liệu và môi trường
+
+#### SI23. Test đăng ký chạy lần đầu thì pass, chạy lần hai thì fail; hoặc test chạy riêng thì pass nhưng chạy cả suite thì fail. Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Đây là vấn đề về **dữ liệu test** và **sự phụ thuộc giữa các test**. Lần chạy thứ hai fail vì email đã được đăng ký ở lần chạy trước — em sinh dữ liệu không trùng cho mỗi lần chạy, ví dụ email có gắn timestamp. Test chạy riêng thì pass nhưng chạy cả suite lại fail thường do test đó dùng dữ liệu hoặc trạng thái mà test khác tạo ra hay làm thay đổi — em sửa để mỗi test tự chuẩn bị dữ liệu của mình ở phần setup, dọn dẹp ở teardown khi cần, mở trình duyệt mới cho mỗi test và không phụ thuộc vào thứ tự chạy.
+
+**Ví dụ:**
+
+```java
+// Email không trùng cho mỗi lần chạy
+String email = "auto_" + System.currentTimeMillis() + "@test.com";
+registerPage.register("Auto Tester", email, "Abc@1234");
+
+// Mỗi test có trình duyệt và dữ liệu riêng
+@BeforeMethod
+public void setUp() {
+    driver = new ChromeDriver();   // phiên mới, không dính cookie/session của test trước
+    // chuẩn bị dữ liệu riêng cho test này (qua UI, API hoặc SQL trên môi trường test)
+}
+```
+
+**Điểm cần nhớ:**
+- Mỗi test **độc lập**: tự tạo dữ liệu, không dựa vào thứ tự chạy hay kết quả của test khác.
+- Dữ liệu có ràng buộc **unique** (email, username) → sinh giá trị mới cho mỗi lần chạy.
+
+#### SI24. Sau khi có build mới, hàng loạt test cùng fail vì không tìm thấy một element; hoặc locator dùng id thay đổi mỗi lần tải trang. Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Khi nhiều test cùng fail ở một element sau build mới, em kiểm tra thay đổi giao diện đó có phải thay đổi chủ đích theo requirement không. Nếu đúng là chủ đích, em chỉ cần cập nhật locator trong Page Object — nhờ POM nên chỉ phải sửa một chỗ. Nếu là thay đổi ngoài ý muốn thì có thể là bug, em báo cho dev. Với id động như `input-8472` thay đổi mỗi lần tải trang, em không dùng id đó mà chọn thuộc tính ổn định khác như `name`, `data-testid`, hoặc XPath dựa vào nhãn hiển thị; nếu cần em đề nghị dev thêm `data-testid` cho các element quan trọng.
+
+**Ví dụ:**
+
+```html
+<label for="input-8472">Email</label>
+<input id="input-8472" name="email" type="text">
+```
+
+```java
+By emailById      = By.id("input-8472");                       // KHÔNG nên: id đổi mỗi lần tải trang
+By emailByName    = By.name("email");                          // thuộc tính ổn định
+By emailByTestId  = By.cssSelector("[data-testid='email-input']");   // nếu dev thêm data-testid
+By emailByLabel   = By.xpath("//label[text()='Email']/following-sibling::input");
+```
+
+**Điểm cần nhớ:**
+- Nhiều test fail cùng chỗ → xác nhận **thay đổi chủ đích hay bug** → sửa locator **một chỗ** trong Page Object.
+- Tránh id động; ưu tiên `name`, `data-testid` hoặc locator dựa vào nhãn.
+
+#### SI25. Test chạy trên máy bạn thì pass, nhưng chạy ở chế độ headless hoặc trên máy khác/CI thì fail. Bạn tìm nguyên nhân thế nào?
+
+**Trả lời mẫu:**
+> Em so sánh khác biệt giữa hai môi trường. Hay gặp nhất là kích thước cửa sổ: khi chạy headless, cửa sổ mặc định thường nhỏ hơn màn hình thật, giao diện chuyển sang dạng responsive, menu bị gom vào nút ☰ nên element bị ẩn. Thứ hai là tốc độ: máy CI thường chậm hơn nên những chỗ thiếu wait sẽ lộ ra. Ngoài ra có thể do phiên bản trình duyệt, dữ liệu hoặc cấu hình môi trường khác nhau. Cách làm của em: đặt kích thước cửa sổ cố định, dùng Explicit Wait đầy đủ, chụp screenshot khi fail để xem giao diện lúc đó, và chạy thử headless trên máy mình để tái hiện lỗi.
+
+**Ví dụ:**
+
+```java
+ChromeOptions options = new ChromeOptions();
+options.addArguments("--headless=new");
+options.addArguments("--window-size=1920,1080");   // cố định kích thước cửa sổ
+WebDriver driver = new ChromeDriver(options);
+```
+
+**Điểm cần nhớ:**
+- Khác biệt hay gặp: **kích thước cửa sổ, tốc độ, phiên bản trình duyệt, dữ liệu**.
+- Cố định window size + Explicit Wait + screenshot khi fail.
+
+#### SI26. Chức năng cần automation có CAPTCHA hoặc mã OTP gửi qua SMS/email. Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> CAPTCHA được thiết kế để chặn máy tự động, nên em không tìm cách vượt qua nó. Em trao đổi với dev hoặc lead để có giải pháp riêng cho môi trường test, ví dụ tắt CAPTCHA bằng cấu hình, dùng tài khoản test có OTP cố định, hoặc lấy OTP qua API hay database của môi trường test. Nếu không có giải pháp nào, em giữ bước CAPTCHA/OTP là test manual và automation các bước còn lại.
+
+**Ví dụ:** Trên môi trường test, CAPTCHA được tắt bằng cấu hình; tài khoản `autotest01` luôn nhận OTP cố định để script đăng nhập được.
+
+**Điểm cần nhớ:**
+- Không "phá" CAPTCHA → đề nghị **cấu hình riêng cho môi trường test**.
+- Không có giải pháp → **manual** cho bước đó, automation phần còn lại.
+
+#### SI27. Script Playwright báo "strict mode violation", hoặc vẫn bị Timeout dù Playwright có auto-wait. Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> "Strict mode violation" nghĩa là locator khớp nhiều hơn một element nên Playwright không biết thao tác với cái nào — em làm locator cụ thể hơn, ví dụ dùng `get_by_role` kèm tên, hoặc giới hạn trong một vùng cha như một dòng của bảng. Còn Timeout khi đã có auto-wait nghĩa là element không đạt điều kiện để thao tác trong thời gian chờ: không hiển thị, bị disable hoặc bị phần tử khác che. Em đọc phần call log trong thông báo lỗi — Playwright ghi rõ đang chờ điều kiện nào và phần tử nào đang chặn — rồi xử lý đúng nguyên nhân. Em tránh dùng `force=True` hay `wait_for_timeout`, vì chúng che mất vấn đề thật.
+
+**Ví dụ:**
+
+```python
+# Lỗi: trang có nhiều nút "Delete" → strict mode violation
+page.get_by_role("button", name="Delete").click()
+
+# Sửa: giới hạn trong đúng dòng của sản phẩm "Phone X"
+row = page.get_by_role("row").filter(has_text="Phone X")
+row.get_by_role("button", name="Delete").click()
+
+# Call log: "<div class="cookie-banner"> intercepts pointer events"
+# → banner đang che nút, phải đóng banner trước
+page.get_by_role("button", name="Đồng ý").click()
+page.get_by_role("button", name="Thanh toán").click()
+```
+
+**Điểm cần nhớ:**
+- Strict mode → locator **cụ thể hơn** (role + name, lọc theo vùng cha).
+- Timeout dù có auto-wait → đọc **call log** để biết điều kiện nào chưa đạt; tránh `force=True`, `wait_for_timeout`.
 
 ---
 
@@ -4735,6 +5093,24 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 | Script flaky | Wait, locator, phụ thuộc giữa test, dữ liệu dùng chung |
 | Chức năng mới chưa có TC | Requirement → hỏi → scenario → test case → review → execute |
 
+### 10.10. Lỗi Automation thường gặp
+
+| Lỗi / hiện tượng | Nguyên nhân thường gặp | Cách xử lý | Mã |
+|---|---|---|---|
+| `NoSuchElementException` | Element tải chậm, nằm trong iframe/tab mới, bước trước bị lỗi | Explicit Wait, switch frame/window, xem screenshot | SI14 |
+| `ElementClickInterceptedException` | Loading, popup, banner, header cố định che element | Chờ loading biến mất → `elementToBeClickable`; đóng popup; cuộn element | SI15 |
+| `ElementNotInteractableException` | Element bị ẩn/disable, locator khớp bản ẩn, menu chưa mở | Locator chỉ khớp element hiển thị; mở menu; chờ visible/clickable | SI16 |
+| `StaleElementReferenceException` | Trang/bảng tải lại sau khi đã lấy element | Tìm lại element; Page Object lưu `By`; `stalenessOf` | SI17 |
+| `TimeoutException` | Locator sai, điều kiện chờ không phù hợp, môi trường chậm, bug | Đọc lỗi + screenshot; kiểm tra locator/điều kiện; chỉnh timeout hợp lý hoặc log bug | SI18 |
+| Đọc phải giá trị cũ | Text cập nhật bất đồng bộ sau thao tác | `textToBe`, chờ loading biến mất | SI19 |
+| Dữ liệu tải động | Dropdown phụ thuộc, lazy loading khi cuộn | `numberOfElementsToBeMoreThan` | SI20 |
+| Toast biến mất trước khi kiểm tra | Đọc quá muộn (do sleep) | Chờ hiển thị và đọc ngay | SI21 |
+| Kiểm tra "biến mất" rất chậm | Trộn Implicit + Explicit Wait | Implicit = 0, `invisibilityOfElementLocated` | SI22 |
+| Lần 2 fail / chạy cả suite fail | Dữ liệu trùng, test phụ thuộc nhau | Dữ liệu unique, test độc lập | SI23 |
+| Nhiều test fail cùng một element | UI thay đổi, id động | Xác nhận thay đổi; sửa locator trong Page Object | SI24 |
+| Pass trên máy, fail headless/CI | Kích thước cửa sổ, tốc độ, phiên bản trình duyệt | Cố định window size, Explicit Wait, screenshot | SI25 |
+| Playwright strict mode / Timeout | Locator khớp nhiều element; element bị che/ẩn | Locator cụ thể hơn; đọc call log | SI27 |
+
 ---
 
 ## 11. Mock Audit
@@ -4905,7 +5281,7 @@ Không tự đoán → đọc lại tài liệu liên quan → ghi câu hỏi c�
 **28. UI/API/DB không khớp** *(SI07)*
 Đi theo luồng dữ liệu: DB (đúng với input và rule?) → API (khớp DB?) → UI (khớp API?). Chỗ đầu tiên lệch là nơi có lỗi. Kiểm tra thêm môi trường, cache, múi giờ.
 
-**29. Automation fail, manual pass** *(SI08)*
+**29. Automation fail, manual pass** *(SI12)*
 Đọc lỗi, stack trace, screenshot → phân loại: script (locator, wait, data, expected cũ) / môi trường / bug thật khi thao tác nhanh → debug từng bước → sửa script hoặc log bug. Không chạy lại đến khi pass rồi bỏ qua.
 
 **30. Thiếu thời gian** *(SI04)*
@@ -4938,6 +5314,7 @@ Năm đầu: vững manual, API, SQL, nghiệp vụ dự án; hoàn thành Selen
 | Automation | Automation là gì, nên/không nên automation, có thay thế manual không | AT01, AT04–AT07 |
 | Selenium | Locator, cách chọn locator, findElement/findElements, thao tác cơ bản, các loại Wait | SE04, SE08–SE10, SE16–SE21 |
 | Tình huống | Requirement không rõ, dev không đồng ý, bug trước release, thiếu thời gian, UI/API/DB lệch | SI01–SI04, SI07 |
+| Tình huống Automation | Automation fail nhưng manual pass, flaky, element chưa tải kịp (Wait), click bị che, StaleElement | SI12–SI15, SI17 |
 | Kinh nghiệm | Công việc trong dự án, công việc hằng ngày, test case, bug report, Postman, SQL, Automation đang học, Playwright trong graduation project, điểm mạnh/yếu | EX01–EX11 |
 
 ### Priority 2 — Should Know (nên nắm)
@@ -4952,7 +5329,7 @@ Năm đầu: vững manual, API, SQL, nghiệp vụ dự án; hoàn thành Selen
 | Selenium | WebDriver hoạt động thế nào, Browser Driver, CSS/XPath, Dropdown, Checkbox/Radio, Alert, iframe, Window/Tab, script hoàn chỉnh | SE01–SE03, SE05–SE07, SE11–SE15, SE22 |
 | Framework | Framework là gì, POM, tách Page/Test, Assertion, TestNG | SE23–SE25, SE27–SE28 |
 | Playwright | Playwright là gì, khác Selenium, Browser/Context/Page, Locator, thao tác, Auto-wait, Assertion | PW01–PW08 |
-| Tình huống | Các tình huống còn lại | SI05–SI06, SI08–SI13 |
+| Tình huống | Các tình huống còn lại | SI05–SI06, SI08–SI11, SI16, SI18–SI27 |
 | Định hướng | Khó khăn, deadline, 2–3 năm, vì sao dự án, vì sao automation, câu hỏi cho interviewer | EX12–EX17 |
 
 ### Priority 3 — Nice to Know (bổ sung nếu còn thời gian)
