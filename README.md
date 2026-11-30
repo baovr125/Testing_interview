@@ -1,6 +1,6 @@
 # Testing Interview — Ôn tập Audit Full Stack Tester
 
-Web ôn tập Audit/Interview vị trí **Fresher Full Stack Tester**: Self Introduction, Testing Fundamentals, SQL, API Testing, Automation, Selenium, Playwright, câu hỏi tình huống và Mock Audit.
+Web ôn tập Audit/Interview vị trí **Fresher Full Stack Tester**, sắp xếp theo phiếu Interview Evaluation: Self Introduction & English, Software Testing Foundation, Java & OOP, TestNG, SQL (PostgreSQL), AI for Tester, Web Automation (Selenium & POM), API Testing (cURL, Hoppscotch, JMeter), Git, câu hỏi tình huống, Soft Skills và Mock Audit.
 
 **Xem web:** https://baovr125.github.io/Testing_interview/
 

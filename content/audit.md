@@ -3,18 +3,21 @@
 ## Mục lục
 
 1. [Self Introduction — English](#1-self-introduction--english)
-2. [Testing Fundamentals](#2-testing-fundamentals)
-3. [SQL Basic](#3-sql-basic)
-4. [API Testing Basic](#4-api-testing-basic)
-5. [Automation Testing Basic](#5-automation-testing-basic)
-6. [Selenium Basic](#6-selenium-basic)
-7. [Playwright Basic](#7-playwright-basic)
-8. [Situation-Based Questions](#8-situation-based-questions)
-9. [Experience & Career Questions](#9-experience--career-questions)
-10. [Quick Review](#10-quick-review)
-11. [Mock Audit](#11-mock-audit)
-12. [Mock Audit Answer Key](#12-mock-audit-answer-key)
-13. [Study Priority](#13-study-priority)
+2. [Software Testing Foundation](#2-software-testing-foundation)
+3. [Java cơ bản & OOP](#3-java-cơ-bản--oop)
+4. [Unit Test — TestNG](#4-unit-test--testng)
+5. [Database SQL — PostgreSQL](#5-database-sql--postgresql)
+6. [AI for Tester](#6-ai-for-tester)
+7. [Web Automation — Selenium & POM](#7-web-automation--selenium--pom)
+8. [API Testing — cURL, Hoppscotch, JMeter](#8-api-testing--curl-hoppscotch-jmeter)
+9. [Git](#9-git)
+10. [Situation-Based Questions](#10-situation-based-questions)
+11. [Experience, Working Mindset & Soft Skills](#11-experience-working-mindset--soft-skills)
+12. [Phụ lục — Playwright (Nice to know)](#12-phụ-lục--playwright-nice-to-know)
+13. [Quick Review](#13-quick-review)
+14. [Mock Audit](#14-mock-audit)
+15. [Mock Audit Answer Key](#15-mock-audit-answer-key)
+16. [Study Priority](#16-study-priority)
 
 ---
 
@@ -48,9 +51,67 @@
 | Muốn giải thích bằng tiếng Việt (nếu được phép) | *If it's okay, may I explain this part in Vietnamese?* |
 | Chưa có kinh nghiệm thực tế | *I don't have real project experience with this yet, but I understand that...* |
 
+### Trả lời bằng tiếng Anh
+
+#### EN01. Can you tell me about your current project?
+
+**Trả lời mẫu:**
+> I'm working on a [web application] project for [domain, if I'm allowed to share]. I have been on the project for about four months, and I mainly test the [module name] features. I read the requirements, write test cases, execute them, and report bugs in Jira. I also test APIs with Postman and check data in the database with SQL.
+
+**Điểm cần nhớ:**
+- Không nêu tên khách hàng hay thông tin bảo mật (NDA) — chỉ điền phần được phép chia sẻ.
+
+#### EN02. What do you do every day at work?
+
+**Trả lời mẫu:**
+> Every morning, I check my tasks and bugs in Jira [and join the daily meeting]. Then I read the requirements and write or update test cases. I run the tests on the test environment. When I find a bug, I report it in Jira with clear steps and evidence, and I retest the bugs that developers have fixed. At the end of the day, I update the status of my tasks.
+
+**Điểm cần nhớ:**
+- Khung: **Morning → During the day → End of the day**.
+
+#### EN03. What are your strengths and weaknesses?
+
+**Trả lời mẫu:**
+> My strength is that I am careful. My bug reports are clear, so developers can reproduce bugs quickly. I can also check a feature at three levels: the UI, the API, and the database. My weakness is that I don't have much automation experience in real projects yet. To improve, I'm learning Selenium with Java and TestNG, and I practice writing test scripts regularly.
+
+**Điểm cần nhớ:**
+- Điểm yếu thật + cách cải thiện cụ thể.
+
+#### EN04. Why do you want to learn automation testing? What is your goal?
+
+**Trả lời mẫu:**
+> Regression testing takes a lot of time because we repeat it in every sprint. Automation can run these tests faster and more often. My major is Computer Science, so I enjoy writing code. My goal in the next two to three years is to become a full stack tester who is good at both manual and automation testing.
+
+**Điểm cần nhớ:**
+- Lý do từ công việc thật + nền tảng phù hợp + mục tiêu rõ ràng.
+
+#### EN05. Hãy viết một bug report bằng tiếng Anh.
+
+**Trả lời mẫu:**
+
+```text
+Title: [Login] User can log in with a password that contains only spaces
+Environment: QA - Chrome (Windows 11) - Build 1.4.2
+Precondition: Account "tester01" is active
+Steps to Reproduce:
+  1. Open the Login page
+  2. Enter Username: tester01
+  3. Enter Password: "   " (3 spaces)
+  4. Click "Login"
+Expected Result: The error message "Password is required" is displayed. The user cannot log in.
+Actual Result: The user logs in successfully and the Dashboard page is displayed.
+Severity: Critical | Priority: High
+Attachments: login_whitespace.mp4
+```
+
+**Giải thích:** Cụm từ hay dùng: *is displayed / is not displayed*, *cannot*, *should*, *successfully*, *unexpectedly*, *returns status code 500*. Viết Expected và Actual ở thì hiện tại đơn.
+
+**Điểm cần nhớ:**
+- Title: **[Module] + vấn đề + điều kiện**. Expected/Actual: câu ngắn, thì hiện tại đơn.
+
 ---
 
-## 2. Testing Fundamentals
+## 2. Software Testing Foundation
 
 ### 2.1. Software Testing Fundamentals
 
@@ -282,6 +343,23 @@
 **Điểm cần nhớ:**
 - Nắm ý nghĩa + ví dụ của ít nhất 4 nguyên tắc: chỉ chứng minh có lỗi, không thể test hết, test sớm, lỗi tập trung.
 
+#### T40. Theo bạn, một Tester cần có những năng lực gì?
+
+**Trả lời mẫu:**
+> Em nghĩ một tester cần bốn nhóm năng lực. Thứ nhất là kiến thức testing: quy trình, kỹ thuật thiết kế test case, viết bug report. Thứ hai là kỹ năng kỹ thuật: SQL, API testing, Git và automation. Thứ ba là hiểu nghiệp vụ của dự án để biết người dùng thực sự cần gì. Thứ tư là kỹ năng mềm và tư duy: cẩn thận, tò mò, giao tiếp rõ ràng với dev và BA, và luôn nhìn sản phẩm từ góc độ người dùng.
+
+**Giải thích:**
+
+| Nhóm năng lực | Ví dụ |
+|---|---|
+| Kiến thức testing | STLC, kỹ thuật thiết kế test case, Defect Life Cycle |
+| Kỹ thuật | SQL, API (cURL, Hoppscotch), Git, Java + Selenium, TestNG |
+| Nghiệp vụ (domain) | Hiểu luồng đặt hàng, thanh toán của hệ thống đang test |
+| Kỹ năng mềm & tư duy | Cẩn thận, tò mò, giao tiếp, làm việc nhóm, tự học |
+
+**Điểm cần nhớ:**
+- 4 nhóm: **Testing – Kỹ thuật – Nghiệp vụ – Kỹ năng mềm & tư duy**.
+
 ### 2.2. Testing Process
 
 #### T14. STLC là gì? Gồm những giai đoạn nào?
@@ -463,6 +541,27 @@ Các trạng thái khác:
 
 **Điểm cần nhớ:**
 - Kiểm tra exit criteria → Test Summary Report → Lessons learned → Lưu trữ testware.
+
+#### T41. Quy trình test cơ bản theo ISTQB gồm những hoạt động nào? Khác STLC thế nào?
+
+**Trả lời mẫu:**
+> Theo ISTQB, quy trình test gồm 7 nhóm hoạt động: Test Planning — lập kế hoạch; Test Monitoring and Control — theo dõi tiến độ và điều chỉnh; Test Analysis — phân tích requirement để xác định cần test gì; Test Design — thiết kế test case; Test Implementation — chuẩn bị test data, môi trường và sắp xếp test suite; Test Execution — chạy test, log bug; và Test Completion — tổng kết. Về bản chất giống STLC, chỉ khác cách chia: ISTQB tách riêng việc theo dõi, điều chỉnh, và tách phân tích với thiết kế.
+
+**Giải thích:**
+
+| ISTQB | Tương ứng trong STLC |
+|---|---|
+| Test Planning | Test Planning |
+| Test Monitoring & Control | Diễn ra xuyên suốt (báo cáo tiến độ, điều chỉnh kế hoạch) |
+| Test Analysis | Requirement Analysis |
+| Test Design | Test Case Development |
+| Test Implementation | Test Case Development + Test Environment Setup |
+| Test Execution | Test Execution |
+| Test Completion | Test Cycle Closure |
+
+**Điểm cần nhớ:**
+- Test Analysis = test **cái gì**; Test Design = test **như thế nào**.
+- Monitoring & Control diễn ra **suốt** quá trình test.
 
 ### 2.3. Testing Types
 
@@ -766,9 +865,965 @@ Ví dụ khác: trạng thái đơn hàng `Pending → Confirmed → Shipping �
 
 ---
 
-## 3. SQL Basic
+## 3. Java cơ bản & OOP
 
-### 3.0. Database mẫu dùng trong toàn bộ phần SQL
+### 3.1. Java cơ bản
+
+#### J01. JDK, JRE và JVM khác nhau như thế nào?
+
+**Trả lời mẫu:**
+> JVM (Java Virtual Machine) là máy ảo chạy bytecode Java, giúp chương trình Java chạy được trên nhiều hệ điều hành. JRE (Java Runtime Environment) gồm JVM và các thư viện cần để **chạy** chương trình Java. JDK (Java Development Kit) gồm JRE cùng các công cụ để **phát triển** như trình biên dịch `javac`. Để viết và chạy code Selenium, em cần cài JDK.
+
+**Ví dụ:**
+
+```text
+LoginTest.java --(javac, có trong JDK)--> LoginTest.class (bytecode) --(JVM)--> chạy trên Windows/macOS/Linux
+```
+
+**Điểm cần nhớ:**
+- **JDK ⊃ JRE ⊃ JVM**. Viết code automation cần **JDK**.
+
+#### J02. Java có những kiểu dữ liệu nào? Kiểu nguyên thủy và kiểu tham chiếu khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Java có 8 kiểu nguyên thủy: byte, short, int, long, float, double, char, boolean — biến lưu trực tiếp giá trị. Kiểu tham chiếu gồm String, mảng, class, interface — biến lưu tham chiếu tới object. Mỗi kiểu nguyên thủy có lớp bao (wrapper) tương ứng như Integer, Double, Boolean, dùng khi làm việc với Collection, ví dụ `List<Integer>`.
+
+**Ví dụ:**
+
+```java
+int quantity = 2;                       // kiểu nguyên thủy
+double price = 19.99;
+boolean isActive = true;
+char grade = 'A';
+String name = "tester01";               // kiểu tham chiếu
+List<Integer> ids = new ArrayList<>();  // Collection dùng wrapper Integer, không dùng int
+ids.add(quantity);                      // tự chuyển int → Integer (autoboxing)
+```
+
+**Điểm cần nhớ:**
+- 8 kiểu nguyên thủy; **String không phải kiểu nguyên thủy**.
+- Collection dùng wrapper: `List<Integer>`, không phải `List<int>`.
+
+#### J03. Bạn dùng các câu lệnh điều kiện và vòng lặp nào trong Java?
+
+**Trả lời mẫu:**
+> Câu lệnh điều kiện gồm if/else và switch. Vòng lặp gồm for khi biết trước số lần lặp, while khi lặp đến lúc điều kiện sai, do-while chạy ít nhất một lần, và for-each để duyệt mảng hay Collection. break dùng để thoát vòng lặp, continue để bỏ qua lần lặp hiện tại. Trong automation em hay dùng switch để chọn trình duyệt và for-each để duyệt danh sách WebElement.
+
+**Ví dụ:**
+
+```java
+String browser = "chrome";
+switch (browser) {
+    case "chrome":
+        driver = new ChromeDriver();
+        break;
+    case "firefox":
+        driver = new FirefoxDriver();
+        break;
+    default:
+        throw new IllegalArgumentException("Browser không hỗ trợ: " + browser);
+}
+
+for (WebElement item : driver.findElements(By.cssSelector(".product-name"))) {
+    if (item.getText().isEmpty()) {
+        continue;                       // bỏ qua sản phẩm không có tên
+    }
+    System.out.println(item.getText());
+}
+```
+
+**Điểm cần nhớ:**
+- for (biết số lần) · while (theo điều kiện) · do-while (ít nhất 1 lần) · for-each (duyệt Collection).
+- `break` thoát vòng lặp, `continue` bỏ qua lần hiện tại.
+
+#### J04. Mảng (Array) và ArrayList khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Mảng có kích thước cố định khi khởi tạo, chứa được kiểu nguyên thủy, lấy độ dài bằng `length`. ArrayList là Collection có kích thước tự thay đổi, chỉ chứa object, có sẵn các method như add, remove, contains, và lấy số phần tử bằng `size()`. Khi không biết trước số lượng phần tử, ví dụ danh sách kết quả tìm kiếm, em dùng ArrayList.
+
+**Ví dụ:**
+
+```java
+String[] browsers = {"chrome", "firefox", "edge"};   // mảng: cố định 3 phần tử
+System.out.println(browsers.length);                 // 3
+
+List<String> names = new ArrayList<>();              // ArrayList: tự mở rộng
+names.add("Phone X");
+names.add("Laptop Pro 14");
+System.out.println(names.size());                    // 2
+System.out.println(names.contains("Phone X"));       // true
+```
+
+| | Array | ArrayList |
+|---|---|---|
+| Kích thước | Cố định | Tự thay đổi |
+| Phần tử | Kiểu nguyên thủy hoặc object | Chỉ object (dùng wrapper) |
+| Số phần tử | `length` | `size()` |
+
+**Điểm cần nhớ:**
+- Biết trước số lượng → Array; không biết trước → **ArrayList**.
+
+#### J05. `==` và `equals()` khác nhau thế nào khi so sánh String? String có đặc điểm gì?
+
+**Trả lời mẫu:**
+> `==` so sánh hai biến có trỏ tới cùng một object hay không, còn `equals()` so sánh nội dung chuỗi. Khi so sánh text trên giao diện với kết quả mong đợi, em luôn dùng `equals()` hoặc assertion của TestNG. String trong Java là bất biến: các method như `trim()`, `replace()` không sửa chuỗi cũ mà trả về chuỗi mới; khi cần nối chuỗi nhiều lần trong vòng lặp thì dùng StringBuilder.
+
+**Ví dụ:**
+
+```java
+String expected = "Dashboard";
+String actual = new String("Dashboard");      // giả lập text lấy từ giao diện
+System.out.println(actual == expected);       // false: khác object
+System.out.println(actual.equals(expected));  // true: cùng nội dung
+
+String text = "  Welcome, Tester01  ";
+text.trim();                                  // text KHÔNG đổi (String bất biến)
+String cleaned = text.trim();                 // "Welcome, Tester01"
+System.out.println(cleaned.toLowerCase().contains("tester01"));      // true
+System.out.println(cleaned.equalsIgnoreCase("welcome, tester01"));   // true
+System.out.println(cleaned.split(", ")[1]);                          // "Tester01"
+```
+
+**Điểm cần nhớ:**
+- So sánh nội dung: **`equals()`**; `==` so sánh tham chiếu.
+- String **bất biến** → luôn gán lại kết quả: `s = s.trim();`.
+
+#### J06. Từ khóa `static` và `final` dùng để làm gì?
+
+**Trả lời mẫu:**
+> `static` nghĩa là thuộc về class chứ không thuộc từng object, nên gọi trực tiếp qua tên class mà không cần tạo object — ví dụ hàm tiện ích hay hằng số dùng chung. `final` nghĩa là không thay đổi được: biến final không gán lại được, method final không override được, class final không kế thừa được. Trong automation em dùng `static final` cho hằng số như timeout, URL mặc định.
+
+**Ví dụ:**
+
+```java
+public class Constants {
+    public static final int TIMEOUT = 10;
+    public static final String BASE_URL = "https://qa.example.com";
+}
+
+public class DataUtils {
+    public static String randomEmail() {       // gọi không cần tạo object
+        return "auto_" + System.currentTimeMillis() + "@test.com";
+    }
+}
+
+driver.get(Constants.BASE_URL + "/register");
+String email = DataUtils.randomEmail();
+```
+
+**Điểm cần nhớ:**
+- `static`: thuộc **class**, gọi qua tên class. `final`: **không thay đổi** được.
+
+#### J07. Checked exception và Unchecked exception khác nhau thế nào? `throw` và `throws` khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Checked exception được kiểm tra lúc biên dịch, bắt buộc phải xử lý bằng try-catch hoặc khai báo throws, ví dụ IOException khi đọc file. Unchecked exception là các lỗi kế thừa RuntimeException, chỉ xảy ra lúc chạy và không bắt buộc xử lý, ví dụ NullPointerException, hay các exception của Selenium như NoSuchElementException. `throw` dùng để ném ra một exception cụ thể; `throws` đặt ở khai báo method để báo method này có thể ném exception.
+
+**Ví dụ:**
+
+```java
+// throws: method đọc file cấu hình có thể ném IOException (checked)
+public static Properties loadConfig(String path) throws IOException {
+    Properties prop = new Properties();
+    try (FileInputStream input = new FileInputStream(path)) {
+        prop.load(input);
+    }
+    return prop;
+}
+
+// throw: chủ động ném exception khi dữ liệu không hợp lệ
+if (browser == null) {
+    throw new IllegalArgumentException("Chưa cấu hình browser");
+}
+```
+
+| | Checked | Unchecked |
+|---|---|---|
+| Phát hiện | Lúc biên dịch | Lúc chạy |
+| Bắt buộc xử lý | Có | Không |
+| Ví dụ | IOException, FileNotFoundException | NullPointerException, ArrayIndexOutOfBoundsException, NoSuchElementException |
+
+**Điểm cần nhớ:**
+- Exception của Selenium là **unchecked**.
+- `throw` = ném exception; `throws` = khai báo method có thể ném.
+
+#### J08. Bài tập code cơ bản: đảo ngược chuỗi, đếm ký tự và tìm số lớn nhất.
+
+**Trả lời mẫu:**
+> Với bài đảo chuỗi, em duyệt chuỗi từ cuối về đầu và nối từng ký tự, hoặc dùng `new StringBuilder(s).reverse()`. Với bài đếm số lần xuất hiện của mỗi ký tự, em dùng HashMap với key là ký tự và value là số lần. Với bài tìm số lớn nhất, em gán max bằng phần tử đầu tiên rồi duyệt mảng, gặp số lớn hơn thì cập nhật max.
+
+**Ví dụ:**
+
+```java
+// 1. Đảo ngược chuỗi
+String input = "tester";
+String reversed = "";
+for (int i = input.length() - 1; i >= 0; i--) {
+    reversed += input.charAt(i);
+}
+System.out.println(reversed);                              // "retset"
+System.out.println(new StringBuilder(input).reverse());   // cách ngắn gọn
+
+// 2. Đếm số lần xuất hiện của mỗi ký tự
+Map<Character, Integer> counts = new HashMap<>();
+for (char c : input.toCharArray()) {
+    counts.put(c, counts.getOrDefault(c, 0) + 1);
+}
+System.out.println(counts);   // t=2, e=2, s=1, r=1 (HashMap không đảm bảo thứ tự)
+
+// 3. Tìm số lớn nhất trong mảng
+int[] numbers = {5, 12, 3, 9};
+int max = numbers[0];
+for (int n : numbers) {
+    if (n > max) {
+        max = n;
+    }
+}
+System.out.println(max);                                   // 12
+```
+
+**Điểm cần nhớ:**
+- Nói được **ý tưởng** trước khi viết code; nhớ `StringBuilder.reverse()`, `HashMap.getOrDefault()`.
+
+### 3.2. OOP
+
+#### OOP01. OOP có 4 tính chất nào? Cho ví dụ trong automation framework.
+
+**Trả lời mẫu:**
+> 4 tính chất của OOP là: Encapsulation — đóng gói, ẩn dữ liệu bằng private và chỉ cho truy cập qua method public; Inheritance — kế thừa, class con dùng lại code của class cha; Polymorphism — đa hình, cùng một kiểu hoặc một hành động nhưng có nhiều cách thực hiện; Abstraction — trừu tượng, chỉ đưa ra những gì cần dùng và ẩn chi tiết bên trong. Trong framework Selenium: locator private trong Page Object là Encapsulation, LoginTest kế thừa BaseTest là Inheritance, `WebDriver driver = new ChromeDriver()` là Polymorphism, còn interface WebDriver hay abstract class BasePage là Abstraction.
+
+**Giải thích:**
+
+| Tính chất | Ý nghĩa | Ví dụ trong framework |
+|---|---|---|
+| Encapsulation | Ẩn dữ liệu, truy cập qua method | Locator `private` trong `LoginPage`, test gọi `login()` |
+| Inheritance | Class con dùng lại code class cha | `LoginTest extends BaseTest`, `LoginPage extends BasePage` |
+| Polymorphism | Một kiểu, nhiều hình thái | `WebDriver driver = new ChromeDriver()` / `new FirefoxDriver()` |
+| Abstraction | Ẩn chi tiết, chỉ đưa ra cái cần dùng | Interface `WebDriver`, abstract class `BasePage` |
+
+**Điểm cần nhớ:**
+- Nhớ 4 tính chất **kèm một ví dụ framework** cho mỗi tính chất.
+
+#### OOP02. Overloading và Overriding khác nhau như thế nào?
+
+**Trả lời mẫu:**
+> Overloading là trong cùng một class có nhiều method cùng tên nhưng khác danh sách tham số — đa hình lúc biên dịch. Overriding là class con viết lại method đã có ở class cha với cùng tên và cùng tham số — đa hình lúc chạy, nên đánh dấu bằng `@Override`. Ví dụ trong framework: `click(By locator)` và `click(By locator, int timeoutSeconds)` trong BasePage là overloading; LoginPage viết lại method `isLoaded()` của BasePage để kiểm tra trang riêng của mình là overriding.
+
+**Ví dụ:**
+
+```java
+public class BasePage {
+    protected WebDriver driver;
+
+    // Overloading: cùng tên click, khác tham số
+    protected void click(By locator) {
+        click(locator, 10);
+    }
+
+    protected void click(By locator, int timeoutSeconds) {
+        new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds))
+                .until(ExpectedConditions.elementToBeClickable(locator)).click();
+    }
+
+    public boolean isLoaded() {
+        return true;
+    }
+}
+
+public class LoginPage extends BasePage {
+    // Overriding: viết lại method của class cha
+    @Override
+    public boolean isLoaded() {
+        return driver.getCurrentUrl().contains("/login");
+    }
+}
+```
+
+| | Overloading | Overriding |
+|---|---|---|
+| Ở đâu | Cùng một class | Class cha – class con |
+| Tham số | Khác nhau | Giống hệt |
+| Quyết định lúc | Biên dịch | Chạy chương trình |
+
+**Điểm cần nhớ:**
+- Overloading: **cùng tên, khác tham số**. Overriding: **class con viết lại**, cùng tham số, `@Override`.
+
+#### OOP03. Abstract class và Interface khác nhau như thế nào? Khi nào dùng cái nào?
+
+**Trả lời mẫu:**
+> Cả hai đều không tạo object trực tiếp được. Abstract class có thể chứa cả method đã cài đặt và method abstract chưa cài đặt, có biến thường và constructor; một class chỉ kế thừa được một abstract class. Interface là bản hợp đồng gồm các method mà class phải cài đặt, biến trong interface mặc định là hằng số, và một class có thể implement nhiều interface. Em dùng abstract class khi các class con có chung code, ví dụ BasePage chứa hàm click, type dùng chung; dùng interface khi chỉ cần định nghĩa khả năng, ví dụ WebDriver hay TakesScreenshot.
+
+**Ví dụ:**
+
+```java
+public abstract class BasePage {
+    protected WebDriver driver;
+
+    protected BasePage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    protected void type(By locator, String text) {    // code dùng chung
+        driver.findElement(locator).clear();
+        driver.findElement(locator).sendKeys(text);
+    }
+
+    public abstract boolean isLoaded();                // mỗi trang tự cài đặt
+}
+
+// ChromeDriver implement nhiều interface: WebDriver, TakesScreenshot, JavascriptExecutor...
+File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+```
+
+| | Abstract class | Interface |
+|---|---|---|
+| Method | Có thể có code và method abstract | Chủ yếu là method abstract (từ Java 8 có thêm `default`, `static`) |
+| Biến | Mọi loại biến | Chỉ hằng số (`public static final`) |
+| Constructor | Có | Không |
+| Kế thừa | `extends` một class | `implements` nhiều interface |
+
+**Điểm cần nhớ:**
+- Có **code chung** → abstract class. Chỉ cần **hợp đồng/khả năng** → interface.
+
+#### OOP04. `this` và `super` dùng để làm gì?
+
+**Trả lời mẫu:**
+> `this` tham chiếu tới object hiện tại — hay dùng trong constructor để phân biệt thuộc tính với tham số cùng tên, ví dụ `this.driver = driver`. `super` tham chiếu tới class cha — dùng để gọi constructor của class cha, ví dụ `super(driver)` trong một Page kế thừa BasePage, hoặc gọi method của class cha đã bị override.
+
+**Ví dụ:**
+
+```java
+public class LoginPage extends BasePage {
+    private final By usernameInput = By.id("username");
+
+    public LoginPage(WebDriver driver) {
+        super(driver);                  // gọi constructor của BasePage
+    }
+
+    @Override
+    public boolean isLoaded() {
+        return driver.findElement(usernameInput).isDisplayed();
+    }
+}
+
+// Trong BasePage
+protected BasePage(WebDriver driver) {
+    this.driver = driver;               // this.driver: thuộc tính; driver: tham số
+}
+```
+
+**Điểm cần nhớ:**
+- `this` = object hiện tại; `super` = class cha.
+
+### 3.3. Java & OOP trong Selenium
+
+#### J09. Class và Object là gì? Trong Selenium, bạn thấy chúng ở đâu?
+
+**Trả lời mẫu:**
+> Class là bản thiết kế, định nghĩa các thuộc tính và phương thức của một đối tượng. Object là một thực thể cụ thể được tạo ra từ class bằng từ khóa `new`. Trong Selenium, ví dụ `ChromeDriver` là một class, khi viết `new ChromeDriver()` là tạo ra một object để điều khiển trình duyệt Chrome. Trong mô hình Page Object, mỗi trang như `LoginPage` là một class, và trong test em tạo object `loginPage` để sử dụng.
+
+**Ví dụ:**
+
+```java
+public class LoginPage {          // Class: bản thiết kế cho trang Login
+    // thuộc tính (fields) và phương thức (methods)
+}
+
+LoginPage loginPage = new LoginPage(driver);   // Object: thực thể cụ thể
+WebDriver driver = new ChromeDriver();         // Object của class ChromeDriver
+```
+
+**Điểm cần nhớ:**
+- Class = bản thiết kế. Object = thực thể tạo bằng `new`.
+
+#### J10. Method và Constructor là gì? Khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Method là một khối code thực hiện một hành động cụ thể, có thể nhận tham số và trả về giá trị, ví dụ method `login(username, password)`. Constructor là một method đặc biệt, có cùng tên với class, không có kiểu trả về và tự động chạy khi tạo object, dùng để khởi tạo giá trị ban đầu. Trong Page Object, constructor thường nhận `driver` để page sử dụng.
+
+**Ví dụ:**
+
+```java
+public class LoginPage {
+    private WebDriver driver;
+
+    // Constructor: cùng tên class, không có kiểu trả về
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;   // this.driver: thuộc tính của class; driver: tham số truyền vào
+    }
+
+    // Method không trả về giá trị (void)
+    public void login(String username, String password) {
+        driver.findElement(By.id("username")).sendKeys(username);
+        driver.findElement(By.id("password")).sendKeys(password);
+        driver.findElement(By.id("login-btn")).click();
+    }
+
+    // Method trả về giá trị String
+    public String getErrorMessage() {
+        return driver.findElement(By.id("error-message")).getText();
+    }
+}
+```
+
+**Điểm cần nhớ:**
+- Method = hành động. Constructor = khởi tạo object, **cùng tên class, không có kiểu trả về**.
+
+#### J11. Inheritance là gì? Được dùng trong Selenium như thế nào?
+
+**Trả lời mẫu:**
+> Inheritance là cơ chế cho phép class con kế thừa thuộc tính và phương thức của class cha bằng từ khóa `extends`, giúp tái sử dụng code. Trong Selenium, em thường tạo class `BaseTest` chứa phần mở và đóng trình duyệt, sau đó các class test như `LoginTest` kế thừa `BaseTest` để không phải viết lại phần đó. Tương tự, `BasePage` chứa các hàm dùng chung và các page kế thừa lại.
+
+**Ví dụ:**
+
+```java
+public class BaseTest {
+    protected WebDriver driver;   // protected: class con truy cập được
+
+    @BeforeMethod
+    public void setUp() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        driver.quit();
+    }
+}
+
+public class LoginTest extends BaseTest {   // Kế thừa setUp() và tearDown()
+    @Test
+    public void loginSuccess() {
+        driver.get("https://qa.example.com/login");   // dùng driver từ BaseTest
+        // ...
+    }
+}
+```
+
+**Điểm cần nhớ:**
+- `extends` = kế thừa → **tái sử dụng code** (BaseTest, BasePage).
+
+#### J12. Encapsulation là gì? Áp dụng trong Page Object Model như thế nào?
+
+**Trả lời mẫu:**
+> Encapsulation là việc ẩn dữ liệu bên trong class bằng `private` và chỉ cho bên ngoài truy cập thông qua các method `public`. Trong Page Object Model, các locator được khai báo `private` trong class Page, còn class Test chỉ gọi các method public như `login()`. Nhờ vậy khi locator thay đổi, em chỉ sửa ở một chỗ trong Page mà không ảnh hưởng tới các test.
+
+**Ví dụ:**
+
+```java
+public class LoginPage {
+    private By usernameInput = By.id("username");   // ẩn bên trong
+    private By loginButton   = By.id("login-btn");
+
+    public void enterUsername(String username) {    // public: bên ngoài gọi được
+        driver.findElement(usernameInput).sendKeys(username);
+    }
+}
+```
+
+| Access modifier | Phạm vi truy cập |
+|---|---|
+| `private` | Chỉ trong class đó |
+| (default — không ghi) | Trong cùng package |
+| `protected` | Cùng package + class con |
+| `public` | Mọi nơi |
+
+**Điểm cần nhớ:**
+- Encapsulation = `private` dữ liệu + `public` method.
+- POM: locator `private`, action `public`.
+
+#### J13. Interface là gì? Vì sao viết `WebDriver driver = new ChromeDriver();`?
+
+**Trả lời mẫu:**
+> Interface giống như một bản hợp đồng, định nghĩa những method mà class triển khai phải có. Trong Selenium, `WebDriver` là một interface, còn `ChromeDriver`, `FirefoxDriver`, `EdgeDriver` là các class triển khai nó. Khi viết `WebDriver driver = new ChromeDriver();`, biến driver có kiểu là interface, nên nếu muốn đổi sang Firefox, em chỉ cần đổi phần `new FirefoxDriver()`, còn toàn bộ code phía sau vẫn giữ nguyên.
+
+**Giải thích:** Đây là ví dụ của **Polymorphism** (đa hình): cùng một kiểu `WebDriver` nhưng có thể là nhiều trình duyệt khác nhau. `WebElement` cũng là một interface.
+
+**Ví dụ:**
+
+```java
+WebDriver driver = new ChromeDriver();     // Chạy trên Chrome
+// WebDriver driver = new FirefoxDriver(); // Đổi sang Firefox: chỉ sửa 1 dòng
+
+driver.get("https://qa.example.com");      // Các lệnh dưới đây giữ nguyên
+driver.findElement(By.id("username")).sendKeys("tester01");
+```
+
+**Điểm cần nhớ:**
+- `WebDriver` là **interface**; `ChromeDriver` là **class** triển khai.
+- Khai báo theo interface → **dễ đổi trình duyệt**.
+
+#### J14. Exception là gì? Bạn xử lý Exception trong Selenium như thế nào? Kể một vài Exception thường gặp.
+
+**Trả lời mẫu:**
+> Exception là lỗi xảy ra trong lúc chương trình đang chạy. Java dùng khối `try-catch` để bắt và xử lý exception, `finally` để chạy đoạn code luôn cần thực hiện. Trong Selenium, các exception thường gặp là NoSuchElementException khi không tìm thấy element, TimeoutException khi chờ quá thời gian, StaleElementReferenceException khi element không còn gắn với trang, và ElementClickInterceptedException khi element bị che không click được. Em chỉ dùng try-catch khi thực sự cần xử lý, không dùng để che lỗi làm test pass sai.
+
+**Ví dụ:**
+
+```java
+import org.openqa.selenium.NoSuchElementException;   // dùng exception của Selenium
+
+public boolean isErrorDisplayed() {
+    try {
+        return driver.findElement(By.id("error-message")).isDisplayed();
+    } catch (NoSuchElementException e) {
+        return false;   // không tìm thấy element → coi như không hiển thị
+    }
+}
+```
+
+| Exception | Nguyên nhân thường gặp |
+|---|---|
+| `NoSuchElementException` | Locator sai, element chưa xuất hiện, element nằm trong iframe |
+| `TimeoutException` | Explicit Wait hết thời gian mà điều kiện chưa đạt |
+| `StaleElementReferenceException` | Trang/element đã được tải lại sau khi tìm |
+| `ElementNotInteractableException` | Element có trong DOM nhưng bị ẩn, không tương tác được |
+| `ElementClickInterceptedException` | Element bị phần tử khác (popup, loading) che |
+| `NoSuchFrameException` / `NoSuchWindowException` | Chuyển sang frame/window không tồn tại |
+
+**Điểm cần nhớ:**
+- `try-catch-finally`. Biết tên và nguyên nhân 4–5 exception phổ biến.
+- Import đúng `org.openqa.selenium.NoSuchElementException` (không phải `java.util`).
+
+#### J15. Bạn dùng Collections nào khi làm việc với Selenium?
+
+**Trả lời mẫu:**
+> Em dùng List, Set và Map. `List` là danh sách có thứ tự, cho phép trùng, ví dụ `findElements` trả về `List<WebElement>`. `Set` là tập hợp không trùng lặp, ví dụ `getWindowHandles()` trả về `Set<String>` chứa id các cửa sổ. `Map` lưu dữ liệu dạng key–value, có thể dùng để lưu test data hoặc cấu hình.
+
+**Ví dụ:**
+
+```java
+// List: kiểm tra mọi kết quả tìm kiếm đều chứa từ khóa "phone"
+List<WebElement> results = driver.findElements(By.cssSelector(".product-name"));
+for (WebElement item : results) {
+    Assert.assertTrue(item.getText().toLowerCase().contains("phone"));
+}
+
+// Set: danh sách các cửa sổ/tab đang mở
+Set<String> handles = driver.getWindowHandles();
+
+// Map: lưu test data
+Map<String, String> account = new HashMap<>();
+account.put("username", "tester01");
+account.put("password", "Abc@1234");
+loginPage.login(account.get("username"), account.get("password"));
+```
+
+| Collection | Đặc điểm | Dùng trong Selenium |
+|---|---|---|
+| `List` (`ArrayList`) | Có thứ tự, cho phép trùng | `findElements()`, `Select.getOptions()` |
+| `Set` (`HashSet`) | Không trùng lặp | `getWindowHandles()` |
+| `Map` (`HashMap`) | Key – Value | Test data, config |
+
+**Điểm cần nhớ:**
+- `findElements` → **List**; `getWindowHandles` → **Set**; test data → **Map**.
+
+#### J16. Java được sử dụng như thế nào trong Selenium Automation?
+
+**Trả lời mẫu:**
+> Selenium cung cấp thư viện cho Java, nên tester viết code Java để gọi các lệnh điều khiển trình duyệt như mở trang, tìm element, click, nhập liệu. Project thường dùng Maven để quản lý thư viện thông qua file pom.xml, dùng TestNG hoặc JUnit để tổ chức test và assertion. Các khái niệm OOP như class, kế thừa, đóng gói được áp dụng để xây dựng Page Object Model, giúp code dễ bảo trì và tái sử dụng.
+
+**Giải thích:** Kiến thức Java cần cho Selenium ở mức cơ bản:
+
+| Nhóm | Nội dung |
+|---|---|
+| Cú pháp cơ bản | Biến, kiểu dữ liệu, `if/else`, vòng lặp `for`, `for-each` |
+| String | `equals()`, `contains()`, `trim()`, `toLowerCase()`, `isEmpty()` |
+| OOP | Class, Object, Method, Constructor, Inheritance, Encapsulation, Interface |
+| Exception | `try-catch-finally` |
+| Collections | `List`, `Set`, `Map` |
+| Công cụ | Maven (`pom.xml`), TestNG/JUnit |
+
+**Ví dụ (lỗi thường gặp):** So sánh chuỗi phải dùng `equals()`:
+
+```java
+String actual = driver.getTitle();
+if (actual.equals("Dashboard")) { ... }   // ĐÚNG: so sánh nội dung
+if (actual == "Dashboard") { ... }        // SAI: so sánh địa chỉ object
+```
+
+**Điểm cần nhớ:**
+- Java + thư viện Selenium + Maven + TestNG/JUnit + OOP (POM).
+
+---
+
+## 4. Unit Test — TestNG
+
+### 4.1. Annotation, testng.xml & Assertion
+
+#### TNG01. TestNG là gì? Vì sao dùng TestNG trong automation?
+
+**Trả lời mẫu:**
+> TestNG là testing framework cho Java, dùng để tổ chức và chạy test: đánh dấu method test bằng annotation, chạy code chuẩn bị và dọn dẹp trước sau mỗi test, kiểm tra kết quả bằng assertion và tạo report. TestNG có sẵn nhiều tính năng hữu ích cho automation: data-driven với DataProvider, nhóm test bằng groups, truyền tham số từ file testng.xml, chạy song song, chạy lại test lỗi, và cấu hình bộ test bằng file XML.
+
+**Điểm cần nhớ:**
+- TestNG = **tổ chức test + setup/teardown + assertion + report**.
+- Điểm mạnh: DataProvider, groups, parameters, parallel, retry, testng.xml.
+
+#### TNG02. TestNG có những annotation nào? Thứ tự chạy ra sao?
+
+**Trả lời mẫu:**
+> Các annotation thường dùng là @BeforeSuite, @BeforeTest, @BeforeClass, @BeforeMethod, @Test, @AfterMethod, @AfterClass, @AfterTest và @AfterSuite. Thứ tự chạy đi từ ngoài vào trong rồi từ trong ra ngoài: Suite → Test → Class → Method. @BeforeMethod và @AfterMethod chạy trước và sau **mỗi** method @Test, nên em dùng để mở và đóng trình duyệt cho từng test; @BeforeClass và @AfterClass chạy **một lần** cho cả class. Lưu ý @BeforeTest gắn với thẻ `<test>` trong testng.xml, không phải với từng method @Test.
+
+**Ví dụ:**
+
+```java
+public class AnnotationOrderTest {
+    @BeforeSuite  public void beforeSuite()  { System.out.println("1. BeforeSuite"); }
+    @BeforeTest   public void beforeTest()   { System.out.println("2. BeforeTest"); }
+    @BeforeClass  public void beforeClass()  { System.out.println("3. BeforeClass"); }
+    @BeforeMethod public void beforeMethod() { System.out.println("4. BeforeMethod"); }
+    @Test         public void testA()        { System.out.println("5. Test A"); }
+    @Test         public void testB()        { System.out.println("5. Test B"); }
+    @AfterMethod  public void afterMethod()  { System.out.println("6. AfterMethod"); }
+    @AfterClass   public void afterClass()   { System.out.println("7. AfterClass"); }
+    @AfterTest    public void afterTest()    { System.out.println("8. AfterTest"); }
+    @AfterSuite   public void afterSuite()   { System.out.println("9. AfterSuite"); }
+}
+```
+
+```text
+1. BeforeSuite → 2. BeforeTest → 3. BeforeClass
+4. BeforeMethod → 5. Test A → 6. AfterMethod
+4. BeforeMethod → 5. Test B → 6. AfterMethod
+7. AfterClass → 8. AfterTest → 9. AfterSuite
+```
+
+| Annotation | Chạy | Thường dùng để |
+|---|---|---|
+| @BeforeSuite / @AfterSuite | 1 lần cho cả suite | Khởi tạo report, cấu hình chung |
+| @BeforeTest / @AfterTest | 1 lần cho mỗi thẻ `<test>` trong testng.xml | Cấu hình theo nhóm test |
+| @BeforeClass / @AfterClass | 1 lần cho mỗi class | Chuẩn bị dữ liệu dùng chung cho class |
+| @BeforeMethod / @AfterMethod | Trước / sau mỗi @Test | Mở / đóng trình duyệt |
+
+**Điểm cần nhớ:**
+- Thứ tự: **Suite → Test → Class → Method → @Test → Method → Class → Test → Suite**.
+
+#### TNG03. Hard Assert và Soft Assert khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Hard Assert là class `Assert`: khi một assertion fail thì test dừng ngay, các dòng phía sau không chạy. Soft Assert là class `SoftAssert`: assertion fail vẫn được ghi nhận nhưng test chạy tiếp, và cuối cùng phải gọi `assertAll()` để tổng hợp — nếu quên `assertAll()` thì test vẫn pass dù có lỗi. Em dùng Hard Assert cho điều kiện bắt buộc như đăng nhập thành công, và Soft Assert khi kiểm tra nhiều thông tin trên cùng một màn hình, ví dụ các trường trong trang Profile.
+
+**Ví dụ:**
+
+```java
+// Hard Assert: fail là dừng
+Assert.assertEquals(driver.getTitle(), "Dashboard");
+
+// Soft Assert: kiểm tra nhiều trường, báo tất cả lỗi một lần
+SoftAssert soft = new SoftAssert();
+soft.assertEquals(profilePage.getFullName(), "Nguyen Van An");
+soft.assertEquals(profilePage.getEmail(), "an@gmail.com");
+soft.assertEquals(profilePage.getPhone(), "0901111111");
+soft.assertAll();     // bắt buộc gọi ở cuối
+```
+
+**Điểm cần nhớ:**
+- Hard: fail → **dừng**. Soft: fail → **chạy tiếp**, tổng hợp bằng **`assertAll()`**.
+- Assertion hay dùng: `assertEquals`, `assertTrue`, `assertFalse`, `assertNotNull` — thứ tự tham số `(actual, expected)`.
+
+#### TNG04. File testng.xml dùng để làm gì?
+
+**Trả lời mẫu:**
+> testng.xml dùng để cấu hình việc chạy test: suite gồm những test, class, method nào; chọn group để chạy; truyền tham số như browser, URL; và cấu hình chạy song song. Nhờ vậy em có thể chạy các bộ test khác nhau như smoke hay regression mà không cần sửa code. Khi dùng Maven, khai báo file testng.xml trong plugin Surefire để chạy bằng lệnh `mvn test`.
+
+**Ví dụ:**
+
+```xml
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Regression Suite" parallel="classes" thread-count="2">
+  <parameter name="browser" value="chrome"/>
+  <test name="Login and Register">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="tests.LoginTest"/>
+      <class name="tests.RegisterTest">
+        <methods>
+          <exclude name="registerWithInvalidPhone"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>
+```
+
+**Điểm cần nhớ:**
+- Cấu trúc: **suite → test → classes → class → methods**.
+- Đổi bộ test cần chạy bằng cách sửa XML, **không sửa code**.
+
+### 4.2. Data-driven & Parameterized Test
+
+#### TNG05. Data-driven testing với `@DataProvider` hoạt động thế nào?
+
+**Trả lời mẫu:**
+> DataProvider là method trả về mảng hai chiều `Object[][]`: mỗi hàng là một bộ dữ liệu, mỗi cột là một tham số. Test method khai báo `dataProvider = "tên"` và nhận dữ liệu qua tham số; TestNG chạy test một lần cho mỗi hàng. Nếu DataProvider đặt ở class khác thì thêm `dataProviderClass`, và method DataProvider thường khai báo static. Dữ liệu có thể đọc từ file CSV, Excel hoặc JSON thay vì viết cứng trong code.
+
+**Ví dụ:**
+
+```java
+public class LoginData {
+    @DataProvider(name = "invalidLogin")
+    public static Object[][] invalidLogin() {
+        return new Object[][] {
+            {"tester01", "WrongPass", "Invalid username or password"},
+            {"",         "Abc@1234",  "Username is required"},
+            {"tester01", "",          "Password is required"}
+        };
+    }
+}
+
+public class LoginTest extends BaseTest {
+    @Test(dataProvider = "invalidLogin", dataProviderClass = LoginData.class)
+    public void loginWithInvalidData(String username, String password, String expectedError) {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(username, password);
+        Assert.assertEquals(loginPage.getErrorMessage(), expectedError);
+    }
+}
+```
+
+→ Test chạy 3 lần, report hiển thị kết quả cho từng bộ dữ liệu.
+
+**Điểm cần nhớ:**
+- `Object[][]`: **hàng = một lần chạy, cột = tham số**.
+- Khác class → `dataProviderClass`.
+
+#### TNG06. Parameterized test với `@Parameters` khác gì `@DataProvider`?
+
+**Trả lời mẫu:**
+> `@Parameters` lấy giá trị từ thẻ `<parameter>` trong testng.xml, thường dùng cho cấu hình chạy như browser, môi trường, URL. `@Optional` cung cấp giá trị mặc định khi testng.xml không khai báo, ví dụ khi chạy trực tiếp class từ IDE. Còn `@DataProvider` cung cấp nhiều bộ dữ liệu test để chạy một test nhiều lần với dữ liệu khác nhau.
+
+**Ví dụ:**
+
+```xml
+<parameter name="browser" value="firefox"/>
+```
+
+```java
+@Parameters({"browser"})
+@BeforeMethod
+public void setUp(@Optional("chrome") String browser) {
+    driver = browser.equals("firefox") ? new FirefoxDriver() : new ChromeDriver();
+}
+```
+
+| | @Parameters | @DataProvider |
+|---|---|---|
+| Nguồn dữ liệu | testng.xml | Method trong code (có thể đọc file) |
+| Dùng cho | Cấu hình chạy (browser, môi trường) | Nhiều bộ dữ liệu test |
+
+**Điểm cần nhớ:**
+- `@Parameters` = **cấu hình** từ XML; `@DataProvider` = **nhiều bộ dữ liệu**.
+
+### 4.3. Groups, Exception, Timeout & Retry
+
+#### TNG07. Groups trong TestNG là gì? Làm sao chỉ chạy nhóm test smoke?
+
+**Trả lời mẫu:**
+> Groups dùng để gắn nhãn cho test, ví dụ smoke, regression, login; một test có thể thuộc nhiều group. Trong testng.xml em dùng `include` để chỉ chạy các group cần thiết và `exclude` để loại bỏ group không muốn chạy, ví dụ chỉ chạy smoke khi có build mới. Lưu ý các method @BeforeMethod và @AfterMethod nên thêm `alwaysRun = true` để vẫn chạy khi lọc theo group.
+
+**Ví dụ:**
+
+```java
+@Test(groups = {"smoke", "login"})
+public void loginSuccess() { /* ... */ }
+
+@Test(groups = {"regression"})
+public void loginWithLockedAccount() { /* ... */ }
+
+@BeforeMethod(alwaysRun = true)
+public void setUp() { /* mở trình duyệt */ }
+```
+
+```xml
+<groups>
+  <run>
+    <include name="smoke"/>
+    <exclude name="slow"/>
+  </run>
+</groups>
+```
+
+**Điểm cần nhớ:**
+- `@Test(groups = ...)` + **include/exclude** trong testng.xml.
+- Setup/teardown dùng **`alwaysRun = true`**.
+
+#### TNG08. Làm sao viết test kiểm tra một exception được ném ra?
+
+**Trả lời mẫu:**
+> Em dùng thuộc tính `expectedExceptions` của @Test: test pass khi method ném đúng loại exception, và fail nếu không có exception nào. Có thể kiểm tra thêm nội dung thông báo bằng `expectedExceptionsMessageRegExp`. Ngoài ra có thể dùng `Assert.assertThrows`. Trong automation, cách này hay dùng để kiểm tra các hàm tiện ích, ví dụ hàm tạo driver báo lỗi khi truyền tên trình duyệt không hỗ trợ.
+
+**Ví dụ:**
+
+```java
+@Test(expectedExceptions = IllegalArgumentException.class,
+      expectedExceptionsMessageRegExp = ".*Browser không hỗ trợ.*")
+public void createDriverWithUnsupportedBrowser() {
+    DriverFactory.create("opera");
+}
+
+@Test
+public void divideByZero() {
+    Assert.assertThrows(ArithmeticException.class, () -> {
+        int result = 10 / 0;
+    });
+}
+```
+
+**Điểm cần nhớ:**
+- `@Test(expectedExceptions = ...)` hoặc `Assert.assertThrows(...)`.
+
+#### TNG09. Timeout và Retry trong TestNG dùng thế nào?
+
+**Trả lời mẫu:**
+> Timeout: thuộc tính `timeOut` của @Test, tính bằng mili-giây; nếu test chạy quá thời gian này thì bị đánh fail, tránh test bị treo làm kẹt cả suite. Retry: em tạo class implement interface `IRetryAnalyzer`, trong method `retry()` trả về true nếu còn lượt chạy lại, rồi gắn vào test bằng `retryAnalyzer`. Retry giúp giảm ảnh hưởng của lỗi tạm thời như mạng chậm, nhưng không được dùng để che giấu flaky test — vẫn phải tìm và sửa nguyên nhân.
+
+**Ví dụ:**
+
+```java
+public class RetryAnalyzer implements IRetryAnalyzer {
+    private int count = 0;
+    private static final int MAX_RETRY = 2;
+
+    @Override
+    public boolean retry(ITestResult result) {
+        if (count < MAX_RETRY) {
+            count++;
+            return true;       // chạy lại test
+        }
+        return false;
+    }
+}
+
+@Test(timeOut = 30000, retryAnalyzer = RetryAnalyzer.class)
+public void checkoutSuccess() {
+    // fail → chạy lại tối đa 2 lần; chạy quá 30 giây → fail
+}
+```
+
+**Điểm cần nhớ:**
+- `timeOut` (ms) chống test bị treo. `IRetryAnalyzer` + `retryAnalyzer` chạy lại test fail.
+- Retry **không thay thế** việc sửa flaky test.
+
+### 4.4. Parallel, ITestContext & thuộc tính khác
+
+#### TNG10. Chạy test song song trong TestNG như thế nào? Cần lưu ý gì?
+
+**Trả lời mẫu:**
+> Em cấu hình trong testng.xml bằng thuộc tính `parallel` với giá trị methods, classes, tests hoặc instances, và `thread-count` là số luồng chạy cùng lúc. Lưu ý quan trọng nhất là mỗi luồng phải có WebDriver riêng: nếu dùng chung một biến driver, các test sẽ điều khiển nhầm trình duyệt của nhau. Cách làm phổ biến là lưu driver trong `ThreadLocal<WebDriver>`. Dữ liệu test cũng phải độc lập để các test chạy cùng lúc không đụng nhau.
+
+**Ví dụ:**
+
+```xml
+<suite name="Parallel Suite" parallel="methods" thread-count="3">
+```
+
+```java
+public class DriverManager {
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+
+    public static WebDriver getDriver() {
+        return DRIVER.get();
+    }
+
+    public static void setDriver(WebDriver driver) {
+        DRIVER.set(driver);
+    }
+
+    public static void quitDriver() {
+        DRIVER.get().quit();
+        DRIVER.remove();
+    }
+}
+```
+
+**Điểm cần nhớ:**
+- `parallel` + `thread-count`. Mỗi luồng **một WebDriver** → **`ThreadLocal`**; dữ liệu test độc lập.
+
+#### TNG11. ITestContext là gì? Dùng để làm gì?
+
+**Trả lời mẫu:**
+> ITestContext là object TestNG cung cấp, chứa thông tin của thẻ `<test>` đang chạy trong testng.xml: tên test, danh sách test đã pass, fail, thời gian bắt đầu và kết thúc. Em có thể nhận nó làm tham số của các method TestNG, và dùng `setAttribute` / `getAttribute` để chia sẻ dữ liệu giữa các test trong cùng thẻ `<test>`, ví dụ lưu token sau khi đăng nhập một lần để các test sau dùng lại.
+
+**Ví dụ:**
+
+```java
+@BeforeClass
+public void login(ITestContext context) {
+    String token = authApi.login("tester01", "Abc@1234");   // đăng nhập một lần
+    context.setAttribute("token", token);
+}
+
+@Test
+public void getProfile(ITestContext context) {
+    String token = (String) context.getAttribute("token");
+    System.out.println("Đang chạy trong <test>: " + context.getName());
+    // dùng token để gọi API hoặc mở trang đã đăng nhập
+}
+```
+
+**Điểm cần nhớ:**
+- Thông tin của `<test>` đang chạy + **chia sẻ dữ liệu**: `setAttribute` / `getAttribute`.
+
+#### TNG12. Các thuộc tính `priority`, `dependsOnMethods`, `enabled`, `invocationCount` dùng để làm gì?
+
+**Trả lời mẫu:**
+> `priority` quy định thứ tự chạy, số nhỏ chạy trước; nếu không đặt, TestNG chạy theo thứ tự tên method. `dependsOnMethods` khai báo test này phụ thuộc test khác — nếu test kia fail thì test này bị skip. `enabled = false` tạm tắt một test. `invocationCount` chạy một test nhiều lần. Tuy vậy em hạn chế dùng priority và dependsOnMethods, vì chúng làm các test phụ thuộc nhau, khó chạy riêng và khó chạy song song.
+
+**Ví dụ:**
+
+```java
+@Test(priority = 1)
+public void createOrder() { /* ... */ }
+
+@Test(priority = 2, dependsOnMethods = "createOrder")
+public void cancelOrder() { /* bị skip nếu createOrder fail */ }
+
+@Test(enabled = false)      // tạm tắt khi đang chờ fix bug
+public void exportReport() { /* ... */ }
+
+@Test(invocationCount = 3)
+public void searchProduct() { /* chạy 3 lần */ }
+```
+
+**Điểm cần nhớ:**
+- Test tốt nên **độc lập** → hạn chế `priority` và `dependsOnMethods`.
+
+#### TNG13. Listener trong TestNG là gì? Report của TestNG nằm ở đâu?
+
+**Trả lời mẫu:**
+> Listener là class lắng nghe các sự kiện trong lúc chạy test như test bắt đầu, pass, fail, skip để thực hiện hành động tương ứng. Phổ biến nhất là implement `ITestListener` và override `onTestFailure` để tự chụp screenshot khi test fail, hoặc ghi log vào report. Listener khai báo bằng annotation `@Listeners` trên class test, hoặc thẻ `<listeners>` trong testng.xml. TestNG tự tạo report HTML trong thư mục `test-output`; khi chạy bằng Maven thì report nằm trong `target/surefire-reports`.
+
+**Ví dụ:**
+
+```java
+public class ScreenshotListener implements ITestListener {
+    @Override
+    public void onTestFailure(ITestResult result) {
+        WebDriver driver = DriverManager.getDriver();
+        File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+        System.out.println("Fail: " + result.getName() + " — " + screenshot.getAbsolutePath());
+    }
+}
+
+@Listeners(ScreenshotListener.class)
+public class LoginTest extends BaseTest { /* ... */ }
+```
+
+**Điểm cần nhớ:**
+- `ITestListener.onTestFailure` → **chụp screenshot khi fail**.
+- Report: `test-output` (TestNG) hoặc `target/surefire-reports` (Maven).
+
+---
+
+## 5. Database SQL — PostgreSQL
+
+### 5.0. Database mẫu dùng trong toàn bộ phần SQL
 
 ```sql
 users    (id, full_name, email, phone, status, created_at, updated_at)
@@ -808,12 +1863,12 @@ orders   (id, user_id, product_id, quantity, total_amount, status, created_at)
 
 *Lưu ý: user 3 và user 4 chưa có đơn hàng; product 5 (Tablet T10) chưa được đặt — dùng để minh họa LEFT/RIGHT JOIN.*
 
-### 3.1. SQL Fundamentals
+### 5.1. SQL Fundamentals
 
 #### SQL01. SQL là gì? Tester sử dụng SQL để làm gì?
 
 **Trả lời mẫu:**
-> SQL (Structured Query Language) là ngôn ngữ dùng để truy vấn và thao tác dữ liệu trong cơ sở dữ liệu quan hệ như MySQL, SQL Server, PostgreSQL. Tester chủ yếu dùng câu lệnh SELECT để kiểm tra dữ liệu: verify dữ liệu sau khi thao tác trên UI hoặc gọi API, tìm test data, phát hiện dữ liệu sai, thiếu hoặc trùng lặp. Trên môi trường test, khi được phép, tester có thể dùng INSERT hoặc UPDATE để chuẩn bị test data.
+> SQL (Structured Query Language) là ngôn ngữ dùng để truy vấn và thao tác dữ liệu trong cơ sở dữ liệu quan hệ như PostgreSQL, MySQL, SQL Server. Tester chủ yếu dùng câu lệnh SELECT để kiểm tra dữ liệu: verify dữ liệu sau khi thao tác trên UI hoặc gọi API, tìm test data, phát hiện dữ liệu sai, thiếu hoặc trùng lặp. Trên môi trường test, khi được phép, tester có thể dùng INSERT hoặc UPDATE để chuẩn bị test data.
 
 **Giải thích:**
 
@@ -883,7 +1938,7 @@ SELECT * FROM users WHERE id = 2;  -- Luôn trả về tối đa 1 dòng vì id 
 #### SQL05. Bạn biết những kiểu dữ liệu phổ biến nào trong SQL?
 
 **Trả lời mẫu:**
-> Các kiểu dữ liệu phổ biến gồm: INT, BIGINT cho số nguyên; DECIMAL cho số thập phân chính xác như tiền tệ; VARCHAR cho chuỗi có độ dài thay đổi; TEXT cho chuỗi dài; DATE, DATETIME hoặc TIMESTAMP cho ngày giờ; và BOOLEAN cho giá trị đúng/sai. Khi test, em dựa vào kiểu dữ liệu và độ dài cột để thiết kế test case, ví dụ cột VARCHAR(50) thì em test nhập 50 và 51 ký tự.
+> Các kiểu dữ liệu phổ biến gồm: INT, BIGINT cho số nguyên; DECIMAL cho số thập phân chính xác như tiền tệ; VARCHAR cho chuỗi có độ dài thay đổi; TEXT cho chuỗi dài; DATE, TIMESTAMP cho ngày giờ; và BOOLEAN cho giá trị đúng/sai. Khi test, em dựa vào kiểu dữ liệu và độ dài cột để thiết kế test case, ví dụ cột VARCHAR(50) thì em test nhập 50 và 51 ký tự.
 
 **Giải thích:**
 
@@ -894,7 +1949,7 @@ SELECT * FROM users WHERE id = 2;  -- Luôn trả về tối đa 1 dòng vì id 
 | `VARCHAR(n)` | Chuỗi tối đa n ký tự | full_name, email |
 | `TEXT` | Chuỗi dài | description |
 | `DATE` | Ngày | birthday |
-| `DATETIME` / `TIMESTAMP` | Ngày + giờ | created_at, updated_at |
+| `TIMESTAMP` (MySQL: `DATETIME`) | Ngày + giờ | created_at, updated_at |
 | `BOOLEAN` / `BIT` | Đúng/Sai | is_deleted, is_active |
 
 **Ví dụ:** Cột `full_name VARCHAR(50)` → test case: nhập đúng 50 ký tự (lưu thành công), nhập 51 ký tự (UI/API phải báo lỗi, không được lỗi 500 hoặc tự cắt chuỗi khi chưa có quy định).
@@ -902,7 +1957,7 @@ SELECT * FROM users WHERE id = 2;  -- Luôn trả về tối đa 1 dòng vì id 
 **Điểm cần nhớ:**
 - Kiểu dữ liệu và độ dài cột là nguồn để thiết kế test case biên (BVA).
 
-### 3.2. Query cơ bản
+### 5.2. Query cơ bản
 
 #### SQL06. Câu lệnh SELECT dùng để làm gì?
 
@@ -1058,14 +2113,14 @@ SELECT * FROM users WHERE email LIKE '%@gmail.com';
 -- Tên bắt đầu bằng "Nguyen"
 SELECT * FROM users WHERE full_name LIKE 'Nguyen%';
 
--- Tên sản phẩm có chứa "phone" → Phone X, Headphone Z
-SELECT * FROM products WHERE name LIKE '%phone%';
+-- Tên sản phẩm có chứa "phone", không phân biệt hoa/thường → Phone X, Headphone Z
+SELECT * FROM products WHERE name ILIKE '%phone%';   -- PostgreSQL: LIKE phân biệt hoa/thường
 
 -- Email có đúng 2 ký tự trước dấu @ → an@gmail.com
 SELECT * FROM users WHERE email LIKE '__@%';
 ```
 
-**Giải thích:** Việc LIKE có phân biệt chữ hoa/thường hay không phụ thuộc vào cấu hình (collation) của database; MySQL mặc định thường không phân biệt.
+**Giải thích:** Trong PostgreSQL, `LIKE` **phân biệt** chữ hoa/thường — muốn không phân biệt thì dùng `ILIKE`. Với MySQL, việc phân biệt phụ thuộc cấu hình (collation), mặc định thường không phân biệt.
 
 **Điểm cần nhớ:**
 - `%` = 0 hoặc nhiều ký tự; `_` = đúng 1 ký tự.
@@ -1102,7 +2157,7 @@ SELECT * FROM orders WHERE status NOT IN ('PENDING', 'COMPLETED', 'CANCELLED');
 -- Giá từ 1 triệu đến 15 triệu (bao gồm biên) → Phone X, Headphone Z, Tablet T10
 SELECT name, price FROM products WHERE price BETWEEN 1000000 AND 15000000;
 
--- Cẩn thận với DATETIME: '2026-05-31' được hiểu là '2026-05-31 00:00:00'
+-- Cẩn thận với TIMESTAMP: '2026-05-31' được hiểu là '2026-05-31 00:00:00'
 -- → đơn tạo lúc 2026-05-31 10:00 sẽ bị bỏ sót. Cách an toàn hơn:
 SELECT * FROM orders
 WHERE created_at >= '2026-05-01' AND created_at < '2026-06-01';
@@ -1110,7 +2165,7 @@ WHERE created_at >= '2026-05-01' AND created_at < '2026-06-01';
 
 **Điểm cần nhớ:**
 - BETWEEN **bao gồm** cả 2 biên.
-- Với DATETIME nên dùng `>= ngày_đầu AND < ngày_sau_ngày_cuối`.
+- Với TIMESTAMP nên dùng `>= ngày_đầu AND < ngày_sau_ngày_cuối`.
 
 #### SQL15. Làm sao tìm các bản ghi có giá trị NULL? Vì sao không dùng `= NULL`?
 
@@ -1136,7 +2191,7 @@ SELECT * FROM users WHERE phone = NULL;
 - Dùng `IS NULL` / `IS NOT NULL`, không dùng `= NULL`.
 - `NULL` ≠ `''` ≠ `0`.
 
-### 3.3. Aggregate Functions
+### 5.3. Aggregate Functions
 
 #### SQL16. Các hàm tổng hợp (Aggregate Functions) gồm những hàm nào? COUNT(*) và COUNT(column) khác nhau thế nào?
 
@@ -1165,7 +2220,7 @@ SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products;
 - `COUNT(*)` đếm mọi dòng; `COUNT(column)` bỏ qua NULL.
 - Các hàm SUM, AVG, MIN, MAX cũng bỏ qua giá trị NULL.
 
-### 3.4. Grouping
+### 5.4. Grouping
 
 #### SQL17. GROUP BY dùng để làm gì?
 
@@ -1262,7 +2317,7 @@ HAVING SUM(total_amount) > 5000000; -- lọc nhóm sau
 **Điểm cần nhớ:**
 - WHERE = trước nhóm, lọc dòng. HAVING = sau nhóm, lọc nhóm.
 
-### 3.5. JOIN
+### 5.5. JOIN
 
 #### SQL20. Vì sao cần JOIN? Làm sao xác định điều kiện JOIN?
 
@@ -1439,7 +2494,7 @@ WHERE o.id = 101;
 **Điểm cần nhớ:**
 - JOIN nhiều bảng = JOIN từng bảng một, **mỗi JOIN một điều kiện ON**.
 
-### 3.6. Subquery cơ bản
+### 5.6. Subquery cơ bản
 
 #### SQL26. Subquery là gì? Khi nào dùng? Cho ví dụ.
 
@@ -1475,7 +2530,7 @@ WHERE id NOT IN (SELECT user_id FROM orders);
 - Subquery = query lồng trong query, chạy bên trong trước.
 - Trả về 1 giá trị → dùng `=, >, <`; trả về danh sách → dùng `IN`.
 
-### 3.7. Data Validation — Tester dùng SQL để kiểm tra dữ liệu
+### 5.7. Data Validation — Tester dùng SQL để kiểm tra dữ liệu
 
 #### SQL27. Sau khi thực hiện một thao tác trên UI, bạn dùng SQL để kiểm tra dữ liệu như thế nào?
 
@@ -1561,7 +2616,7 @@ SELECT id, full_name, email, phone, updated_at FROM users WHERE id = 2;
 -- Hard delete → Expected: 0
 SELECT COUNT(*) FROM orders WHERE id = 102;
 
--- Soft delete (giả sử bảng có cột is_deleted) → Expected: is_deleted = 1
+-- Soft delete (giả sử bảng có cột is_deleted) → Expected: is_deleted = true
 SELECT id, is_deleted FROM orders WHERE id = 102;
 
 -- Dữ liệu liên quan: xóa user 1 thì các đơn hàng của user 1 được xử lý thế nào?
@@ -1713,966 +2768,382 @@ UPDATE users SET status = 'ACTIVE' WHERE email = 'test_0601@gmail.com';
 - Ưu tiên `SELECT`; `UPDATE`/`DELETE` phải có `WHERE` và chạy `SELECT` kiểm tra trước.
 - Môi trường test dùng chung → thao tác sai ảnh hưởng cả team.
 
----
+### 5.8. ER Model & PostgreSQL
 
-## 4. API Testing Basic
-
-### 4.1. API Fundamentals
-
-#### API01. API là gì?
+#### SQL36. ER Model là gì? Gồm những thành phần nào?
 
 **Trả lời mẫu:**
-> API (Application Programming Interface) là giao diện giúp các phần mềm hoặc các thành phần của hệ thống giao tiếp và trao đổi dữ liệu với nhau theo một quy tắc đã thống nhất. Ví dụ khi người dùng mở ứng dụng mua sắm, ứng dụng sẽ gọi API tới server để lấy danh sách sản phẩm và hiển thị lên màn hình.
+> ER Model (Entity–Relationship Model) là mô hình dùng để thiết kế database ở mức khái niệm, mô tả dữ liệu bằng ba thành phần: Entity — đối tượng cần lưu như User, Order, Product, thường trở thành bảng; Attribute — thuộc tính của đối tượng như email, price, trở thành cột; và Relationship — mối quan hệ giữa các đối tượng, ví dụ một User đặt nhiều Order. Sơ đồ thể hiện mô hình này gọi là ERD. Tester đọc ERD để hiểu dữ liệu được lưu ở đâu và các bảng liên kết với nhau thế nào khi viết câu query kiểm tra.
 
-**Giải thích:** Hình ảnh dễ nhớ — nhà hàng: **khách hàng** (client) gọi món qua **người phục vụ** (API), người phục vụ chuyển yêu cầu xuống **bếp** (server), sau đó mang món ăn (response) trở lại cho khách. Khách không cần biết bếp nấu như thế nào.
-
-**Ví dụ:** Web và mobile app của cùng một hệ thống đều gọi chung API `GET /api/products` để lấy danh sách sản phẩm.
-
-**Điểm cần nhớ:**
-- API = cầu nối giao tiếp giữa các hệ thống/thành phần.
-
-#### API02. API Testing là gì?
-
-**Trả lời mẫu:**
-> API Testing là kiểm tra trực tiếp các API ở tầng backend mà không cần thông qua giao diện người dùng. Tester gửi request tới API rồi kiểm tra response: status code, dữ liệu trả về, headers, thời gian phản hồi, cách xử lý lỗi, phân quyền và dữ liệu được lưu trong database.
-
-**Giải thích:** API Testing kiểm tra phần "logic nghiệp vụ" của hệ thống. Các khía cạnh cần kiểm tra:
-
-| Khía cạnh | Ví dụ |
-|---|---|
-| Functional | API trả về đúng dữ liệu, xử lý đúng nghiệp vụ |
-| Validation | Từ chối dữ liệu không hợp lệ với status và message phù hợp |
-| Security | Authentication, Authorization, không lộ dữ liệu nhạy cảm |
-| Data | Dữ liệu được lưu đúng vào database |
-| Performance cơ bản | Thời gian phản hồi chấp nhận được |
-
-**Ví dụ:** Dùng Postman gửi `POST /api/login` với email và password, kiểm tra status `200`, response có `token`.
-
-**Điểm cần nhớ:**
-- API Testing = gửi request → kiểm tra response + dữ liệu, không cần UI.
-
-#### API03. Vì sao cần API Testing khi đã có UI Testing?
-
-**Trả lời mẫu:**
-> API Testing giúp test sớm hơn vì có thể test ngay khi backend xong, chưa cần UI. API test chạy nhanh và ổn định hơn UI test, giúp phát hiện lỗi logic ở tầng backend và dễ khoanh vùng lỗi. Ngoài ra, có những lỗi UI che giấu: UI chặn dữ liệu sai nhưng nếu gọi thẳng API thì backend vẫn nhận — đây có thể là lỗi nghiêm trọng mà chỉ API Testing mới phát hiện được.
-
-**Giải thích:**
-- **Test sớm** (shift-left): backend xong là test được.
-- **Nhanh, ổn định**: không phụ thuộc giao diện, ít thay đổi hơn UI.
-- **Khoanh vùng lỗi**: biết lỗi ở frontend hay backend.
-- **Phát hiện lỗi bị UI che giấu**: validation chỉ có ở UI mà không có ở backend.
-- **Một API dùng cho nhiều client** (web, mobile) → test API một lần, lợi cho tất cả.
-- **Dễ automation**.
-
-**Ví dụ:** UI không cho nhập số lượng âm. Nhưng khi gọi `POST /api/orders` với `"quantity": -1` thì backend vẫn tạo đơn hàng và tổng tiền âm → bug nghiêm trọng.
-
-**Điểm cần nhớ:**
-- Sớm – Nhanh – Ổn định – Khoanh vùng lỗi – Phát hiện lỗi UI che giấu.
-
-#### API04. Client và Server là gì?
-
-**Trả lời mẫu:**
-> Client là phía gửi yêu cầu, ví dụ trình duyệt web, mobile app hoặc Postman. Server là phía nhận yêu cầu, xử lý logic, làm việc với database và trả kết quả về cho client. Client và server giao tiếp với nhau qua giao thức HTTP bằng cơ chế request – response.
-
-**Ví dụ:** Khi em bấm "Send" trong Postman, Postman đóng vai trò client gửi request tới server; server xử lý và trả về response hiển thị trong Postman.
+**Ví dụ:** ERD của database mẫu:
 
 ```text
-Client (Browser / App / Postman)  ── Request ──>  Server  ──>  Database
-                                  <── Response ──
+users (1) ────────< (n) orders (n) >──────── (1) products
+  id (PK)                id (PK)                  id (PK)
+  full_name              user_id (FK)             name
+  email                  product_id (FK)          price
+                         quantity, total_amount
 ```
 
 **Điểm cần nhớ:**
-- Client gửi request; Server xử lý và trả response.
+- Entity → **bảng**; Attribute → **cột**; Relationship → **khóa ngoại**.
+- ERD giúp viết đúng điều kiện JOIN.
 
-#### API05. Một Request và một Response gồm những thành phần nào?
+#### SQL37. Các loại quan hệ 1-1, 1-n, n-n khác nhau thế nào? Quan hệ n-n được thiết kế ra sao?
 
 **Trả lời mẫu:**
-> Request gồm: HTTP Method như GET, POST; URL hay endpoint, có thể kèm path parameter và query parameter; Headers như Content-Type, Authorization; và Body chứa dữ liệu gửi lên, thường ở dạng JSON. Response gồm: Status Code như 200, 404; Headers; và Body chứa dữ liệu trả về.
-
-**Giải thích:**
-
-| Request | Response |
-|---|---|
-| Method | Status Code |
-| URL (Endpoint + Params) | Headers |
-| Headers | Body |
-| Body (nếu có) | (Thời gian phản hồi — Postman hiển thị) |
+> Quan hệ 1-1: một bản ghi bảng A ứng với đúng một bản ghi bảng B, ví dụ users và user_profiles. Quan hệ 1-n: một bản ghi bảng A ứng với nhiều bản ghi bảng B, ví dụ một user có nhiều orders — khóa ngoại đặt ở bảng phía "nhiều", tức `orders.user_id`. Quan hệ n-n: một đơn hàng có nhiều sản phẩm và một sản phẩm nằm trong nhiều đơn hàng — database không lưu trực tiếp được nên phải tách bằng một bảng trung gian, ví dụ `order_items` chứa `order_id` và `product_id`.
 
 **Ví dụ:**
-
-```http
-POST /api/v1/login HTTP/1.1
-Host: api.example.com
-Content-Type: application/json
-
-{
-  "email": "an@gmail.com",
-  "password": "Abc@1234"
-}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "token": "eyJhbGciOiJIUzI1NiIs...",
-  "user": { "id": 1, "email": "an@gmail.com" }
-}
-```
-
-**Điểm cần nhớ:**
-- Request: **Method + URL + Headers + Body**.
-- Response: **Status Code + Headers + Body**.
-
-#### API06. REST API là gì?
-
-**Trả lời mẫu:**
-> REST API là kiểu thiết kế API dựa trên giao thức HTTP. Mỗi đối tượng dữ liệu được gọi là resource và được xác định bằng URL, ví dụ `/users`, `/orders`. Các hành động trên resource được thể hiện bằng HTTP method như GET để lấy, POST để tạo, PUT/PATCH để cập nhật, DELETE để xóa. REST API là stateless — mỗi request phải tự mang đủ thông tin như token, server không ghi nhớ trạng thái giữa các request. Dữ liệu thường ở dạng JSON.
-
-**Ví dụ:**
-
-| Hành động | Method + Endpoint |
-|---|---|
-| Lấy danh sách user | `GET /users` |
-| Lấy user có id = 1 | `GET /users/1` |
-| Tạo user mới | `POST /users` |
-| Cập nhật toàn bộ user 1 | `PUT /users/1` |
-| Cập nhật một phần user 1 | `PATCH /users/1` |
-| Xóa user 1 | `DELETE /users/1` |
-
-**Điểm cần nhớ:**
-- Resource = URL (danh từ); Hành động = HTTP Method; **Stateless**; thường dùng **JSON**.
-
-#### API07. Endpoint là gì?
-
-**Trả lời mẫu:**
-> Endpoint là địa chỉ URL cụ thể mà client gọi tới để truy cập một chức năng của API. Endpoint gồm base URL và path. Một endpoint kết hợp với một HTTP method tạo thành một API cụ thể, ví dụ `GET /api/v1/users/1` để lấy thông tin user có id bằng 1.
-
-**Ví dụ:**
-
-```text
-https://api.example.com/api/v1/users/1
-└──── Base URL ───────┘└─── Path ────┘
-```
-
-Cùng endpoint `/api/v1/users/1` nhưng `GET` là lấy thông tin, `DELETE` là xóa user.
-
-**Điểm cần nhớ:**
-- Endpoint = Base URL + Path. **Method + Endpoint** = một API cụ thể.
-
-#### API08. API Contract là gì? Tester sử dụng nó như thế nào?
-
-**Trả lời mẫu:**
-> API Contract là bản thỏa thuận mô tả cách sử dụng API giữa bên cung cấp và bên sử dụng, gồm: endpoint, method, headers, request parameters, cấu trúc request body với trường bắt buộc và kiểu dữ liệu, các status code có thể trả về, cấu trúc response và định dạng lỗi. Thường được viết bằng Swagger/OpenAPI. Với tester, API Contract đóng vai trò như requirement để thiết kế test case; response sai so với contract, ví dụ thiếu field hay sai kiểu dữ liệu, là bug.
-
-**Ví dụ:**
-
-| Mục | Nội dung |
-|---|---|
-| Endpoint | `POST /api/v1/users` |
-| Headers | `Content-Type: application/json`, `Authorization: Bearer <token>` |
-| Request body | `fullName` (string, bắt buộc, 1–50 ký tự), `email` (string, bắt buộc, đúng định dạng, duy nhất), `phone` (string, không bắt buộc) |
-| Response 201 | `{ "id": number, "fullName": string, "email": string, "createdAt": string }` |
-| Response lỗi | `400` dữ liệu không hợp lệ, `401` thiếu token, `409` email đã tồn tại |
-
-**Điểm cần nhớ:**
-- API Contract (Swagger/OpenAPI) = "requirement" của API Testing.
-
-### 4.2. HTTP Fundamentals
-
-#### API09. Các HTTP Method phổ biến là gì? Khi nào dùng từng method?
-
-**Trả lời mẫu:**
-> GET dùng để lấy dữ liệu và không làm thay đổi dữ liệu trên server. POST dùng để tạo mới dữ liệu hoặc thực hiện một hành động như login. PUT dùng để cập nhật toàn bộ một resource. PATCH dùng để cập nhật một phần resource. DELETE dùng để xóa resource.
-
-**Giải thích:**
-
-| Method | Mục đích | Ví dụ | Có body? | Status thành công thường gặp |
-|---|---|---|---|---|
-| **GET** | Lấy dữ liệu | `GET /users/1` | Không | 200 |
-| **POST** | Tạo mới / thực hiện hành động | `POST /users`, `POST /login` | Có | 201 (tạo mới), 200 |
-| **PUT** | Cập nhật toàn bộ (thay thế) | `PUT /users/1` | Có | 200 hoặc 204 |
-| **PATCH** | Cập nhật một phần | `PATCH /users/1` | Có | 200 hoặc 204 |
-| **DELETE** | Xóa | `DELETE /users/1` | Thường không | 200 hoặc 204 |
-
-**Ví dụ:** Lấy chi tiết sản phẩm → `GET /products/2`. Tạo đơn hàng → `POST /orders`. Đổi số điện thoại → `PATCH /users/2`. Hủy/xóa đơn hàng → `DELETE /orders/102` (hoặc tùy thiết kế API).
-
-**Điểm cần nhớ:**
-- GET = đọc; POST = tạo; PUT = thay toàn bộ; PATCH = sửa một phần; DELETE = xóa.
-
-#### API10. PUT và PATCH khác nhau như thế nào?
-
-**Trả lời mẫu:**
-> PUT dùng để cập nhật **toàn bộ** resource — client gửi đầy đủ tất cả các trường, và những trường không gửi có thể bị ghi đè thành rỗng hoặc giá trị mặc định tùy cách API xử lý. PATCH dùng để cập nhật **một phần** — chỉ gửi những trường cần thay đổi, các trường khác giữ nguyên. Khi test PATCH, em luôn kiểm tra các trường không gửi lên không bị thay đổi.
-
-**Ví dụ:** User 2 hiện có: `fullName = "Tran Thi Binh"`, `email = "binh@gmail.com"`, `phone = null`.
-
-```http
-PUT /api/users/2
-{
-  "fullName": "Tran Thi Binh",
-  "email": "binh@gmail.com",
-  "phone": "0902222222"
-}
-```
-
-```http
-PATCH /api/users/2
-{
-  "phone": "0902222222"
-}
-```
-
-Cả hai đều đổi `phone`. Nhưng nếu gửi `PUT` mà chỉ có `phone`, API có thể trả lỗi `400` hoặc ghi đè `fullName`, `email` thành null — cần kiểm tra theo API Contract.
-
-**Điểm cần nhớ:**
-- PUT = thay thế **toàn bộ**. PATCH = sửa **một phần**.
-- Test PATCH: trường không gửi phải **giữ nguyên**.
-
-#### API11. Idempotent là gì? Method nào có tính Idempotent?
-
-**Trả lời mẫu:**
-> Idempotent nghĩa là gửi cùng một request một lần hay nhiều lần liên tiếp thì **trạng thái dữ liệu trên server** vẫn giống nhau. GET, PUT, DELETE có tính idempotent. POST không idempotent vì mỗi lần gọi có thể tạo thêm một bản ghi mới. PATCH không được đảm bảo idempotent, tùy cách API được thiết kế.
-
-**Giải thích:**
-
-| Method | Idempotent? | Lý do |
-|---|---|---|
-| GET | Có | Chỉ đọc, không thay đổi dữ liệu |
-| PUT | Có | Gửi 1 lần hay 5 lần, kết quả cuối vẫn là dữ liệu đó |
-| DELETE | Có | Xóa rồi thì gọi lại vẫn là "đã bị xóa" (lần 2 có thể trả 404, nhưng trạng thái server không đổi) |
-| POST | Không | Mỗi lần gọi có thể tạo thêm 1 bản ghi |
-| PATCH | Không đảm bảo | Ví dụ PATCH "tăng số lượng thêm 1" thì mỗi lần gọi kết quả khác nhau |
-
-Idempotent nói về **trạng thái server**, không phải response giống hệt nhau.
-
-**Ví dụ (ý tưởng test):** Double-click nút "Đặt hàng" → frontend có thể gửi `POST /orders` hai lần → kiểm tra hệ thống có tạo **2 đơn trùng** hay không.
-
-**Điểm cần nhớ:**
-- Idempotent: **GET, PUT, DELETE**. Không idempotent: **POST** (PATCH tùy thiết kế).
-
-### 4.3. HTTP Status Codes
-
-#### API12. HTTP Status Code chia thành những nhóm nào? Kể các status code phổ biến.
-
-**Trả lời mẫu:**
-> Status code chia thành 5 nhóm: 1xx là thông tin, 2xx là thành công, 3xx là chuyển hướng, 4xx là lỗi phía client — request sai hoặc không có quyền, và 5xx là lỗi phía server. Các mã phổ biến em hay gặp là 200, 201, 204, 400, 401, 403, 404, 409, 422 và 500.
-
-**Giải thích:**
-
-| Code | Ý nghĩa | Tình huống test ví dụ |
-|---|---|---|
-| **200 OK** | Request thành công, có dữ liệu trả về | `GET /users/1` với user tồn tại |
-| **201 Created** | Tạo mới thành công | `POST /users` với dữ liệu hợp lệ |
-| **204 No Content** | Thành công nhưng không có body | `DELETE /users/5` thành công |
-| **400 Bad Request** | Request sai: thiếu trường, sai kiểu, JSON sai cú pháp | `POST /users` thiếu `email` |
-| **401 Unauthorized** | Chưa xác thực: thiếu token, token sai hoặc hết hạn | Gọi `GET /users/1` không có token |
-| **403 Forbidden** | Đã xác thực nhưng không có quyền | User thường gọi `DELETE /users/5` (API dành cho admin) |
-| **404 Not Found** | Không tìm thấy resource hoặc endpoint | `GET /users/99999` |
-| **409 Conflict** | Xung đột với trạng thái dữ liệu hiện tại | Đăng ký email đã tồn tại |
-| **422 Unprocessable Content** | Đúng cú pháp nhưng dữ liệu không hợp lệ về mặt nghiệp vụ | `"age": -5`, ngày kết thúc trước ngày bắt đầu |
-| **500 Internal Server Error** | Lỗi xảy ra phía server | Server gặp exception khi xử lý request |
-
-**Lưu ý:** Mỗi dự án có quy ước riêng — nhiều API dùng `400` cho mọi lỗi validation thay vì `422`, hoặc `400` thay vì `409`. **Luôn kiểm tra theo API Contract của dự án.**
-
-**Điểm cần nhớ:**
-- 2xx thành công — 4xx lỗi client — 5xx lỗi server.
-
-#### API13. 200, 201 và 204 khác nhau thế nào?
-
-**Trả lời mẫu:**
-> Cả ba đều là thành công. 200 OK là thành công chung, thường có dữ liệu trả về, dùng cho GET hoặc cập nhật. 201 Created là đã **tạo mới** thành công một resource, thường dùng cho POST và response thường chứa resource vừa tạo kèm id. 204 No Content là thành công nhưng **không có body**, thường dùng cho DELETE hoặc cập nhật mà không cần trả dữ liệu.
-
-**Ví dụ:**
-- `GET /products/1` → `200` + thông tin sản phẩm.
-- `POST /products` → `201` + `{ "id": 6, "name": "..." }`.
-- `DELETE /products/6` → `204`, body rỗng.
-
-**Điểm cần nhớ:**
-- 200 = OK chung; 201 = đã tạo mới; 204 = thành công, không có body.
-
-#### API14. 400, 409 và 422 khác nhau thế nào?
-
-**Trả lời mẫu:**
-> 400 Bad Request là request không hợp lệ về mặt hình thức như JSON sai cú pháp, thiếu trường bắt buộc hoặc sai kiểu dữ liệu. 422 Unprocessable Content là request đúng cú pháp nhưng dữ liệu không thỏa mãn quy tắc nghiệp vụ, ví dụ tuổi âm. 409 Conflict là request xung đột với dữ liệu đang có, ví dụ tạo tài khoản với email đã tồn tại. Tuy nhiên mỗi dự án có thể quy ước khác nên em luôn đối chiếu với API Contract.
-
-**Ví dụ:**
-
-| Request | Status phù hợp |
-|---|---|
-| Body: `{ "email": "a@gmail.com", }` (JSON thừa dấu phẩy) | 400 |
-| Body thiếu trường `email` bắt buộc | 400 |
-| `"age": -5` (đúng kiểu số nhưng sai nghiệp vụ) | 422 (hoặc 400 tùy dự án) |
-| Đăng ký với email đã tồn tại | 409 (hoặc 400 tùy dự án) |
-
-**Điểm cần nhớ:**
-- 400 = sai **hình thức**; 422 = sai **nghiệp vụ**; 409 = **xung đột** dữ liệu hiện có.
-
-#### API15. 401 Unauthorized và 403 Forbidden khác nhau thế nào?
-
-**Trả lời mẫu:**
-> 401 là lỗi **xác thực** — server không biết bạn là ai, do không gửi token, token sai hoặc token đã hết hạn. 403 là lỗi **phân quyền** — server biết bạn là ai nhưng bạn không có quyền thực hiện hành động đó, ví dụ user thường gọi API dành cho admin.
-
-**Giải thích:**
-- **401** → *"Bạn là ai?"* → liên quan **Authentication**.
-- **403** → *"Tôi biết bạn là ai, nhưng bạn không được phép."* → liên quan **Authorization**.
-
-**Ví dụ:**
-- Gọi `GET /api/users` không có header Authorization → `401`.
-- Đăng nhập bằng tài khoản role USER, gọi `DELETE /api/users/3` (chỉ ADMIN được phép) → `403`.
-
-**Điểm cần nhớ:**
-- 401 = chưa xác thực. 403 = không có quyền.
-
-#### API16. 404 và 500 có ý nghĩa gì? Khi nào 500 được xem là bug?
-
-**Trả lời mẫu:**
-> 404 Not Found nghĩa là không tìm thấy resource hoặc endpoint, ví dụ gọi user có id không tồn tại hoặc gõ sai đường dẫn API. 500 Internal Server Error nghĩa là server gặp lỗi khi xử lý request. Với em, 500 gần như luôn là bug cần báo cáo: nếu request hợp lệ thì server phải xử lý thành công, còn nếu request không hợp lệ thì server phải trả về lỗi 4xx với thông báo rõ ràng, không được trả 500.
-
-**Ví dụ:**
-- `GET /api/users/99999` (không tồn tại) → Expected `404`.
-- `POST /api/users` với `"email": 12345` (sai kiểu) → Expected `400`. Nếu thực tế trả `500` → **bug**: server chưa validate dữ liệu đầu vào.
-
-**Điểm cần nhớ:**
-- 404 = không tìm thấy. 500 = lỗi server → gần như luôn là bug.
-- Input sai phải trả **4xx**, không phải **500**.
-
-### 4.4. Request và Response
-
-#### API17. Headers là gì? Kể một số headers phổ biến.
-
-**Trả lời mẫu:**
-> Headers là các cặp key–value chứa thông tin bổ sung cho request hoặc response. Request headers phổ biến gồm Content-Type cho biết định dạng body gửi lên, Authorization chứa thông tin xác thực như Bearer token, và Accept cho biết định dạng client muốn nhận. Response headers phổ biến gồm Content-Type, Content-Length, Set-Cookie, Cache-Control.
-
-**Giải thích:**
-
-| Header | Loại | Ví dụ giá trị |
-|---|---|---|
-| `Content-Type` | Request/Response | `application/json` |
-| `Authorization` | Request | `Bearer eyJhbGciOi...` |
-| `Accept` | Request | `application/json` |
-| `Content-Length` | Response | `256` |
-| `Set-Cookie` | Response | `sessionId=abc123; HttpOnly` |
-| `Cache-Control` | Response | `no-cache` |
-
-**Ví dụ (ý tưởng test):**
-- Không gửi header `Authorization` cho API cần đăng nhập → expected `401`.
-- Response phải có `Content-Type: application/json`.
-
-**Điểm cần nhớ:**
-- Request quan trọng nhất: `Content-Type`, `Authorization`.
-
-#### API18. Query Parameter và Path Parameter khác nhau thế nào?
-
-**Trả lời mẫu:**
-> Path Parameter là một phần của đường dẫn, dùng để xác định một resource cụ thể, ví dụ `/users/2` thì số 2 là id của user. Query Parameter nằm sau dấu chấm hỏi, dạng key=value nối với nhau bằng dấu &, dùng để lọc, sắp xếp hoặc phân trang, ví dụ `/products?category=Phone&page=1&limit=10`.
-
-**Giải thích:**
-
-| Tiêu chí | Path Parameter | Query Parameter |
-|---|---|---|
-| Vị trí | Trong path | Sau dấu `?` |
-| Mục đích | Xác định resource cụ thể | Lọc, sắp xếp, tìm kiếm, phân trang |
-| Ví dụ | `/users/2`, `/orders/101` | `/products?category=Phone&sort=price` |
-| Bắt buộc | Thường bắt buộc | Thường không bắt buộc |
-
-**Ví dụ (ý tưởng test):**
-- Path: `/users/99999` (không tồn tại) → `404`; `/users/abc` (sai kiểu) → `400` hoặc `404` theo contract.
-- Query: `page=0`, `limit=-1`, `limit=100000`, `sort=abc` (giá trị không hỗ trợ) → kiểm tra API xử lý hợp lý.
-
-**Điểm cần nhớ:**
-- Path = **xác định** resource. Query = **lọc/sắp xếp/phân trang**.
-
-#### API19. Request Body là gì? JSON là gì?
-
-**Trả lời mẫu:**
-> Request Body là phần dữ liệu client gửi lên server, thường dùng với POST, PUT, PATCH. JSON là định dạng dữ liệu phổ biến nhất cho body, gồm các cặp key–value, hỗ trợ các kiểu dữ liệu: string, number, boolean, null, object và array. Khi test, em thử các trường hợp thiếu trường bắt buộc, sai kiểu dữ liệu, giá trị null, chuỗi rỗng và JSON sai cú pháp.
-
-**Ví dụ:**
-
-```json
-{
-  "fullName": "Nguyen Van An",
-  "age": 25,
-  "isActive": true,
-  "phone": null,
-  "address": {
-    "city": "Nha Trang",
-    "country": "Vietnam"
-  },
-  "roles": ["USER", "EDITOR"]
-}
-```
-
-| Kiểu | Ví dụ trong JSON |
-|---|---|
-| string | `"fullName": "Nguyen Van An"` |
-| number | `"age": 25` |
-| boolean | `"isActive": true` |
-| null | `"phone": null` |
-| object | `"address": { ... }` |
-| array | `"roles": [ ... ]` |
-
-**Ý tưởng test với body:** thiếu trường bắt buộc, sai kiểu (`"age": "abc"`), `null`, chuỗi rỗng `""`, thêm trường lạ, JSON sai cú pháp (thiếu dấu ngoặc, thừa dấu phẩy).
-
-**Điểm cần nhớ:**
-- JSON có 6 kiểu: string, number, boolean, null, object, array.
-
-#### API20. Khi nhận được Response, bạn kiểm tra những gì?
-
-**Trả lời mẫu:**
-> Em kiểm tra status code có đúng không; cấu trúc response body có đủ các trường và đúng kiểu dữ liệu theo API Contract không; giá trị dữ liệu có đúng với input và database không; với trường hợp lỗi thì message có rõ ràng không. Em cũng kiểm tra response headers như Content-Type, thời gian phản hồi, và đảm bảo không trả về thông tin nhạy cảm như password hay chi tiết lỗi hệ thống.
-
-**Giải thích:** Checklist kiểm tra response:
-
-| # | Kiểm tra |
-|---|---|
-| 1 | Status code đúng |
-| 2 | Cấu trúc body: đủ field, đúng kiểu dữ liệu |
-| 3 | Giá trị đúng (so với input, database) |
-| 4 | Error message rõ ràng, đúng field bị lỗi |
-| 5 | Headers: `Content-Type` đúng |
-| 6 | Response time chấp nhận được |
-| 7 | Không lộ dữ liệu nhạy cảm (password, token người khác, stack trace) |
-
-**Ví dụ:** `GET /users/2` trả `200` nhưng body có trường `"password": "123456"` → bug bảo mật dù status đúng.
-
-**Điểm cần nhớ:**
-- Status đúng **chưa đủ** — phải kiểm tra body, headers, thời gian và bảo mật.
-
-#### API21. Authentication và Authorization khác nhau thế nào?
-
-**Trả lời mẫu:**
-> Authentication là **xác thực** — kiểm tra bạn là ai, ví dụ đăng nhập bằng email và password để nhận token. Authorization là **phân quyền** — kiểm tra bạn được phép làm gì, ví dụ chỉ admin mới được xóa user. Authentication diễn ra trước, Authorization diễn ra sau. Lỗi authentication thường trả 401, lỗi authorization thường trả 403.
-
-**Giải thích:**
-
-| | Authentication | Authorization |
-|---|---|---|
-| Câu hỏi | Bạn là ai? | Bạn được làm gì? |
-| Ví dụ | Login, gửi token | Role ADMIN / USER |
-| Thứ tự | Trước | Sau |
-| Lỗi thường gặp | 401 | 403 |
-
-**Ví dụ:** Nhân viên dùng thẻ để vào tòa nhà (Authentication), nhưng chỉ được vào những phòng mà thẻ có quyền (Authorization).
-
-**Điểm cần nhớ:**
-- Authentication = **Who are you?** → 401. Authorization = **What can you do?** → 403.
-
-#### API22. Bearer Token là gì? Bạn test API có Bearer Token như thế nào?
-
-**Trả lời mẫu:**
-> Bearer Token là chuỗi token mà server cấp cho client sau khi đăng nhập thành công. Với các API cần xác thực, client gửi token trong header theo dạng `Authorization: Bearer <token>`. Chữ "Bearer" có nghĩa là ai mang token này thì được truy cập, nên token cần được bảo mật. Token thường có thời hạn. Khi test, em kiểm tra các trường hợp không có token, token sai, token hết hạn và token của user này truy cập dữ liệu của user khác.
-
-**Ví dụ:**
-
-```http
-GET /api/users/1 HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-| Test case | Expected |
-|---|---|
-| Token hợp lệ | 200 |
-| Không gửi token | 401 |
-| Token sai / bị sửa | 401 |
-| Token hết hạn | 401 |
-| Token sau khi logout | 401 (nếu requirement yêu cầu vô hiệu hóa token khi logout) |
-| Token của user A xem dữ liệu riêng của user B | 403 hoặc 404 theo thiết kế |
-
-**Điểm cần nhớ:**
-- Header: `Authorization: Bearer <token>`.
-- Test: có token / không token / token sai / token hết hạn / sai chủ sở hữu.
-
-### 4.5. Postman
-
-#### API23. Postman là gì? Bạn dùng Postman để làm gì?
-
-**Trả lời mẫu:**
-> Postman là công cụ dùng để gửi request tới API và xem response, rất phổ biến trong API Testing. Em dùng Postman để tạo và gửi request, tổ chức request vào Collection, dùng Environment và Variables để chuyển đổi giữa các môi trường, viết script kiểm tra tự động cho response, và chạy nhiều request liên tiếp bằng Collection Runner.
-
-**Giải thích:** Chức năng chính: gửi request, Collection, Environment & Variables, Pre-request Script, Tests (Post-response Script), Collection Runner, xuất request thành cURL để đính kèm vào bug report.
-
-**Điểm cần nhớ:**
-- Postman = công cụ gửi request + kiểm tra response + tổ chức và chạy bộ test API.
-
-#### API24. Bạn tạo và gửi một request trong Postman như thế nào?
-
-**Trả lời mẫu:**
-> Em tạo request mới, chọn HTTP method, nhập URL — thường dùng biến như `{{baseUrl}}`. Nếu có query parameter thì nhập ở tab Params. Ở tab Authorization em chọn Bearer Token và điền token. Ở tab Headers em thêm các header cần thiết. Với POST, PUT, PATCH, em chọn tab Body, chọn raw và JSON rồi nhập dữ liệu. Sau đó bấm Send, xem status code, thời gian, body và headers trả về, rồi lưu request vào Collection.
-
-**Ví dụ:**
-
-```text
-Method : POST
-URL    : {{baseUrl}}/api/v1/users
-Auth   : Bearer Token → {{token}}
-Body   : raw → JSON
-{
-  "fullName": "Le Van Cuong",
-  "email": "cuong.test@gmail.com"
-}
-→ Send → Kiểm tra: Status 201, body có "id", thời gian phản hồi
-```
-
-**Điểm cần nhớ:**
-- Method → URL → Params → Authorization → Headers → Body → Send → Kiểm tra → Save.
-
-#### API25. Environment và Variables trong Postman dùng để làm gì?
-
-**Trả lời mẫu:**
-> Environment là tập hợp các biến cho từng môi trường như DEV, QA, UAT. Ví dụ biến `baseUrl` ở môi trường QA có giá trị khác ở môi trường DEV. Khi viết request, em dùng cú pháp `{{baseUrl}}`, nên khi đổi môi trường chỉ cần chọn Environment khác mà không phải sửa từng request. Variables còn dùng để lưu token, id vừa tạo để các request sau sử dụng.
-
-**Giải thích:** Các phạm vi (scope) của biến, từ rộng đến hẹp:
-
-| Scope | Phạm vi sử dụng |
-|---|---|
-| Global | Toàn bộ workspace |
-| Collection | Trong một collection |
-| Environment | Trong environment đang được chọn |
-| Data | Từ file CSV/JSON khi chạy Collection Runner |
-| Local | Tạm thời, trong lúc chạy script |
-
-Nếu cùng tên biến ở nhiều scope, Postman dùng giá trị ở **scope hẹp nhất**.
-
-**Ví dụ:**
-
-| Variable | QA | DEV |
-|---|---|---|
-| `baseUrl` | `https://qa-api.example.com` | `https://dev-api.example.com` |
-| `token` | (lưu sau khi login) | (lưu sau khi login) |
-
-Request URL: `{{baseUrl}}/api/v1/users/{{userId}}`
-
-**Điểm cần nhớ:**
-- Environment = bộ biến theo môi trường. Dùng `{{tenBien}}`.
-- Lợi ích: không hard-code, đổi môi trường nhanh, tái sử dụng.
-
-#### API26. Collection và Collection Runner là gì?
-
-**Trả lời mẫu:**
-> Collection là nơi nhóm các request liên quan lại với nhau, có thể chia thành folder theo module hoặc theo luồng nghiệp vụ, và có thể đặt Authorization chung cho cả collection. Collection Runner dùng để chạy toàn bộ request trong collection hoặc folder theo thứ tự, chọn environment, số lần lặp và có thể dùng file dữ liệu CSV/JSON để chạy với nhiều bộ dữ liệu. Sau khi chạy, Runner hiển thị kết quả pass/fail của các test script.
-
-**Ví dụ:**
-
-```text
-Collection: User Management
-├── 01. Login              (lưu token)
-├── 02. Create User        (lưu userId)
-├── 03. Get User           (dùng userId)
-├── 04. Update User
-├── 05. Delete User
-└── 06. Get Deleted User   (expected 404)
-```
-
-Chạy bằng Collection Runner → kiểm tra toàn bộ luồng CRUD chỉ với một lần bấm.
-
-**Điểm cần nhớ:**
-- Collection = **tổ chức** request. Runner = **chạy hàng loạt** + hỗ trợ data-driven.
-
-#### API27. Pre-request Script là gì? Cho ví dụ.
-
-**Trả lời mẫu:**
-> Pre-request Script là đoạn JavaScript chạy **trước khi** request được gửi đi. Em dùng nó để chuẩn bị dữ liệu động, ví dụ tạo email không trùng cho mỗi lần chạy API đăng ký, hoặc tạo timestamp, rồi lưu vào biến để dùng trong request.
-
-**Ví dụ:**
-
-```javascript
-// Tạo email không trùng cho mỗi lần chạy API Register
-const email = `user_${Date.now()}@test.com`;
-pm.environment.set("randomEmail", email);
-```
-
-Body của request:
-
-```json
-{
-  "email": "{{randomEmail}}",
-  "password": "Abc@1234"
-}
-```
-
-**Giải thích:**
-- `Date.now()` trả về số mili-giây hiện tại → mỗi lần chạy ra giá trị khác nhau.
-- `pm.environment.set("tên", giá_trị)` lưu giá trị vào biến môi trường.
-- Postman còn có biến động có sẵn như `{{$randomEmail}}`, `{{$timestamp}}`, `{{$guid}}`.
-- Ở Postman phiên bản mới, script nằm trong tab **Scripts → Pre-request**.
-
-**Điểm cần nhớ:**
-- Pre-request Script chạy **trước** request → chuẩn bị dữ liệu, set biến.
-
-#### API28. Bạn viết Tests trong Postman để kiểm tra Status Code, Response Body, Response Time và Headers như thế nào?
-
-**Trả lời mẫu:**
-> Tests là đoạn JavaScript chạy **sau khi** nhận response, dùng để kiểm tra tự động. Em dùng `pm.test` để đặt tên cho từng kiểm tra và `pm.expect` hoặc `pm.response.to.have` để so sánh. Em thường kiểm tra status code, các trường trong body, thời gian phản hồi và header Content-Type. Kết quả pass/fail hiển thị ở tab Test Results.
-
-**Ví dụ:**
-
-```javascript
-// 1. Kiểm tra Status Code
-pm.test("Status code is 200", function () {
-    pm.response.to.have.status(200);
-});
-
-// 2. Kiểm tra Response Body
-const json = pm.response.json();   // Chuyển response body thành object JSON
-
-pm.test("Response returns correct user", function () {
-    pm.expect(json.id).to.eql(2);
-    pm.expect(json.email).to.eql("binh@gmail.com");
-    pm.expect(json).to.have.property("fullName");
-});
-
-pm.test("Response does not expose password", function () {
-    pm.expect(json).to.not.have.property("password");
-});
-
-// 3. Kiểm tra Response Time
-pm.test("Response time is less than 1000ms", function () {
-    pm.expect(pm.response.responseTime).to.be.below(1000);
-});
-
-// 4. Kiểm tra Headers
-pm.test("Content-Type is JSON", function () {
-    pm.response.to.have.header("Content-Type");
-    pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
-});
-```
-
-**Giải thích:**
-
-| Câu lệnh | Ý nghĩa |
-|---|---|
-| `pm.test("tên", function(){...})` | Định nghĩa một test có tên |
-| `pm.response.to.have.status(200)` | Status code phải là 200 |
-| `pm.response.json()` | Lấy body dạng JSON |
-| `pm.expect(a).to.eql(b)` | a phải bằng b |
-| `to.have.property("x")` | Object phải có trường x |
-| `pm.response.responseTime` | Thời gian phản hồi (ms) |
-| `pm.response.headers.get("X")` | Lấy giá trị header X |
-
-Ở Postman phiên bản mới, tab Tests nằm trong **Scripts → Post-response**.
-
-**Điểm cần nhớ:**
-- Tests chạy **sau** response. 4 kiểm tra cơ bản: **Status – Body – Time – Headers**.
-
-#### API29. Làm sao lấy token từ API Login để dùng cho các request khác?
-
-**Trả lời mẫu:**
-> Trong phần Tests của request Login, em lấy token từ response và lưu vào biến môi trường bằng `pm.environment.set`. Ở các request khác, hoặc ở cấp Collection, em chọn Authorization là Bearer Token với giá trị `{{token}}`. Tương tự, sau khi tạo mới dữ liệu, em lưu id trả về để các request Get, Update, Delete phía sau sử dụng.
-
-**Ví dụ:**
-
-```javascript
-// Tests của request "Login"
-pm.test("Login success", function () {
-    pm.response.to.have.status(200);
-});
-
-const json = pm.response.json();
-pm.environment.set("token", json.token);
-```
-
-```javascript
-// Tests của request "Create User"
-pm.test("User created", function () {
-    pm.response.to.have.status(201);
-});
-
-pm.environment.set("userId", pm.response.json().id);
-```
-
-Các request sau dùng: `Authorization: Bearer {{token}}` và URL `{{baseUrl}}/api/v1/users/{{userId}}`.
-
-**Điểm cần nhớ:**
-- Lấy từ response → `pm.environment.set()` → dùng lại bằng `{{bien}}`.
-
-#### API30. Bạn thực hiện API Testing bằng Postman theo quy trình nào?
-
-**Trả lời mẫu:**
-> Đầu tiên em đọc API Contract để hiểu endpoint, request, response và các mã lỗi. Sau đó em xác định test scenario gồm positive, negative, validation, phân quyền. Em chuẩn bị environment, biến và test data, tạo request trong collection rồi gửi và kiểm tra status code, body, headers, thời gian phản hồi. Với các kiểm tra lặp lại, em viết script trong Tests. Em dùng SQL để verify dữ liệu trong database. Khi phát hiện lỗi, em log bug kèm request, response hoặc cURL làm evidence.
-
-**Giải thích:**
-
-```text
-1. Đọc API Contract (Swagger/tài liệu)
-2. Xác định scenario: positive, negative, validation, auth, boundary
-3. Chuẩn bị Environment, Variables, Test Data
-4. Tạo request trong Collection
-5. Send → kiểm tra Status, Body, Headers, Time
-6. Viết Tests cho các kiểm tra lặp lại
-7. Verify Database bằng SQL
-8. Log bug kèm evidence (request, response, cURL)
-9. Chạy lại bằng Collection Runner khi regression
-```
-
-Mẹo: nút **Code** (`</>`) trong Postman xuất request ra dạng **cURL** — rất tiện để đính kèm vào bug report cho dev chạy lại.
-
-**Điểm cần nhớ:**
-- Contract → Scenario → Chuẩn bị → Gửi & kiểm tra → Verify DB → Log bug → Regression.
-
-### 4.6. API Test Scenarios
-
-#### API31. Bạn test API Login như thế nào?
-
-**Trả lời mẫu:**
-> Em test theo các nhóm. Positive: đăng nhập đúng email và password thì trả 200 kèm token, và token dùng được cho các API khác. Negative: sai password, email không tồn tại thì trả 401 với thông báo chung, không tiết lộ email có tồn tại hay không. Validation: thiếu trường, để trống, sai định dạng email thì trả 400. Ngoài ra em kiểm tra tài khoản bị khóa hoặc chưa kích hoạt, khóa tài khoản khi nhập sai nhiều lần nếu có rule, response không chứa password và thời gian phản hồi.
-
-**Ví dụ:** `POST /api/v1/login`
-
-| # | Test case | Expected |
-|---|---|---|
-| 1 | Email + password đúng | 200, có `token` |
-| 2 | Dùng token vừa nhận gọi API khác | 200 |
-| 3 | Sai password | 401, message chung "Invalid email or password" |
-| 4 | Email không tồn tại | 401, message giống case 3 |
-| 5 | Thiếu trường `password` | 400 |
-| 6 | Email và password để trống | 400 |
-| 7 | Email sai định dạng `abc@` | 400 hoặc 422 |
-| 8 | Tài khoản bị khóa / chưa kích hoạt | Theo requirement (ví dụ 403 + message rõ ràng) |
-| 9 | Sai password nhiều lần liên tiếp | Khóa tài khoản theo rule (nếu có) |
-| 10 | Response | Không chứa `password` |
-| 11 | Response time | Trong ngưỡng cho phép |
-
-**Điểm cần nhớ:**
-- Positive → Negative → Validation → Trạng thái tài khoản → Bảo mật.
-- Message lỗi không nên tiết lộ "email không tồn tại".
-
-#### API32. Bạn test API Register như thế nào?
-
-**Trả lời mẫu:**
-> Với case hợp lệ, em kiểm tra API trả 201, response chứa thông tin user vừa tạo, database có đúng một bản ghi mới và password được mã hóa. Với case không hợp lệ, em kiểm tra email đã tồn tại thì trả 409 hoặc 400, thiếu trường bắt buộc, sai định dạng email hoặc số điện thoại, password không đạt quy tắc, độ dài vượt giới hạn. Em cũng thử gửi thêm trường như `"role": "ADMIN"` để đảm bảo người dùng không thể tự tạo tài khoản admin.
-
-**Ví dụ:** `POST /api/v1/register`
-
-| # | Test case | Expected |
-|---|---|---|
-| 1 | Dữ liệu hợp lệ | 201, DB có 1 bản ghi, password đã hash |
-| 2 | Email đã tồn tại | 409 (hoặc 400), không tạo bản ghi mới |
-| 3 | Email trùng nhưng khác chữ hoa/thường (`An@Gmail.com`) | Theo requirement (thường vẫn coi là trùng) |
-| 4 | Thiếu `email` / `password` | 400 |
-| 5 | Email, số điện thoại sai định dạng | 400 hoặc 422 |
-| 6 | Password 7 ký tự / 8 ký tự (nếu min = 8) | 400 / 201 |
-| 7 | `fullName` 51 ký tự (nếu max = 50) | 400 |
-| 8 | `fullName` tiếng Việt có dấu "Nguyễn Văn Ân" | 201, lưu đúng, không lỗi font |
-| 9 | Gửi thêm `"role": "ADMIN"` | Tài khoản vẫn là USER |
-| 10 | Mọi case lỗi | Database **không** có bản ghi mới |
-
-**Điểm cần nhớ:**
-- Kiểm tra cả **response** và **database**; với case lỗi phải đảm bảo **không tạo dữ liệu**.
-
-#### API33. Bạn test API Get User như thế nào?
-
-**Trả lời mẫu:**
-> Với id hợp lệ, em kiểm tra trả 200 và dữ liệu khớp với database. Với id không tồn tại thì trả 404, id sai kiểu như chữ cái thì trả 400 hoặc 404 theo contract. Em kiểm tra không có token thì trả 401, user này xem thông tin riêng của user khác thì bị chặn với 403, còn admin thì xem được. Ngoài ra em kiểm tra response không chứa thông tin nhạy cảm như password. Nếu là API lấy danh sách thì em kiểm tra thêm phân trang, lọc và sắp xếp.
-
-**Ví dụ:** `GET /api/v1/users/{id}`
-
-| # | Test case | Expected |
-|---|---|---|
-| 1 | id tồn tại, token hợp lệ | 200, dữ liệu khớp DB |
-| 2 | id không tồn tại (99999) | 404 |
-| 3 | id sai kiểu (`abc`) | 400 hoặc 404 theo contract |
-| 4 | Không có token | 401 |
-| 5 | User A xem thông tin riêng của user B | 403 (hoặc 404) |
-| 6 | Admin xem user bất kỳ | 200 |
-| 7 | Response | Không chứa `password` |
-| 8 | API danh sách: `?page=1&limit=10` | Đúng 10 bản ghi, đúng trang |
-
-**Điểm cần nhớ:**
-- Dữ liệu đúng + id không tồn tại + sai kiểu + không token + sai quyền + bảo mật.
-
-#### API34. Bạn test API tạo mới dữ liệu như thế nào?
-
-**Trả lời mẫu:**
-> Với dữ liệu hợp lệ, em kiểm tra API trả 201, response chứa id của bản ghi vừa tạo. Sau đó em gọi API Get bằng id đó và query database để xác nhận dữ liệu được lưu đúng, kể cả giá trị mặc định và thời gian tạo. Với dữ liệu không hợp lệ như thiếu trường, sai kiểu, vượt giới hạn, trùng giá trị duy nhất, em kiểm tra trả lỗi đúng và không có dữ liệu được tạo. Em cũng kiểm tra phân quyền và việc gửi trùng request liên tiếp.
-
-**Ví dụ:** `POST /api/v1/products`
-
-```text
-1. POST hợp lệ → 201, response có "id": 6
-2. GET /api/v1/products/6 → 200, dữ liệu khớp request
-3. SQL: SELECT * FROM products WHERE id = 6; → dữ liệu đúng
-4. Thiếu "name" → 400, DB không có bản ghi mới
-5. "price": -100 → 400/422
-6. User không có quyền tạo sản phẩm → 403
-7. Gửi cùng request 2 lần liên tiếp → kiểm tra có tạo trùng không (theo requirement)
-```
-
-**Điểm cần nhớ:**
-- Tạo → **GET lại** → **query DB**. Case lỗi → **không tạo dữ liệu**.
-
-#### API35. Bạn test API cập nhật dữ liệu như thế nào?
-
-**Trả lời mẫu:**
-> Em cập nhật với dữ liệu hợp lệ và kiểm tra trả 200 hoặc 204, sau đó GET lại và query database để xác nhận dữ liệu mới, đồng thời updated_at thay đổi. Với PATCH, em kiểm tra các trường không gửi vẫn giữ nguyên. Em test các trường hợp id không tồn tại trả 404, dữ liệu không hợp lệ trả 400 và dữ liệu cũ không bị thay đổi, không có quyền trả 403. Em cũng thử sửa các trường chỉ đọc như id, created_at để đảm bảo không bị thay đổi.
-
-**Ví dụ:** `PATCH /api/v1/users/2` với body `{ "phone": "0902222222" }`
-
-| # | Test case | Expected |
-|---|---|---|
-| 1 | Cập nhật `phone` hợp lệ | 200, GET lại thấy phone mới |
-| 2 | Các trường không gửi | `fullName`, `email` giữ nguyên |
-| 3 | `updated_at` | Được cập nhật |
-| 4 | id không tồn tại | 404 |
-| 5 | `phone` sai định dạng | 400, phone cũ **không đổi** |
-| 6 | Sửa thông tin của user khác (không có quyền) | 403 |
-| 7 | Gửi `"id": 999` hoặc `"createdAt"` trong body | Bị bỏ qua hoặc bị từ chối, không thay đổi |
-
-**Điểm cần nhớ:**
-- Dữ liệu mới đúng + trường khác giữ nguyên + case lỗi **không làm hỏng dữ liệu cũ**.
-
-#### API36. Bạn test API xóa dữ liệu như thế nào?
-
-**Trả lời mẫu:**
-> Em xóa một bản ghi hợp lệ và kiểm tra trả 200 hoặc 204. Sau đó em GET lại bản ghi đó và kỳ vọng 404, query database để kiểm tra bản ghi đã bị xóa hẳn hay được đánh dấu soft delete theo thiết kế. Em gọi DELETE lần thứ hai để xem API xử lý thế nào, thường là 404. Em test id không tồn tại, không có quyền thì trả 403, và kiểm tra dữ liệu liên quan được xử lý đúng theo requirement.
-
-**Ví dụ:** `DELETE /api/v1/products/6`
-
-```text
-1. DELETE hợp lệ → 200/204
-2. GET /api/v1/products/6 → 404
-3. SQL: kiểm tra hard delete (không còn bản ghi) hoặc soft delete (is_deleted = 1)
-4. DELETE lại lần 2 → 404 (trạng thái server không đổi — idempotent)
-5. DELETE id không tồn tại → 404
-6. User không có quyền → 403
-7. Sản phẩm đang nằm trong đơn hàng → xử lý theo requirement (chặn xóa hoặc soft delete)
-8. Danh sách sản phẩm không còn hiển thị sản phẩm đã xóa
-```
-
-**Điểm cần nhớ:**
-- Xóa → GET lại 404 → kiểm tra DB (hard/soft) → xóa lại → phân quyền → dữ liệu liên quan.
-
-#### API37. API trả về 200 nhưng dữ liệu sai, bạn xử lý thế nào?
-
-**Trả lời mẫu:**
-> Đầu tiên em xác nhận lại expected theo requirement hoặc API Contract để chắc chắn đó thực sự là sai. Sau đó em kiểm tra lại request: đúng môi trường, đúng token của user, đúng tham số. Tiếp theo em query database để khoanh vùng: nếu database đúng mà response sai thì lỗi ở tầng API trả dữ liệu; nếu database đã sai thì lỗi ở bước lưu hoặc xử lý dữ liệu. Em reproduce lại vài lần với dữ liệu khác, rồi log bug kèm request, response, kết quả SQL và mức độ ảnh hưởng.
-
-**Giải thích:**
-
-```text
-1. Xác nhận expected (Requirement / API Contract)
-2. Kiểm tra request (môi trường, token, tham số, test data)
-3. Đối chiếu Database:
-   - DB đúng, Response sai → lỗi ở API (mapping, xử lý dữ liệu trả về)
-   - DB sai               → lỗi khi lưu / xử lý nghiệp vụ
-4. Reproduce, thử dữ liệu khác để khoanh vùng
-5. Log bug: request, response, SQL result, expected, actual
-```
-
-**Ví dụ:** `GET /orders/101` trả `200` nhưng `totalAmount = 0`. Database có `total_amount = 20000000` → lỗi ở tầng API → log bug cho backend kèm response và kết quả SQL.
-
-**Điểm cần nhớ:**
-- **Status 200 không có nghĩa là Pass** — luôn kiểm tra body.
-
-#### API38. Khi API trả về 500, Tester cần làm gì?
-
-**Trả lời mẫu:**
-> Em kiểm tra lại request có hợp lệ không. Nếu request không hợp lệ mà server trả 500 thì vẫn là bug, vì server phải trả lỗi 4xx với thông báo rõ ràng. Em reproduce lại và ghi lại thời điểm chính xác để dev tra log server, đồng thời kiểm tra môi trường có đang ổn định không. Sau đó em thu thập evidence gồm request hoặc cURL, response, thời điểm, môi trường, tài khoản, rồi log bug với mức độ phù hợp và báo dev sớm nếu ảnh hưởng luồng chính.
-
-**Giải thích:**
-
-```text
-1. Kiểm tra request hợp lệ hay không
-   → Input sai mà trả 500 = vẫn là bug (đúng ra phải 4xx)
-2. Reproduce, ghi lại TIMESTAMP chính xác
-3. Kiểm tra môi trường (đang deploy? DB có vấn đề? API khác có bình thường?)
-4. Thu thập evidence: cURL, response, thời điểm, environment, account
-5. Log bug, đánh giá severity, báo dev; nhờ dev kiểm tra server log
-6. Sau khi fix: retest + test các input tương tự
-```
-
-**Ví dụ:** `POST /api/orders` với `"quantity": "abc"` trả `500`, body chứa stack trace → 2 vấn đề: (1) thiếu validation (đúng ra phải `400`); (2) lộ thông tin hệ thống qua stack trace.
-
-**Điểm cần nhớ:**
-- 500 gần như luôn là bug. Ghi lại **timestamp** để dev tra log. Không tự đoán nguyên nhân.
-
-#### API39. Làm thế nào kiểm tra API có lưu dữ liệu đúng vào Database không?
-
-**Trả lời mẫu:**
-> Sau khi gọi API thành công, em lấy id hoặc giá trị định danh từ response, rồi query database với điều kiện đó. Em so sánh từng trường trong database với dữ liệu trong request và response, kiểm tra các giá trị hệ thống tự sinh như id, trạng thái mặc định, created_at, và các bảng liên quan nếu có. Với các case API trả lỗi, em query để chắc chắn không có dữ liệu rác nào được lưu.
-
-**Ví dụ:**
-
-```text
-Request : POST /api/v1/users  { "fullName": "Le Thi Hoa", "email": "hoa.test@gmail.com" }
-Response: 201  { "id": 15, ... }
-```
 
 ```sql
-SELECT id, full_name, email, status, created_at
-FROM users
-WHERE id = 15;
--- Expected: full_name = 'Le Thi Hoa', email = 'hoa.test@gmail.com',
---           status = giá trị mặc định theo requirement, created_at = thời điểm gọi API
-
--- Case lỗi (email trùng → 409): đảm bảo không có bản ghi trùng
-SELECT COUNT(*) FROM users WHERE email = 'hoa.test@gmail.com';  -- Expected: 1
+-- Bảng trung gian cho quan hệ n-n giữa orders và products
+CREATE TABLE order_items (
+    order_id   INTEGER REFERENCES orders(id),
+    product_id INTEGER REFERENCES products(id),
+    quantity   INTEGER NOT NULL CHECK (quantity > 0),
+    PRIMARY KEY (order_id, product_id)
+);
 ```
 
-**Điểm cần nhớ:**
-- Lấy id từ response → query DB → so sánh từng field → kiểm tra cả case lỗi.
-
-#### API40. Bạn kiểm tra API Validation như thế nào?
-
-**Trả lời mẫu:**
-> Em dựa vào API Contract để liệt kê quy tắc của từng trường: bắt buộc hay không, kiểu dữ liệu, định dạng, độ dài, khoảng giá trị, giá trị cho phép, tính duy nhất. Với mỗi quy tắc em áp dụng EP và BVA để tạo dữ liệu hợp lệ và không hợp lệ. Với dữ liệu không hợp lệ, em kiểm tra API trả đúng status 400 hoặc 422, message rõ ràng chỉ đúng trường bị lỗi, và không có dữ liệu được lưu vào database.
-
-**Ví dụ:** Trường `age` — số nguyên, bắt buộc, từ 18 đến 60:
-
-| Input | Loại | Expected |
-|---|---|---|
-| `25` | Valid | 201 |
-| `18`, `60` | Biên hợp lệ | 201 |
-| `17`, `61` | Biên không hợp lệ | 400/422 |
-| `-1` | Số âm | 400/422 |
-| `25.5` | Số thập phân | 400 |
-| `"abc"` | Sai kiểu | 400 |
-| `null` | Null | 400 |
-| (không gửi trường `age`) | Thiếu trường | 400 |
-
-**Các loại validation cần nghĩ tới:** Required, Data type, Format (email, phone, date), Length, Range, Enum (giá trị cho phép), Unique, Business rule (ví dụ `endDate` ≥ `startDate`).
+*(Database mẫu trong tài liệu đơn giản hóa: mỗi đơn chỉ có một sản phẩm, nên `orders` có sẵn cột `product_id`.)*
 
 **Điểm cần nhớ:**
-- Validation phải có ở **backend**, không chỉ ở UI.
-- Lỗi validation → status 4xx + message rõ ràng + **không lưu DB**.
+- 1-n: khóa ngoại đặt ở bảng phía **"nhiều"**.
+- n-n: cần **bảng trung gian**, khóa chính gồm hai khóa ngoại.
 
-#### API41. Bạn kiểm tra Authentication và Authorization của API như thế nào?
+#### SQL38. PostgreSQL là gì? Cài đặt và kết nối PostgreSQL như thế nào?
 
 **Trả lời mẫu:**
-> Với Authentication, em kiểm tra gọi API khi không có token, token sai định dạng, token bị sửa, token hết hạn và token sau khi logout — các trường hợp này đều phải trả 401. Với Authorization, em chuẩn bị tài khoản cho từng role như admin, user, lập bảng role và API được phép, rồi dùng token của từng role gọi các API. Role không có quyền phải nhận 403. Em cũng thử đổi id trên URL để xem user này có truy cập, sửa hoặc xóa được dữ liệu của user khác không.
+> PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở, miễn phí và rất phổ biến, hỗ trợ tốt chuẩn SQL. PostgreSQL chạy như một database server; các client như pgAdmin, psql hay ứng dụng kết nối tới server qua host, port, tên database, username và password. Trên Windows, em cài bằng bộ cài từ trang postgresql.org; trong lúc cài, đặt mật khẩu cho tài khoản quản trị `postgres` và giữ cổng mặc định 5432. Để làm việc, em dùng pgAdmin — công cụ giao diện đi kèm bộ cài, hoặc psql — công cụ dòng lệnh.
 
-**Ví dụ:** Ma trận phân quyền:
-
-| API | ADMIN | USER |
-|---|---|---|
-| `GET /users/{id-của-chính-mình}` | 200 | 200 |
-| `GET /users/{id-người-khác}` | 200 | 403 |
-| `DELETE /users/{id}` | 200/204 | 403 |
-| `GET /admin/reports` | 200 | 403 |
+**Ví dụ:**
 
 ```text
-Authentication:
-- Không có token                 → 401
-- Token sai / bị sửa             → 401
-- Token hết hạn                  → 401
-- "Token abc" thay vì "Bearer abc" → 401
+psql -h localhost -p 5432 -U postgres -d shop_test    # kết nối bằng dòng lệnh
 
-Authorization:
-- USER gọi API của ADMIN         → 403
-- User A đổi id trên URL để xem/sửa/xóa dữ liệu của user B → 403 (hoặc 404)
+\l          liệt kê các database
+\c shop_test  chuyển sang database shop_test
+\dt         liệt kê các bảng
+\d users    xem cấu trúc bảng users
+\q          thoát
 ```
 
 **Điểm cần nhớ:**
-- Authentication → **401**. Authorization → **403**.
-- Lập **ma trận role × API**; thử **đổi id** trên URL.
+- Cổng mặc định **5432**, tài khoản quản trị **postgres**.
+- Công cụ: **pgAdmin** (giao diện), **psql** (dòng lệnh).
+
+#### SQL39. PostgreSQL có những kiểu dữ liệu phổ biến nào?
+
+**Trả lời mẫu:**
+> Kiểu số gồm INTEGER, BIGINT, NUMERIC cho số thập phân chính xác như tiền, và cột id tự tăng dùng SERIAL hoặc GENERATED AS IDENTITY. Kiểu chuỗi gồm VARCHAR(n) có giới hạn độ dài và TEXT không giới hạn. BOOLEAN lưu true/false. DATE lưu ngày, TIMESTAMP lưu ngày giờ, TIMESTAMPTZ lưu ngày giờ kèm múi giờ. Ngoài ra có UUID và JSONB để lưu dữ liệu JSON. Khi test, em dựa vào kiểu và độ dài cột để thiết kế test case biên.
+
+**Ví dụ:**
+
+| Kiểu | Dùng cho | Ví dụ cột |
+|---|---|---|
+| `INTEGER`, `BIGINT` | Số nguyên | quantity, stock |
+| `SERIAL`, `GENERATED ALWAYS AS IDENTITY` | Id tự tăng | id |
+| `NUMERIC(12,2)` | Tiền, số thập phân chính xác | price, total_amount |
+| `VARCHAR(n)` / `TEXT` | Chuỗi có giới hạn / chuỗi dài | email / description |
+| `BOOLEAN` | Đúng/Sai | is_deleted |
+| `DATE` / `TIMESTAMP` / `TIMESTAMPTZ` | Ngày / ngày giờ / ngày giờ có múi giờ | birthday / created_at |
+| `UUID` | Mã định danh duy nhất | external_id |
+| `JSONB` | Dữ liệu JSON | settings |
+
+**Điểm cần nhớ:**
+- Tiền dùng **NUMERIC**, không dùng REAL/DOUBLE PRECISION (sai số làm tròn).
+- Ngày giờ cần múi giờ → **TIMESTAMPTZ**.
+
+### 5.9. DDL, DML & Operators
+
+#### SQL40. Các nhóm lệnh SQL DDL, DML, DQL, DCL, TCL là gì?
+
+**Trả lời mẫu:**
+> DDL (Data Definition Language) định nghĩa cấu trúc: CREATE, ALTER, DROP, TRUNCATE. DML (Data Manipulation Language) thao tác dữ liệu: INSERT, UPDATE, DELETE. DQL (Data Query Language) truy vấn: SELECT — một số tài liệu xếp SELECT vào DML. DCL (Data Control Language) phân quyền: GRANT, REVOKE. TCL (Transaction Control Language) quản lý giao dịch: BEGIN, COMMIT, ROLLBACK. Tester dùng nhiều nhất là SELECT, đôi khi dùng DML để chuẩn bị test data, và cần hiểu DDL để đọc cấu trúc bảng.
+
+**Ví dụ:**
+
+| Nhóm | Lệnh | Tác động |
+|---|---|---|
+| DDL | CREATE, ALTER, DROP, TRUNCATE | Cấu trúc bảng |
+| DML | INSERT, UPDATE, DELETE | Dữ liệu trong bảng |
+| DQL | SELECT | Truy vấn dữ liệu |
+| DCL | GRANT, REVOKE | Quyền truy cập |
+| TCL | BEGIN, COMMIT, ROLLBACK | Giao dịch |
+
+**Điểm cần nhớ:**
+- DDL = **Definition** (cấu trúc); DML = **Manipulation** (dữ liệu).
+
+#### SQL41. Viết câu lệnh tạo bảng với các ràng buộc (constraints).
+
+**Trả lời mẫu:**
+> Em dùng CREATE TABLE, khai báo từng cột với kiểu dữ liệu và ràng buộc: PRIMARY KEY cho khóa chính, NOT NULL cho trường bắt buộc, UNIQUE cho giá trị không trùng như email, CHECK cho điều kiện hợp lệ như giá lớn hơn hoặc bằng 0, DEFAULT cho giá trị mặc định, và REFERENCES để tạo khóa ngoại. Các ràng buộc giúp database tự chặn dữ liệu sai; khi test, em kiểm tra thêm việc hệ thống báo lỗi thân thiện khi vi phạm ràng buộc, không trả lỗi 500.
+
+**Ví dụ:**
+
+```sql
+CREATE TABLE users (
+    id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    full_name   VARCHAR(50)  NOT NULL,
+    email       VARCHAR(100) NOT NULL UNIQUE,
+    phone       VARCHAR(15),
+    status      VARCHAR(10)  NOT NULL DEFAULT 'ACTIVE'
+                CHECK (status IN ('ACTIVE', 'INACTIVE')),
+    created_at  TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE orders (
+    id            INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id       INTEGER NOT NULL REFERENCES users(id),
+    total_amount  NUMERIC(12, 2) NOT NULL CHECK (total_amount >= 0),
+    status        VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+```
+
+| Ràng buộc | Ý nghĩa |
+|---|---|
+| `PRIMARY KEY` | Khóa chính: duy nhất, không NULL |
+| `REFERENCES` | Khóa ngoại: phải trỏ tới bản ghi tồn tại |
+| `NOT NULL` | Bắt buộc có giá trị |
+| `UNIQUE` | Không được trùng |
+| `CHECK` | Giá trị phải thỏa điều kiện |
+| `DEFAULT` | Giá trị mặc định khi không truyền |
+
+**Điểm cần nhớ:**
+- 6 ràng buộc: **PRIMARY KEY, REFERENCES, NOT NULL, UNIQUE, CHECK, DEFAULT**.
+
+#### SQL42. ALTER, DROP, TRUNCATE và DELETE khác nhau thế nào?
+
+**Trả lời mẫu:**
+> ALTER TABLE thay đổi cấu trúc bảng như thêm, sửa, xóa cột. DROP TABLE xóa hoàn toàn bảng, cả cấu trúc lẫn dữ liệu. TRUNCATE xóa toàn bộ dữ liệu nhưng giữ cấu trúc bảng, chạy nhanh và không có WHERE. DELETE xóa dữ liệu theo điều kiện WHERE, từng dòng một. Trên môi trường test em hầu như chỉ dùng DELETE có WHERE cho dữ liệu của mình, và không dùng DROP hay TRUNCATE trên database dùng chung.
+
+**Ví dụ:**
+
+```sql
+ALTER TABLE users ADD COLUMN birthday DATE;              -- thêm cột
+ALTER TABLE users ALTER COLUMN phone TYPE VARCHAR(20);   -- đổi kiểu dữ liệu
+ALTER TABLE users DROP COLUMN birthday;                  -- xóa cột
+
+DELETE FROM orders WHERE user_id = 5;     -- xóa các dòng thỏa điều kiện
+TRUNCATE TABLE order_logs;                -- xóa hết dữ liệu, giữ cấu trúc bảng
+DROP TABLE order_logs;                    -- xóa luôn bảng
+```
+
+| Lệnh | Nhóm | Xóa gì | Có WHERE |
+|---|---|---|---|
+| DELETE | DML | Các dòng thỏa điều kiện | Có |
+| TRUNCATE | DDL | Toàn bộ dữ liệu, giữ cấu trúc | Không |
+| DROP | DDL | Cả bảng (cấu trúc + dữ liệu) | Không |
+
+**Điểm cần nhớ:**
+- DELETE = xóa **dòng**; TRUNCATE = xóa **hết dữ liệu**; DROP = xóa **bảng**.
+
+#### SQL43. Viết câu lệnh INSERT, UPDATE, DELETE để chuẩn bị dữ liệu test.
+
+**Trả lời mẫu:**
+> INSERT dùng để thêm dữ liệu, có thể thêm nhiều dòng trong một câu. UPDATE sửa dữ liệu và DELETE xóa dữ liệu — cả hai luôn phải có WHERE, và em chạy SELECT với cùng điều kiện trước để chắc chắn đúng những dòng cần tác động. PostgreSQL có mệnh đề RETURNING trả về dữ liệu vừa thêm, sửa hay xóa, rất tiện để lấy id vừa tạo.
+
+**Ví dụ:**
+
+```sql
+-- Thêm nhiều dòng và lấy lại id vừa tạo
+INSERT INTO users (full_name, email, phone)
+VALUES ('Auto Tester 1', 'auto1@test.com', '0909000001'),
+       ('Auto Tester 2', 'auto2@test.com', NULL)
+RETURNING id, email;
+
+-- Sửa dữ liệu: SELECT kiểm tra trước, rồi mới UPDATE
+SELECT id, status FROM users WHERE email = 'auto1@test.com';
+UPDATE users SET status = 'INACTIVE' WHERE email = 'auto1@test.com';
+
+-- Xóa dữ liệu test sau khi dùng xong
+DELETE FROM users WHERE email LIKE 'auto%@test.com';
+```
+
+**Điểm cần nhớ:**
+- UPDATE/DELETE **luôn có WHERE**, chạy SELECT kiểm tra trước.
+- `RETURNING` (PostgreSQL) lấy lại dữ liệu vừa thao tác.
+
+#### SQL44. SQL có những nhóm toán tử nào? PostgreSQL có điểm gì cần lưu ý?
+
+**Trả lời mẫu:**
+> Có bốn nhóm chính: toán tử số học (+, -, *, /, %), toán tử so sánh (=, <> hoặc !=, >, <, >=, <=), toán tử logic (AND, OR, NOT), và các toán tử đặc biệt (BETWEEN, IN, LIKE, IS NULL). Với PostgreSQL cần lưu ý: LIKE phân biệt chữ hoa/thường, muốn không phân biệt thì dùng ILIKE; nối chuỗi bằng `||`; chuỗi đặt trong nháy đơn; và chia hai số nguyên sẽ bỏ phần thập phân, ví dụ 7 / 2 = 3.
+
+**Ví dụ:**
+
+```sql
+SELECT name, price * 0.9 AS sale_price                      -- số học
+FROM products
+WHERE price >= 1000000 AND NOT category = 'Accessory';      -- so sánh + logic
+
+SELECT name FROM products WHERE name LIKE '%phone%';   -- chỉ ra "Headphone Z"
+SELECT name FROM products WHERE name ILIKE '%phone%';  -- "Phone X", "Headphone Z"
+
+SELECT full_name || ' <' || email || '>' AS contact FROM users;   -- nối chuỗi
+SELECT 7 / 2 AS a, 7 / 2.0 AS b;                                  -- a = 3, b = 3.5
+```
+
+**Điểm cần nhớ:**
+- PostgreSQL: `LIKE` **phân biệt** hoa/thường → dùng **`ILIKE`**; nối chuỗi **`||`**.
 
 ---
 
-## 5. Automation Testing Basic
+## 6. AI for Tester
 
-### 5.1. Automation Fundamentals
+### 6.1. GenAI & Prompt Engineering
+
+#### AI01. Generative AI và LLM là gì? Tester có thể dùng AI vào những việc gì?
+
+**Trả lời mẫu:**
+> Generative AI là AI có khả năng tạo ra nội dung mới như văn bản, code, hình ảnh. LLM — Large Language Model — là mô hình ngôn ngữ lớn được huấn luyện trên rất nhiều văn bản, nhận đầu vào là prompt và sinh ra câu trả lời, ví dụ ChatGPT, Claude, Gemini, GitHub Copilot. Tester có thể dùng AI để phân tích requirement và tìm điểm chưa rõ, gợi ý test case và test data, viết hoặc giải thích câu SQL, sinh request và script kiểm tra API, hỗ trợ viết và debug script automation, tóm tắt log lỗi và soạn báo cáo. AI là trợ lý giúp làm nhanh hơn, còn kiểm chứng và quyết định vẫn là việc của tester.
+
+**Giải thích:** Hai khái niệm hay gặp: **token** là đơn vị văn bản mô hình xử lý; **context window** là lượng token tối đa mô hình đọc được trong một lần — tài liệu quá dài cần chia nhỏ.
+
+**Điểm cần nhớ:**
+- LLM nhận **prompt** → sinh **nội dung**.
+- AI là **trợ lý**; tester chịu trách nhiệm **kiểm chứng**.
+
+#### AI02. Khi dùng AI trong testing cần lưu ý những rủi ro gì?
+
+**Trả lời mẫu:**
+> Rủi ro thứ nhất là AI có thể "bịa" — gọi là hallucination: trả lời rất tự tin nhưng sai, ví dụ dùng hàm không tồn tại hoặc expected result không đúng requirement — nên em luôn review và chạy thử kết quả. Thứ hai là bảo mật: không đưa dữ liệu khách hàng, mã nguồn hay tài liệu thuộc NDA vào công cụ AI công cộng; chỉ dùng công cụ công ty cho phép và che dữ liệu nhạy cảm. Thứ ba, kiến thức của AI có thể cũ so với phiên bản công cụ hiện tại. Thứ tư, AI không biết nghiệp vụ riêng của dự án nếu mình không cung cấp bối cảnh.
+
+**Giải thích:**
+
+| Rủi ro | Cách xử lý |
+|---|---|
+| Hallucination (bịa thông tin) | Review, chạy thử, đối chiếu requirement và tài liệu chính thức |
+| Lộ dữ liệu, vi phạm NDA | Chỉ dùng công cụ được phép, che dữ liệu nhạy cảm |
+| Kiến thức cũ | Kiểm tra lại với tài liệu của phiên bản đang dùng |
+| Thiếu bối cảnh nghiệp vụ | Cung cấp requirement, quy tắc nghiệp vụ trong prompt |
+
+**Điểm cần nhớ:**
+- **Hallucination** → luôn review, chạy thử.
+- **Bảo mật/NDA** → không đưa dữ liệu thật vào AI công cộng.
+
+#### AI03. Prompt Engineering là gì? Một prompt tốt cho testing gồm những thành phần nào?
+
+**Trả lời mẫu:**
+> Prompt Engineering là kỹ năng viết yêu cầu cho AI sao cho kết quả đúng ý và dùng được ngay. Một prompt tốt thường có năm phần: vai trò — ví dụ "bạn là một QA Engineer có kinh nghiệm"; bối cảnh — chức năng, requirement, quy tắc nghiệp vụ; nhiệm vụ cụ thể — "thiết kế test case cho form đăng ký"; định dạng đầu ra — bảng có các cột ID, Title, Steps, Expected; và ràng buộc — áp dụng EP và BVA, chỉ dùng thông tin đã cho, thiếu thông tin thì liệt kê câu hỏi. Sau đó em đọc kết quả, hỏi tiếp để bổ sung hoặc chỉnh sửa.
+
+**Ví dụ:**
+
+```text
+Bạn là một QA Engineer có kinh nghiệm.
+Bối cảnh: Form đăng ký gồm Email (bắt buộc, đúng định dạng, không trùng),
+Password (8–16 ký tự, có chữ hoa, chữ thường và số), Phone (không bắt buộc, 10 chữ số).
+Nhiệm vụ: Thiết kế test case cho form đăng ký.
+Ràng buộc: Áp dụng Equivalence Partitioning và Boundary Value Analysis, có cả positive
+và negative. Chỉ dùng thông tin trên; nếu requirement chưa rõ, liệt kê câu hỏi cho BA ở cuối.
+Định dạng: Bảng gồm ID | Title | Test Data | Steps | Expected Result.
+```
+
+**Điểm cần nhớ:**
+- 5 phần: **Vai trò – Bối cảnh – Nhiệm vụ – Ràng buộc – Định dạng**.
+
+#### AI04. Bạn biết những kỹ thuật prompt nào?
+
+**Trả lời mẫu:**
+> Em biết một số kỹ thuật cơ bản. Zero-shot là hỏi trực tiếp, không kèm ví dụ. Few-shot là đưa vài ví dụ mẫu để AI làm theo đúng định dạng, ví dụ đưa hai test case theo template của dự án. Yêu cầu làm từng bước — bảo AI phân tích requirement trước rồi mới viết test case — giúp kết quả logic hơn. Chia nhỏ công việc lớn thành nhiều prompt nhỏ. Và lặp lại: góp ý cụ thể để AI sửa, ví dụ "bổ sung case biên cho trường Password".
+
+**Giải thích:**
+
+| Kỹ thuật | Khi nào dùng |
+|---|---|
+| Zero-shot | Câu hỏi đơn giản, định dạng tự do |
+| Few-shot | Cần kết quả theo đúng template (test case, bug report) |
+| Làm từng bước | Bài toán cần phân tích: requirement → scenario → test case |
+| Chia nhỏ | Tài liệu dài, nhiều chức năng |
+| Lặp lại (iterate) | Kết quả chưa đủ, cần bổ sung hoặc sửa |
+
+**Điểm cần nhớ:**
+- **Zero-shot, Few-shot, làm từng bước, chia nhỏ, lặp lại**.
+
+### 6.2. Ứng dụng AI trong Testing
+
+#### AI05. AI hỗ trợ phân tích lỗi (Defect Analysis) như thế nào?
+
+**Trả lời mẫu:**
+> AI có thể đọc log lỗi, stack trace dài và tóm tắt nguyên nhân có khả năng nhất; gợi ý lỗi thuộc frontend hay backend; phân loại bug theo module, severity; và phát hiện các bug có mô tả gần giống nhau để tránh log trùng. AI cũng giúp viết lại bug report rõ ràng hơn từ ghi chú thô. Tuy nhiên kết luận cuối cùng phải dựa trên việc reproduce và evidence thật, không chỉ dựa vào AI.
+
+**Ví dụ:**
+
+```text
+Đây là stack trace khi chạy test Selenium (đã xóa thông tin nhạy cảm):
+<dán stack trace>
+Hãy cho biết nguyên nhân có khả năng nhất, dòng code liên quan,
+và 2–3 cách kiểm tra để xác nhận nguyên nhân.
+```
+
+**Điểm cần nhớ:**
+- Tóm tắt log, gợi ý nguyên nhân, phân loại, tìm bug trùng, viết lại bug report.
+- Kết luận dựa trên **reproduce + evidence**.
+
+#### AI06. AI được dùng trong Test Monitoring và Quality Reporting như thế nào?
+
+**Trả lời mẫu:**
+> Trong theo dõi kiểm thử, AI có thể tổng hợp kết quả từ nhiều lần chạy test, chỉ ra test nào hay fail hoặc flaky, module nào tập trung nhiều bug, và xu hướng số bug qua các sprint. Trong báo cáo chất lượng, AI giúp soạn nháp Test Summary Report từ số liệu: số test case pass, fail, blocked, số bug theo severity, rủi ro còn lại. Em luôn đối chiếu lại số liệu với dữ liệu gốc trên Jira hoặc công cụ quản lý test, vì AI có thể tính sai hoặc diễn giải sai.
+
+**Ví dụ:**
+
+```text
+Dữ liệu Sprint 5: 120 test case (112 Pass, 5 Fail, 3 Blocked);
+18 bug (0 Critical, 3 Major, 12 Minor, 3 Trivial), còn mở 2 bug Minor.
+Hãy viết Test Summary Report ngắn gọn gồm: tổng quan, rủi ro còn lại và khuyến nghị release.
+Không tự thêm số liệu ngoài dữ liệu trên.
+```
+
+**Điểm cần nhớ:**
+- AI tổng hợp, tìm xu hướng, soạn nháp báo cáo — **số liệu phải đối chiếu với nguồn gốc**.
+
+#### AI07. Bạn ứng dụng AI cho SQL và API testing như thế nào?
+
+**Trả lời mẫu:**
+> Với SQL, em mô tả cấu trúc bảng và yêu cầu kiểm tra để AI gợi ý câu query, hoặc đưa một câu query phức tạp để AI giải thích từng phần; sau đó em chạy thử trên môi trường test và đối chiếu với dữ liệu đã biết trước. Với API, em đưa API contract hoặc tài liệu Swagger để AI gợi ý danh sách test case positive, negative, phân quyền, và sinh lệnh cURL hoặc script kiểm tra cho Hoppscotch. Em luôn tự kiểm tra lại status code và quy tắc nghiệp vụ theo requirement, vì AI có thể đoán sai.
+
+**Ví dụ:**
+
+```text
+Database PostgreSQL có bảng users(id, email, status, created_at)
+và orders(id, user_id, total_amount, status).
+Viết câu query tìm các user ACTIVE chưa có đơn hàng nào và giải thích từng phần.
+```
+
+**Điểm cần nhớ:**
+- AI gợi ý query/test case/script → em **chạy thử và đối chiếu requirement**.
+
+#### AI08. Bạn ứng dụng AI cho Automation như thế nào?
+
+**Trả lời mẫu:**
+> AI hỗ trợ automation ở nhiều bước: gợi ý locator từ đoạn HTML, sinh khung Page Object hay script Selenium từ test case, giải thích lỗi như StaleElementReferenceException dựa trên stack trace, gợi ý gom code trùng lặp vào BasePage, và sinh test data. Em xem code do AI sinh như code của đồng nghiệp: phải đọc hiểu, chạy thử và sửa theo chuẩn của framework — ví dụ AI có thể dùng Thread.sleep hoặc absolute XPath thì em phải sửa lại.
+
+**Ví dụ:**
+
+```text
+Đây là đoạn HTML của form đăng nhập: <dán HTML>
+Viết class LoginPage theo Page Object Model bằng Selenium Java:
+locator dùng id hoặc CSS (không dùng absolute XPath), dùng Explicit Wait,
+không dùng Thread.sleep, có method login(username, password) và getErrorMessage().
+```
+
+**Điểm cần nhớ:**
+- Code AI sinh: **đọc hiểu – chạy thử – sửa theo chuẩn framework**.
+
+#### AI09. Bạn đã dùng AI trong học tập hoặc công việc như thế nào?
+
+**Trả lời mẫu:**
+> Em dùng AI để hỗ trợ ôn tập: tổng hợp kiến thức thành bộ câu hỏi và câu trả lời mẫu, dựng một trang web ôn tập, và viết prompt để AI đóng vai interviewer cho em luyện phỏng vấn. Qua đó em thấy kết quả của AI luôn cần được kiểm tra lại — trang web ôn tập do AI hỗ trợ viết vẫn có lỗi và chỉ được phát hiện khi chạy test. [Bổ sung nếu có: cách bạn dùng AI trong dự án theo chính sách của công ty.] Em không đưa thông tin dự án hay dữ liệu khách hàng vào công cụ AI công cộng.
+
+**Điểm cần nhớ:**
+- Kể trải nghiệm **thật**; nhấn mạnh **kiểm chứng** và **bảo mật**.
+
+---
+
+## 7. Web Automation — Selenium & POM
+
+### 7.1. Automation Fundamentals
 
 #### AT01. Automation Testing là gì?
 
@@ -2804,260 +3275,8 @@ Dev push code → Build → Unit Test → Deploy lên môi trường Test
 - CI = tích hợp + build + test tự động thường xuyên. CD = tự động deploy.
 - Automation test = **quality gate** trong pipeline.
 
-### 5.2. Java cơ bản dùng trong Selenium
 
-#### J01. Class và Object là gì? Trong Selenium, bạn thấy chúng ở đâu?
-
-**Trả lời mẫu:**
-> Class là bản thiết kế, định nghĩa các thuộc tính và phương thức của một đối tượng. Object là một thực thể cụ thể được tạo ra từ class bằng từ khóa `new`. Trong Selenium, ví dụ `ChromeDriver` là một class, khi viết `new ChromeDriver()` là tạo ra một object để điều khiển trình duyệt Chrome. Trong mô hình Page Object, mỗi trang như `LoginPage` là một class, và trong test em tạo object `loginPage` để sử dụng.
-
-**Ví dụ:**
-
-```java
-public class LoginPage {          // Class: bản thiết kế cho trang Login
-    // thuộc tính (fields) và phương thức (methods)
-}
-
-LoginPage loginPage = new LoginPage(driver);   // Object: thực thể cụ thể
-WebDriver driver = new ChromeDriver();         // Object của class ChromeDriver
-```
-
-**Điểm cần nhớ:**
-- Class = bản thiết kế. Object = thực thể tạo bằng `new`.
-
-#### J02. Method và Constructor là gì? Khác nhau thế nào?
-
-**Trả lời mẫu:**
-> Method là một khối code thực hiện một hành động cụ thể, có thể nhận tham số và trả về giá trị, ví dụ method `login(username, password)`. Constructor là một method đặc biệt, có cùng tên với class, không có kiểu trả về và tự động chạy khi tạo object, dùng để khởi tạo giá trị ban đầu. Trong Page Object, constructor thường nhận `driver` để page sử dụng.
-
-**Ví dụ:**
-
-```java
-public class LoginPage {
-    private WebDriver driver;
-
-    // Constructor: cùng tên class, không có kiểu trả về
-    public LoginPage(WebDriver driver) {
-        this.driver = driver;   // this.driver: thuộc tính của class; driver: tham số truyền vào
-    }
-
-    // Method không trả về giá trị (void)
-    public void login(String username, String password) {
-        driver.findElement(By.id("username")).sendKeys(username);
-        driver.findElement(By.id("password")).sendKeys(password);
-        driver.findElement(By.id("login-btn")).click();
-    }
-
-    // Method trả về giá trị String
-    public String getErrorMessage() {
-        return driver.findElement(By.id("error-message")).getText();
-    }
-}
-```
-
-**Điểm cần nhớ:**
-- Method = hành động. Constructor = khởi tạo object, **cùng tên class, không có kiểu trả về**.
-
-#### J03. Inheritance là gì? Được dùng trong Selenium như thế nào?
-
-**Trả lời mẫu:**
-> Inheritance là cơ chế cho phép class con kế thừa thuộc tính và phương thức của class cha bằng từ khóa `extends`, giúp tái sử dụng code. Trong Selenium, em thường tạo class `BaseTest` chứa phần mở và đóng trình duyệt, sau đó các class test như `LoginTest` kế thừa `BaseTest` để không phải viết lại phần đó. Tương tự, `BasePage` chứa các hàm dùng chung và các page kế thừa lại.
-
-**Ví dụ:**
-
-```java
-public class BaseTest {
-    protected WebDriver driver;   // protected: class con truy cập được
-
-    @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-    }
-
-    @AfterMethod
-    public void tearDown() {
-        driver.quit();
-    }
-}
-
-public class LoginTest extends BaseTest {   // Kế thừa setUp() và tearDown()
-    @Test
-    public void loginSuccess() {
-        driver.get("https://qa.example.com/login");   // dùng driver từ BaseTest
-        // ...
-    }
-}
-```
-
-**Điểm cần nhớ:**
-- `extends` = kế thừa → **tái sử dụng code** (BaseTest, BasePage).
-
-#### J04. Encapsulation là gì? Áp dụng trong Page Object Model như thế nào?
-
-**Trả lời mẫu:**
-> Encapsulation là việc ẩn dữ liệu bên trong class bằng `private` và chỉ cho bên ngoài truy cập thông qua các method `public`. Trong Page Object Model, các locator được khai báo `private` trong class Page, còn class Test chỉ gọi các method public như `login()`. Nhờ vậy khi locator thay đổi, em chỉ sửa ở một chỗ trong Page mà không ảnh hưởng tới các test.
-
-**Ví dụ:**
-
-```java
-public class LoginPage {
-    private By usernameInput = By.id("username");   // ẩn bên trong
-    private By loginButton   = By.id("login-btn");
-
-    public void enterUsername(String username) {    // public: bên ngoài gọi được
-        driver.findElement(usernameInput).sendKeys(username);
-    }
-}
-```
-
-| Access modifier | Phạm vi truy cập |
-|---|---|
-| `private` | Chỉ trong class đó |
-| (default — không ghi) | Trong cùng package |
-| `protected` | Cùng package + class con |
-| `public` | Mọi nơi |
-
-**Điểm cần nhớ:**
-- Encapsulation = `private` dữ liệu + `public` method.
-- POM: locator `private`, action `public`.
-
-#### J05. Interface là gì? Vì sao viết `WebDriver driver = new ChromeDriver();`?
-
-**Trả lời mẫu:**
-> Interface giống như một bản hợp đồng, định nghĩa những method mà class triển khai phải có. Trong Selenium, `WebDriver` là một interface, còn `ChromeDriver`, `FirefoxDriver`, `EdgeDriver` là các class triển khai nó. Khi viết `WebDriver driver = new ChromeDriver();`, biến driver có kiểu là interface, nên nếu muốn đổi sang Firefox, em chỉ cần đổi phần `new FirefoxDriver()`, còn toàn bộ code phía sau vẫn giữ nguyên.
-
-**Giải thích:** Đây là ví dụ của **Polymorphism** (đa hình): cùng một kiểu `WebDriver` nhưng có thể là nhiều trình duyệt khác nhau. `WebElement` cũng là một interface.
-
-**Ví dụ:**
-
-```java
-WebDriver driver = new ChromeDriver();     // Chạy trên Chrome
-// WebDriver driver = new FirefoxDriver(); // Đổi sang Firefox: chỉ sửa 1 dòng
-
-driver.get("https://qa.example.com");      // Các lệnh dưới đây giữ nguyên
-driver.findElement(By.id("username")).sendKeys("tester01");
-```
-
-**Điểm cần nhớ:**
-- `WebDriver` là **interface**; `ChromeDriver` là **class** triển khai.
-- Khai báo theo interface → **dễ đổi trình duyệt**.
-
-#### J06. Exception là gì? Bạn xử lý Exception trong Selenium như thế nào? Kể một vài Exception thường gặp.
-
-**Trả lời mẫu:**
-> Exception là lỗi xảy ra trong lúc chương trình đang chạy. Java dùng khối `try-catch` để bắt và xử lý exception, `finally` để chạy đoạn code luôn cần thực hiện. Trong Selenium, các exception thường gặp là NoSuchElementException khi không tìm thấy element, TimeoutException khi chờ quá thời gian, StaleElementReferenceException khi element không còn gắn với trang, và ElementClickInterceptedException khi element bị che không click được. Em chỉ dùng try-catch khi thực sự cần xử lý, không dùng để che lỗi làm test pass sai.
-
-**Ví dụ:**
-
-```java
-import org.openqa.selenium.NoSuchElementException;   // dùng exception của Selenium
-
-public boolean isErrorDisplayed() {
-    try {
-        return driver.findElement(By.id("error-message")).isDisplayed();
-    } catch (NoSuchElementException e) {
-        return false;   // không tìm thấy element → coi như không hiển thị
-    }
-}
-```
-
-| Exception | Nguyên nhân thường gặp |
-|---|---|
-| `NoSuchElementException` | Locator sai, element chưa xuất hiện, element nằm trong iframe |
-| `TimeoutException` | Explicit Wait hết thời gian mà điều kiện chưa đạt |
-| `StaleElementReferenceException` | Trang/element đã được tải lại sau khi tìm |
-| `ElementNotInteractableException` | Element có trong DOM nhưng bị ẩn, không tương tác được |
-| `ElementClickInterceptedException` | Element bị phần tử khác (popup, loading) che |
-| `NoSuchFrameException` / `NoSuchWindowException` | Chuyển sang frame/window không tồn tại |
-
-**Điểm cần nhớ:**
-- `try-catch-finally`. Biết tên và nguyên nhân 4–5 exception phổ biến.
-- Import đúng `org.openqa.selenium.NoSuchElementException` (không phải `java.util`).
-
-#### J07. Bạn dùng Collections nào khi làm việc với Selenium?
-
-**Trả lời mẫu:**
-> Em dùng List, Set và Map. `List` là danh sách có thứ tự, cho phép trùng, ví dụ `findElements` trả về `List<WebElement>`. `Set` là tập hợp không trùng lặp, ví dụ `getWindowHandles()` trả về `Set<String>` chứa id các cửa sổ. `Map` lưu dữ liệu dạng key–value, có thể dùng để lưu test data hoặc cấu hình.
-
-**Ví dụ:**
-
-```java
-// List: kiểm tra mọi kết quả tìm kiếm đều chứa từ khóa "phone"
-List<WebElement> results = driver.findElements(By.cssSelector(".product-name"));
-for (WebElement item : results) {
-    Assert.assertTrue(item.getText().toLowerCase().contains("phone"));
-}
-
-// Set: danh sách các cửa sổ/tab đang mở
-Set<String> handles = driver.getWindowHandles();
-
-// Map: lưu test data
-Map<String, String> account = new HashMap<>();
-account.put("username", "tester01");
-account.put("password", "Abc@1234");
-loginPage.login(account.get("username"), account.get("password"));
-```
-
-| Collection | Đặc điểm | Dùng trong Selenium |
-|---|---|---|
-| `List` (`ArrayList`) | Có thứ tự, cho phép trùng | `findElements()`, `Select.getOptions()` |
-| `Set` (`HashSet`) | Không trùng lặp | `getWindowHandles()` |
-| `Map` (`HashMap`) | Key – Value | Test data, config |
-
-**Điểm cần nhớ:**
-- `findElements` → **List**; `getWindowHandles` → **Set**; test data → **Map**.
-
-#### J08. Java được sử dụng như thế nào trong Selenium Automation?
-
-**Trả lời mẫu:**
-> Selenium cung cấp thư viện cho Java, nên tester viết code Java để gọi các lệnh điều khiển trình duyệt như mở trang, tìm element, click, nhập liệu. Project thường dùng Maven để quản lý thư viện thông qua file pom.xml, dùng TestNG hoặc JUnit để tổ chức test và assertion. Các khái niệm OOP như class, kế thừa, đóng gói được áp dụng để xây dựng Page Object Model, giúp code dễ bảo trì và tái sử dụng.
-
-**Giải thích:** Kiến thức Java cần cho Selenium ở mức cơ bản:
-
-| Nhóm | Nội dung |
-|---|---|
-| Cú pháp cơ bản | Biến, kiểu dữ liệu, `if/else`, vòng lặp `for`, `for-each` |
-| String | `equals()`, `contains()`, `trim()`, `toLowerCase()`, `isEmpty()` |
-| OOP | Class, Object, Method, Constructor, Inheritance, Encapsulation, Interface |
-| Exception | `try-catch-finally` |
-| Collections | `List`, `Set`, `Map` |
-| Công cụ | Maven (`pom.xml`), TestNG/JUnit |
-
-**Ví dụ (lỗi thường gặp):** So sánh chuỗi phải dùng `equals()`:
-
-```java
-String actual = driver.getTitle();
-if (actual.equals("Dashboard")) { ... }   // ĐÚNG: so sánh nội dung
-if (actual == "Dashboard") { ... }        // SAI: so sánh địa chỉ object
-```
-
-**Điểm cần nhớ:**
-- Java + thư viện Selenium + Maven + TestNG/JUnit + OOP (POM).
-
----
-
-## 6. Selenium Basic
-
-**HTML mẫu dùng cho các ví dụ trong phần này:**
-
-```html
-<form id="login-form">
-  <label for="username">Username</label>
-  <input id="username" name="username" class="form-control" type="text">
-
-  <label for="password">Password</label>
-  <input id="password" name="password" class="form-control" type="password">
-
-  <input id="remember-me" type="checkbox"> Remember me
-
-  <button id="login-btn" type="submit" class="btn btn-primary">Login</button>
-  <a href="/forgot-password">Forgot your password?</a>
-</form>
-<div id="error-message" class="alert-error">Invalid username or password</div>
-```
-
-### 6.1. Selenium và WebDriver
+### 7.2. Selenium và WebDriver
 
 #### SE01. Selenium là gì? Gồm những thành phần nào?
 
@@ -3124,14 +3343,32 @@ driver.quit();                                  // Đóng toàn bộ trình duy�
 - Mỗi trình duyệt có driver riêng; Selenium Manager (4.6+) tự quản lý driver.
 - `close()` = đóng tab hiện tại; `quit()` = đóng tất cả + kết thúc session.
 
-### 6.2. Locator
+### 7.3. Locator
+
+**HTML mẫu dùng cho các ví dụ trong phần này:**
+
+```html
+<form id="login-form">
+  <label for="username">Username</label>
+  <input id="username" name="username" class="form-control" type="text">
+
+  <label for="password">Password</label>
+  <input id="password" name="password" class="form-control" type="password">
+
+  <input id="remember-me" type="checkbox"> Remember me
+
+  <button id="login-btn" type="submit" class="btn btn-primary">Login</button>
+  <a href="/forgot-password">Forgot your password?</a>
+</form>
+<div id="error-message" class="alert-error">Invalid username or password</div>
+```
 
 #### SE04. Locator là gì? Selenium có những loại Locator nào?
 
 **Trả lời mẫu:**
 > Locator là cách để Selenium xác định và tìm một element trên trang web. Selenium có 8 loại locator: ID, Name, Class Name, Tag Name, Link Text, Partial Link Text, CSS Selector và XPath. Em ưu tiên dùng ID vì thường là duy nhất và ổn định, sau đó là Name, CSS Selector, và XPath khi cần tìm theo text hoặc cấu trúc phức tạp.
 
-**Ví dụ:** (dựa trên HTML mẫu ở đầu Mục 6)
+**Ví dụ:** (dựa trên HTML mẫu ở đầu mục 7.3)
 
 | Locator | Cú pháp Java | Ghi chú |
 |---|---|---|
@@ -3269,7 +3506,7 @@ Assert.assertEquals(errors.size(), 0);
 **Điểm cần nhớ:**
 - `findElement` → 1 element / exception. `findElements` → List / rỗng.
 
-### 6.3. Thao tác với Element
+### 7.4. Thao tác với Element
 
 #### SE10. Các thao tác cơ bản với element trong Selenium là gì?
 
@@ -3452,7 +3689,7 @@ driver.switchTo().window(mainWindow);                  // Quay về cửa sổ c
 **Điểm cần nhớ:**
 - `getWindowHandle()` (1 handle) / `getWindowHandles()` (Set) → `switchTo().window(handle)`.
 
-### 6.4. Wait trong Selenium
+### 7.5. Wait trong Selenium
 
 #### SE16. Vì sao cần Wait trong Selenium? Timeout là gì?
 
@@ -3586,7 +3823,7 @@ Thread.sleep(5000);   // Luôn dừng đúng 5 giây (phải xử lý Interrupte
 **Điểm cần nhớ:**
 - **Explicit Wait là lựa chọn chính.** Không trộn Implicit + Explicit.
 
-### 6.5. Một test script Selenium hoàn chỉnh
+### 7.6. Một test script Selenium hoàn chỉnh
 
 #### SE22. Hãy mô tả một test script Selenium đơn giản cho chức năng Login.
 
@@ -3645,7 +3882,7 @@ public class LoginSimpleTest {
 - Cấu trúc: **Setup → Steps → Wait → Assertion → Teardown**.
 - Không có assertion thì script chỉ "chạy", không phải "test".
 
-### 6.6. Automation Framework Basic
+### 7.7. Automation Framework Basic
 
 #### SE23. Automation Framework là gì? Vì sao cần Framework?
 
@@ -3947,251 +4184,1148 @@ selenium-java-demo/
 
 ---
 
-## 7. Playwright Basic
+## 8. API Testing — cURL, Hoppscotch, JMeter
 
-#### PW01. Playwright là gì?
+### 8.1. API Fundamentals
+
+#### API01. API là gì?
 
 **Trả lời mẫu:**
-> Playwright là framework mã nguồn mở do Microsoft phát triển, dùng để tự động hóa kiểm thử ứng dụng web. Playwright hỗ trợ nhiều ngôn ngữ như JavaScript/TypeScript, Python, Java, .NET và điều khiển được các trình duyệt Chromium, Firefox, WebKit. Điểm nổi bật là cơ chế auto-wait, assertion tự chờ, và khái niệm browser context giúp mỗi test chạy độc lập. Em đã sử dụng Playwright với Python trong graduation project.
+> API (Application Programming Interface) là giao diện giúp các phần mềm hoặc các thành phần của hệ thống giao tiếp và trao đổi dữ liệu với nhau theo một quy tắc đã thống nhất. Ví dụ khi người dùng mở ứng dụng mua sắm, ứng dụng sẽ gọi API tới server để lấy danh sách sản phẩm và hiển thị lên màn hình.
+
+**Giải thích:** Hình ảnh dễ nhớ — nhà hàng: **khách hàng** (client) gọi món qua **người phục vụ** (API), người phục vụ chuyển yêu cầu xuống **bếp** (server), sau đó mang món ăn (response) trở lại cho khách. Khách không cần biết bếp nấu như thế nào.
+
+**Ví dụ:** Web và mobile app của cùng một hệ thống đều gọi chung API `GET /api/products` để lấy danh sách sản phẩm.
 
 **Điểm cần nhớ:**
-- Microsoft, open-source, đa ngôn ngữ, 3 engine trình duyệt, **auto-wait**.
+- API = cầu nối giao tiếp giữa các hệ thống/thành phần.
 
-#### PW02. Playwright hỗ trợ những trình duyệt nào?
+#### API02. API Testing là gì?
 
 **Trả lời mẫu:**
-> Playwright hỗ trợ ba engine trình duyệt: Chromium — nền tảng của Chrome và Edge, Firefox, và WebKit — engine của Safari. Playwright có thể chạy ở chế độ headless, tức không hiện giao diện trình duyệt, đây là mặc định, hoặc chế độ headed để quan sát. Sau khi cài thư viện, chạy lệnh `playwright install` để tải các trình duyệt về.
+> API Testing là kiểm tra trực tiếp các API ở tầng backend mà không cần thông qua giao diện người dùng. Tester gửi request tới API rồi kiểm tra response: status code, dữ liệu trả về, headers, thời gian phản hồi, cách xử lý lỗi, phân quyền và dữ liệu được lưu trong database.
+
+**Giải thích:** API Testing kiểm tra phần "logic nghiệp vụ" của hệ thống. Các khía cạnh cần kiểm tra:
+
+| Khía cạnh | Ví dụ |
+|---|---|
+| Functional | API trả về đúng dữ liệu, xử lý đúng nghiệp vụ |
+| Validation | Từ chối dữ liệu không hợp lệ với status và message phù hợp |
+| Security | Authentication, Authorization, không lộ dữ liệu nhạy cảm |
+| Data | Dữ liệu được lưu đúng vào database |
+| Performance cơ bản | Thời gian phản hồi chấp nhận được |
+
+**Ví dụ:** Dùng Postman gửi `POST /api/login` với email và password, kiểm tra status `200`, response có `token`.
+
+**Điểm cần nhớ:**
+- API Testing = gửi request → kiểm tra response + dữ liệu, không cần UI.
+
+#### API03. Vì sao cần API Testing khi đã có UI Testing?
+
+**Trả lời mẫu:**
+> API Testing giúp test sớm hơn vì có thể test ngay khi backend xong, chưa cần UI. API test chạy nhanh và ổn định hơn UI test, giúp phát hiện lỗi logic ở tầng backend và dễ khoanh vùng lỗi. Ngoài ra, có những lỗi UI che giấu: UI chặn dữ liệu sai nhưng nếu gọi thẳng API thì backend vẫn nhận — đây có thể là lỗi nghiêm trọng mà chỉ API Testing mới phát hiện được.
+
+**Giải thích:**
+- **Test sớm** (shift-left): backend xong là test được.
+- **Nhanh, ổn định**: không phụ thuộc giao diện, ít thay đổi hơn UI.
+- **Khoanh vùng lỗi**: biết lỗi ở frontend hay backend.
+- **Phát hiện lỗi bị UI che giấu**: validation chỉ có ở UI mà không có ở backend.
+- **Một API dùng cho nhiều client** (web, mobile) → test API một lần, lợi cho tất cả.
+- **Dễ automation**.
+
+**Ví dụ:** UI không cho nhập số lượng âm. Nhưng khi gọi `POST /api/orders` với `"quantity": -1` thì backend vẫn tạo đơn hàng và tổng tiền âm → bug nghiêm trọng.
+
+**Điểm cần nhớ:**
+- Sớm – Nhanh – Ổn định – Khoanh vùng lỗi – Phát hiện lỗi UI che giấu.
+
+#### API04. Client và Server là gì?
+
+**Trả lời mẫu:**
+> Client là phía gửi yêu cầu, ví dụ trình duyệt web, mobile app hoặc Postman. Server là phía nhận yêu cầu, xử lý logic, làm việc với database và trả kết quả về cho client. Client và server giao tiếp với nhau qua giao thức HTTP bằng cơ chế request – response.
+
+**Ví dụ:** Khi em bấm "Send" trong Postman, Postman đóng vai trò client gửi request tới server; server xử lý và trả về response hiển thị trong Postman.
+
+```text
+Client (Browser / App / Postman)  ── Request ──>  Server  ──>  Database
+                                  <── Response ──
+```
+
+**Điểm cần nhớ:**
+- Client gửi request; Server xử lý và trả response.
+
+#### API05. Một Request và một Response gồm những thành phần nào?
+
+**Trả lời mẫu:**
+> Request gồm: HTTP Method như GET, POST; URL hay endpoint, có thể kèm path parameter và query parameter; Headers như Content-Type, Authorization; và Body chứa dữ liệu gửi lên, thường ở dạng JSON. Response gồm: Status Code như 200, 404; Headers; và Body chứa dữ liệu trả về.
+
+**Giải thích:**
+
+| Request | Response |
+|---|---|
+| Method | Status Code |
+| URL (Endpoint + Params) | Headers |
+| Headers | Body |
+| Body (nếu có) | (Thời gian phản hồi — Postman hiển thị) |
+
+**Ví dụ:**
+
+```http
+POST /api/v1/login HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+{
+  "email": "an@gmail.com",
+  "password": "Abc@1234"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": { "id": 1, "email": "an@gmail.com" }
+}
+```
+
+**Điểm cần nhớ:**
+- Request: **Method + URL + Headers + Body**.
+- Response: **Status Code + Headers + Body**.
+
+#### API06. REST API là gì?
+
+**Trả lời mẫu:**
+> REST API là kiểu thiết kế API dựa trên giao thức HTTP. Mỗi đối tượng dữ liệu được gọi là resource và được xác định bằng URL, ví dụ `/users`, `/orders`. Các hành động trên resource được thể hiện bằng HTTP method như GET để lấy, POST để tạo, PUT/PATCH để cập nhật, DELETE để xóa. REST API là stateless — mỗi request phải tự mang đủ thông tin như token, server không ghi nhớ trạng thái giữa các request. Dữ liệu thường ở dạng JSON.
+
+**Ví dụ:**
+
+| Hành động | Method + Endpoint |
+|---|---|
+| Lấy danh sách user | `GET /users` |
+| Lấy user có id = 1 | `GET /users/1` |
+| Tạo user mới | `POST /users` |
+| Cập nhật toàn bộ user 1 | `PUT /users/1` |
+| Cập nhật một phần user 1 | `PATCH /users/1` |
+| Xóa user 1 | `DELETE /users/1` |
+
+**Điểm cần nhớ:**
+- Resource = URL (danh từ); Hành động = HTTP Method; **Stateless**; thường dùng **JSON**.
+
+#### API07. Endpoint là gì?
+
+**Trả lời mẫu:**
+> Endpoint là địa chỉ URL cụ thể mà client gọi tới để truy cập một chức năng của API. Endpoint gồm base URL và path. Một endpoint kết hợp với một HTTP method tạo thành một API cụ thể, ví dụ `GET /api/v1/users/1` để lấy thông tin user có id bằng 1.
+
+**Ví dụ:**
+
+```text
+https://api.example.com/api/v1/users/1
+└──── Base URL ───────┘└─── Path ────┘
+```
+
+Cùng endpoint `/api/v1/users/1` nhưng `GET` là lấy thông tin, `DELETE` là xóa user.
+
+**Điểm cần nhớ:**
+- Endpoint = Base URL + Path. **Method + Endpoint** = một API cụ thể.
+
+#### API08. API Contract là gì? Tester sử dụng nó như thế nào?
+
+**Trả lời mẫu:**
+> API Contract là bản thỏa thuận mô tả cách sử dụng API giữa bên cung cấp và bên sử dụng, gồm: endpoint, method, headers, request parameters, cấu trúc request body với trường bắt buộc và kiểu dữ liệu, các status code có thể trả về, cấu trúc response và định dạng lỗi. Thường được viết bằng Swagger/OpenAPI. Với tester, API Contract đóng vai trò như requirement để thiết kế test case; response sai so với contract, ví dụ thiếu field hay sai kiểu dữ liệu, là bug.
+
+**Ví dụ:**
+
+| Mục | Nội dung |
+|---|---|
+| Endpoint | `POST /api/v1/users` |
+| Headers | `Content-Type: application/json`, `Authorization: Bearer <token>` |
+| Request body | `fullName` (string, bắt buộc, 1–50 ký tự), `email` (string, bắt buộc, đúng định dạng, duy nhất), `phone` (string, không bắt buộc) |
+| Response 201 | `{ "id": number, "fullName": string, "email": string, "createdAt": string }` |
+| Response lỗi | `400` dữ liệu không hợp lệ, `401` thiếu token, `409` email đã tồn tại |
+
+**Điểm cần nhớ:**
+- API Contract (Swagger/OpenAPI) = "requirement" của API Testing.
+
+### 8.2. HTTP Fundamentals
+
+#### API09. Các HTTP Method phổ biến là gì? Khi nào dùng từng method?
+
+**Trả lời mẫu:**
+> GET dùng để lấy dữ liệu và không làm thay đổi dữ liệu trên server. POST dùng để tạo mới dữ liệu hoặc thực hiện một hành động như login. PUT dùng để cập nhật toàn bộ một resource. PATCH dùng để cập nhật một phần resource. DELETE dùng để xóa resource.
+
+**Giải thích:**
+
+| Method | Mục đích | Ví dụ | Có body? | Status thành công thường gặp |
+|---|---|---|---|---|
+| **GET** | Lấy dữ liệu | `GET /users/1` | Không | 200 |
+| **POST** | Tạo mới / thực hiện hành động | `POST /users`, `POST /login` | Có | 201 (tạo mới), 200 |
+| **PUT** | Cập nhật toàn bộ (thay thế) | `PUT /users/1` | Có | 200 hoặc 204 |
+| **PATCH** | Cập nhật một phần | `PATCH /users/1` | Có | 200 hoặc 204 |
+| **DELETE** | Xóa | `DELETE /users/1` | Thường không | 200 hoặc 204 |
+
+**Ví dụ:** Lấy chi tiết sản phẩm → `GET /products/2`. Tạo đơn hàng → `POST /orders`. Đổi số điện thoại → `PATCH /users/2`. Hủy/xóa đơn hàng → `DELETE /orders/102` (hoặc tùy thiết kế API).
+
+**Điểm cần nhớ:**
+- GET = đọc; POST = tạo; PUT = thay toàn bộ; PATCH = sửa một phần; DELETE = xóa.
+
+#### API10. PUT và PATCH khác nhau như thế nào?
+
+**Trả lời mẫu:**
+> PUT dùng để cập nhật **toàn bộ** resource — client gửi đầy đủ tất cả các trường, và những trường không gửi có thể bị ghi đè thành rỗng hoặc giá trị mặc định tùy cách API xử lý. PATCH dùng để cập nhật **một phần** — chỉ gửi những trường cần thay đổi, các trường khác giữ nguyên. Khi test PATCH, em luôn kiểm tra các trường không gửi lên không bị thay đổi.
+
+**Ví dụ:** User 2 hiện có: `fullName = "Tran Thi Binh"`, `email = "binh@gmail.com"`, `phone = null`.
+
+```http
+PUT /api/users/2
+{
+  "fullName": "Tran Thi Binh",
+  "email": "binh@gmail.com",
+  "phone": "0902222222"
+}
+```
+
+```http
+PATCH /api/users/2
+{
+  "phone": "0902222222"
+}
+```
+
+Cả hai đều đổi `phone`. Nhưng nếu gửi `PUT` mà chỉ có `phone`, API có thể trả lỗi `400` hoặc ghi đè `fullName`, `email` thành null — cần kiểm tra theo API Contract.
+
+**Điểm cần nhớ:**
+- PUT = thay thế **toàn bộ**. PATCH = sửa **một phần**.
+- Test PATCH: trường không gửi phải **giữ nguyên**.
+
+#### API11. Idempotent là gì? Method nào có tính Idempotent?
+
+**Trả lời mẫu:**
+> Idempotent nghĩa là gửi cùng một request một lần hay nhiều lần liên tiếp thì **trạng thái dữ liệu trên server** vẫn giống nhau. GET, PUT, DELETE có tính idempotent. POST không idempotent vì mỗi lần gọi có thể tạo thêm một bản ghi mới. PATCH không được đảm bảo idempotent, tùy cách API được thiết kế.
+
+**Giải thích:**
+
+| Method | Idempotent? | Lý do |
+|---|---|---|
+| GET | Có | Chỉ đọc, không thay đổi dữ liệu |
+| PUT | Có | Gửi 1 lần hay 5 lần, kết quả cuối vẫn là dữ liệu đó |
+| DELETE | Có | Xóa rồi thì gọi lại vẫn là "đã bị xóa" (lần 2 có thể trả 404, nhưng trạng thái server không đổi) |
+| POST | Không | Mỗi lần gọi có thể tạo thêm 1 bản ghi |
+| PATCH | Không đảm bảo | Ví dụ PATCH "tăng số lượng thêm 1" thì mỗi lần gọi kết quả khác nhau |
+
+Idempotent nói về **trạng thái server**, không phải response giống hệt nhau.
+
+**Ví dụ (ý tưởng test):** Double-click nút "Đặt hàng" → frontend có thể gửi `POST /orders` hai lần → kiểm tra hệ thống có tạo **2 đơn trùng** hay không.
+
+**Điểm cần nhớ:**
+- Idempotent: **GET, PUT, DELETE**. Không idempotent: **POST** (PATCH tùy thiết kế).
+
+### 8.3. HTTP Status Codes
+
+#### API12. HTTP Status Code chia thành những nhóm nào? Kể các status code phổ biến.
+
+**Trả lời mẫu:**
+> Status code chia thành 5 nhóm: 1xx là thông tin, 2xx là thành công, 3xx là chuyển hướng, 4xx là lỗi phía client — request sai hoặc không có quyền, và 5xx là lỗi phía server. Các mã phổ biến em hay gặp là 200, 201, 204, 400, 401, 403, 404, 409, 422 và 500.
+
+**Giải thích:**
+
+| Code | Ý nghĩa | Tình huống test ví dụ |
+|---|---|---|
+| **200 OK** | Request thành công, có dữ liệu trả về | `GET /users/1` với user tồn tại |
+| **201 Created** | Tạo mới thành công | `POST /users` với dữ liệu hợp lệ |
+| **204 No Content** | Thành công nhưng không có body | `DELETE /users/5` thành công |
+| **400 Bad Request** | Request sai: thiếu trường, sai kiểu, JSON sai cú pháp | `POST /users` thiếu `email` |
+| **401 Unauthorized** | Chưa xác thực: thiếu token, token sai hoặc hết hạn | Gọi `GET /users/1` không có token |
+| **403 Forbidden** | Đã xác thực nhưng không có quyền | User thường gọi `DELETE /users/5` (API dành cho admin) |
+| **404 Not Found** | Không tìm thấy resource hoặc endpoint | `GET /users/99999` |
+| **409 Conflict** | Xung đột với trạng thái dữ liệu hiện tại | Đăng ký email đã tồn tại |
+| **422 Unprocessable Content** | Đúng cú pháp nhưng dữ liệu không hợp lệ về mặt nghiệp vụ | `"age": -5`, ngày kết thúc trước ngày bắt đầu |
+| **500 Internal Server Error** | Lỗi xảy ra phía server | Server gặp exception khi xử lý request |
+
+**Lưu ý:** Mỗi dự án có quy ước riêng — nhiều API dùng `400` cho mọi lỗi validation thay vì `422`, hoặc `400` thay vì `409`. **Luôn kiểm tra theo API Contract của dự án.**
+
+**Điểm cần nhớ:**
+- 2xx thành công — 4xx lỗi client — 5xx lỗi server.
+
+#### API13. 200, 201 và 204 khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Cả ba đều là thành công. 200 OK là thành công chung, thường có dữ liệu trả về, dùng cho GET hoặc cập nhật. 201 Created là đã **tạo mới** thành công một resource, thường dùng cho POST và response thường chứa resource vừa tạo kèm id. 204 No Content là thành công nhưng **không có body**, thường dùng cho DELETE hoặc cập nhật mà không cần trả dữ liệu.
+
+**Ví dụ:**
+- `GET /products/1` → `200` + thông tin sản phẩm.
+- `POST /products` → `201` + `{ "id": 6, "name": "..." }`.
+- `DELETE /products/6` → `204`, body rỗng.
+
+**Điểm cần nhớ:**
+- 200 = OK chung; 201 = đã tạo mới; 204 = thành công, không có body.
+
+#### API14. 400, 409 và 422 khác nhau thế nào?
+
+**Trả lời mẫu:**
+> 400 Bad Request là request không hợp lệ về mặt hình thức như JSON sai cú pháp, thiếu trường bắt buộc hoặc sai kiểu dữ liệu. 422 Unprocessable Content là request đúng cú pháp nhưng dữ liệu không thỏa mãn quy tắc nghiệp vụ, ví dụ tuổi âm. 409 Conflict là request xung đột với dữ liệu đang có, ví dụ tạo tài khoản với email đã tồn tại. Tuy nhiên mỗi dự án có thể quy ước khác nên em luôn đối chiếu với API Contract.
+
+**Ví dụ:**
+
+| Request | Status phù hợp |
+|---|---|
+| Body: `{ "email": "a@gmail.com", }` (JSON thừa dấu phẩy) | 400 |
+| Body thiếu trường `email` bắt buộc | 400 |
+| `"age": -5` (đúng kiểu số nhưng sai nghiệp vụ) | 422 (hoặc 400 tùy dự án) |
+| Đăng ký với email đã tồn tại | 409 (hoặc 400 tùy dự án) |
+
+**Điểm cần nhớ:**
+- 400 = sai **hình thức**; 422 = sai **nghiệp vụ**; 409 = **xung đột** dữ liệu hiện có.
+
+#### API15. 401 Unauthorized và 403 Forbidden khác nhau thế nào?
+
+**Trả lời mẫu:**
+> 401 là lỗi **xác thực** — server không biết bạn là ai, do không gửi token, token sai hoặc token đã hết hạn. 403 là lỗi **phân quyền** — server biết bạn là ai nhưng bạn không có quyền thực hiện hành động đó, ví dụ user thường gọi API dành cho admin.
+
+**Giải thích:**
+- **401** → *"Bạn là ai?"* → liên quan **Authentication**.
+- **403** → *"Tôi biết bạn là ai, nhưng bạn không được phép."* → liên quan **Authorization**.
+
+**Ví dụ:**
+- Gọi `GET /api/users` không có header Authorization → `401`.
+- Đăng nhập bằng tài khoản role USER, gọi `DELETE /api/users/3` (chỉ ADMIN được phép) → `403`.
+
+**Điểm cần nhớ:**
+- 401 = chưa xác thực. 403 = không có quyền.
+
+#### API16. 404 và 500 có ý nghĩa gì? Khi nào 500 được xem là bug?
+
+**Trả lời mẫu:**
+> 404 Not Found nghĩa là không tìm thấy resource hoặc endpoint, ví dụ gọi user có id không tồn tại hoặc gõ sai đường dẫn API. 500 Internal Server Error nghĩa là server gặp lỗi khi xử lý request. Với em, 500 gần như luôn là bug cần báo cáo: nếu request hợp lệ thì server phải xử lý thành công, còn nếu request không hợp lệ thì server phải trả về lỗi 4xx với thông báo rõ ràng, không được trả 500.
+
+**Ví dụ:**
+- `GET /api/users/99999` (không tồn tại) → Expected `404`.
+- `POST /api/users` với `"email": 12345` (sai kiểu) → Expected `400`. Nếu thực tế trả `500` → **bug**: server chưa validate dữ liệu đầu vào.
+
+**Điểm cần nhớ:**
+- 404 = không tìm thấy. 500 = lỗi server → gần như luôn là bug.
+- Input sai phải trả **4xx**, không phải **500**.
+
+### 8.4. Request và Response
+
+#### API17. Headers là gì? Kể một số headers phổ biến.
+
+**Trả lời mẫu:**
+> Headers là các cặp key–value chứa thông tin bổ sung cho request hoặc response. Request headers phổ biến gồm Content-Type cho biết định dạng body gửi lên, Authorization chứa thông tin xác thực như Bearer token, và Accept cho biết định dạng client muốn nhận. Response headers phổ biến gồm Content-Type, Content-Length, Set-Cookie, Cache-Control.
+
+**Giải thích:**
+
+| Header | Loại | Ví dụ giá trị |
+|---|---|---|
+| `Content-Type` | Request/Response | `application/json` |
+| `Authorization` | Request | `Bearer eyJhbGciOi...` |
+| `Accept` | Request | `application/json` |
+| `Content-Length` | Response | `256` |
+| `Set-Cookie` | Response | `sessionId=abc123; HttpOnly` |
+| `Cache-Control` | Response | `no-cache` |
+
+**Ví dụ (ý tưởng test):**
+- Không gửi header `Authorization` cho API cần đăng nhập → expected `401`.
+- Response phải có `Content-Type: application/json`.
+
+**Điểm cần nhớ:**
+- Request quan trọng nhất: `Content-Type`, `Authorization`.
+
+#### API18. Query Parameter và Path Parameter khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Path Parameter là một phần của đường dẫn, dùng để xác định một resource cụ thể, ví dụ `/users/2` thì số 2 là id của user. Query Parameter nằm sau dấu chấm hỏi, dạng key=value nối với nhau bằng dấu &, dùng để lọc, sắp xếp hoặc phân trang, ví dụ `/products?category=Phone&page=1&limit=10`.
+
+**Giải thích:**
+
+| Tiêu chí | Path Parameter | Query Parameter |
+|---|---|---|
+| Vị trí | Trong path | Sau dấu `?` |
+| Mục đích | Xác định resource cụ thể | Lọc, sắp xếp, tìm kiếm, phân trang |
+| Ví dụ | `/users/2`, `/orders/101` | `/products?category=Phone&sort=price` |
+| Bắt buộc | Thường bắt buộc | Thường không bắt buộc |
+
+**Ví dụ (ý tưởng test):**
+- Path: `/users/99999` (không tồn tại) → `404`; `/users/abc` (sai kiểu) → `400` hoặc `404` theo contract.
+- Query: `page=0`, `limit=-1`, `limit=100000`, `sort=abc` (giá trị không hỗ trợ) → kiểm tra API xử lý hợp lý.
+
+**Điểm cần nhớ:**
+- Path = **xác định** resource. Query = **lọc/sắp xếp/phân trang**.
+
+#### API19. Request Body là gì? JSON là gì?
+
+**Trả lời mẫu:**
+> Request Body là phần dữ liệu client gửi lên server, thường dùng với POST, PUT, PATCH. JSON là định dạng dữ liệu phổ biến nhất cho body, gồm các cặp key–value, hỗ trợ các kiểu dữ liệu: string, number, boolean, null, object và array. Khi test, em thử các trường hợp thiếu trường bắt buộc, sai kiểu dữ liệu, giá trị null, chuỗi rỗng và JSON sai cú pháp.
+
+**Ví dụ:**
+
+```json
+{
+  "fullName": "Nguyen Van An",
+  "age": 25,
+  "isActive": true,
+  "phone": null,
+  "address": {
+    "city": "Nha Trang",
+    "country": "Vietnam"
+  },
+  "roles": ["USER", "EDITOR"]
+}
+```
+
+| Kiểu | Ví dụ trong JSON |
+|---|---|
+| string | `"fullName": "Nguyen Van An"` |
+| number | `"age": 25` |
+| boolean | `"isActive": true` |
+| null | `"phone": null` |
+| object | `"address": { ... }` |
+| array | `"roles": [ ... ]` |
+
+**Ý tưởng test với body:** thiếu trường bắt buộc, sai kiểu (`"age": "abc"`), `null`, chuỗi rỗng `""`, thêm trường lạ, JSON sai cú pháp (thiếu dấu ngoặc, thừa dấu phẩy).
+
+**Điểm cần nhớ:**
+- JSON có 6 kiểu: string, number, boolean, null, object, array.
+
+#### API20. Khi nhận được Response, bạn kiểm tra những gì?
+
+**Trả lời mẫu:**
+> Em kiểm tra status code có đúng không; cấu trúc response body có đủ các trường và đúng kiểu dữ liệu theo API Contract không; giá trị dữ liệu có đúng với input và database không; với trường hợp lỗi thì message có rõ ràng không. Em cũng kiểm tra response headers như Content-Type, thời gian phản hồi, và đảm bảo không trả về thông tin nhạy cảm như password hay chi tiết lỗi hệ thống.
+
+**Giải thích:** Checklist kiểm tra response:
+
+| # | Kiểm tra |
+|---|---|
+| 1 | Status code đúng |
+| 2 | Cấu trúc body: đủ field, đúng kiểu dữ liệu |
+| 3 | Giá trị đúng (so với input, database) |
+| 4 | Error message rõ ràng, đúng field bị lỗi |
+| 5 | Headers: `Content-Type` đúng |
+| 6 | Response time chấp nhận được |
+| 7 | Không lộ dữ liệu nhạy cảm (password, token người khác, stack trace) |
+
+**Ví dụ:** `GET /users/2` trả `200` nhưng body có trường `"password": "123456"` → bug bảo mật dù status đúng.
+
+**Điểm cần nhớ:**
+- Status đúng **chưa đủ** — phải kiểm tra body, headers, thời gian và bảo mật.
+
+#### API21. Authentication và Authorization khác nhau thế nào?
+
+**Trả lời mẫu:**
+> Authentication là **xác thực** — kiểm tra bạn là ai, ví dụ đăng nhập bằng email và password để nhận token. Authorization là **phân quyền** — kiểm tra bạn được phép làm gì, ví dụ chỉ admin mới được xóa user. Authentication diễn ra trước, Authorization diễn ra sau. Lỗi authentication thường trả 401, lỗi authorization thường trả 403.
+
+**Giải thích:**
+
+| | Authentication | Authorization |
+|---|---|---|
+| Câu hỏi | Bạn là ai? | Bạn được làm gì? |
+| Ví dụ | Login, gửi token | Role ADMIN / USER |
+| Thứ tự | Trước | Sau |
+| Lỗi thường gặp | 401 | 403 |
+
+**Ví dụ:** Nhân viên dùng thẻ để vào tòa nhà (Authentication), nhưng chỉ được vào những phòng mà thẻ có quyền (Authorization).
+
+**Điểm cần nhớ:**
+- Authentication = **Who are you?** → 401. Authorization = **What can you do?** → 403.
+
+#### API22. Bearer Token là gì? Bạn test API có Bearer Token như thế nào?
+
+**Trả lời mẫu:**
+> Bearer Token là chuỗi token mà server cấp cho client sau khi đăng nhập thành công. Với các API cần xác thực, client gửi token trong header theo dạng `Authorization: Bearer <token>`. Chữ "Bearer" có nghĩa là ai mang token này thì được truy cập, nên token cần được bảo mật. Token thường có thời hạn. Khi test, em kiểm tra các trường hợp không có token, token sai, token hết hạn và token của user này truy cập dữ liệu của user khác.
+
+**Ví dụ:**
+
+```http
+GET /api/users/1 HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+| Test case | Expected |
+|---|---|
+| Token hợp lệ | 200 |
+| Không gửi token | 401 |
+| Token sai / bị sửa | 401 |
+| Token hết hạn | 401 |
+| Token sau khi logout | 401 (nếu requirement yêu cầu vô hiệu hóa token khi logout) |
+| Token của user A xem dữ liệu riêng của user B | 403 hoặc 404 theo thiết kế |
+
+**Điểm cần nhớ:**
+- Header: `Authorization: Bearer <token>`.
+- Test: có token / không token / token sai / token hết hạn / sai chủ sở hữu.
+
+### 8.5. Công cụ: cURL, Hoppscotch, JMeter
+
+#### API23. cURL là gì? Viết một lệnh cURL gọi API và đọc response như thế nào?
+
+**Trả lời mẫu:**
+> cURL là công cụ dòng lệnh để gửi request HTTP. Một lệnh cURL gồm URL, method với `-X`, header với `-H`, body với `-d`; thêm `-i` để in cả status và headers của response, hoặc `-v` để xem chi tiết toàn bộ quá trình gửi nhận. cURL rất tiện để đính kèm vào bug report vì dev chỉ cần copy và chạy lại đúng request; em cũng có thể copy một request từ tab Network của DevTools dưới dạng cURL.
 
 **Ví dụ:**
 
 ```bash
-pip install pytest-playwright   # cài thư viện (kèm playwright)
-playwright install              # tải Chromium, Firefox, WebKit
+curl -i -X POST "https://api.example.com/api/v1/login" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "an@gmail.com", "password": "Abc@1234"}'
 ```
 
-```python
-browser = p.chromium.launch()                   # Chromium, headless (mặc định)
-browser = p.firefox.launch(headless=False)      # Firefox, hiện giao diện
-browser = p.webkit.launch()                     # WebKit
-browser = p.chromium.launch(channel="chrome")   # Dùng Google Chrome đã cài trên máy
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Set-Cookie: sessionId=abc123; Path=/; HttpOnly
+
+{"token": "eyJhbGciOi...", "user": {"id": 1, "email": "an@gmail.com"}}
 ```
 
-**Điểm cần nhớ:**
-- **Chromium, Firefox, WebKit**; headless mặc định.
+```bash
+# Gọi API cần đăng nhập bằng Bearer Token
+curl -i "https://api.example.com/api/v1/users/1" \
+  -H "Authorization: Bearer eyJhbGciOi..."
+```
 
-#### PW03. Playwright và Selenium khác nhau như thế nào?
+| Tùy chọn | Ý nghĩa |
+|---|---|
+| `-X` | Method: GET, POST, PUT, PATCH, DELETE |
+| `-H` | Thêm header |
+| `-d` | Body của request |
+| `-i` | In status line và headers của response |
+| `-v` | In chi tiết request và response (debug) |
+| `-b` / `-c` | Gửi cookie / lưu cookie vào file |
 
-**Trả lời mẫu:**
-> Cả hai đều dùng để tự động hóa trình duyệt web. Khác biệt lớn nhất là Playwright có sẵn auto-wait và assertion tự chờ, nên ít phải viết code chờ thủ công và test ổn định hơn; trong khi Selenium cần dùng Explicit Wait. Playwright cài đặt nhanh, có sẵn các công cụ như ghi lại thao tác, trace viewer, và browser context để cô lập từng test. Selenium thì lâu đời hơn, cộng đồng rất lớn, hỗ trợ nhiều ngôn ngữ và trình duyệt, nhiều dự án đang sử dụng và có Selenium Grid để chạy phân tán.
-
-**Giải thích:**
-
-| Tiêu chí | Selenium | Playwright |
-|---|---|---|
-| Phát triển bởi | Cộng đồng (SeleniumHQ) | Microsoft |
-| Ngôn ngữ | Java, Python, C#, JavaScript, Ruby... | JS/TS, Python, Java, .NET |
-| Trình duyệt | Chrome, Firefox, Edge, Safari... | Chromium, Firefox, WebKit |
-| Cơ chế chờ | Tự viết Implicit/Explicit Wait | **Auto-wait** có sẵn |
-| Assertion | Dùng TestNG/JUnit... | Có sẵn `expect` tự chờ |
-| Cách giao tiếp | Qua Browser Driver theo chuẩn W3C WebDriver | Điều khiển trình duyệt qua kết nối trực tiếp, liên tục |
-| Công cụ đi kèm | Selenium IDE, Selenium Grid | Codegen, Trace Viewer, Browser Context |
-| Cộng đồng | Rất lớn, lâu đời | Phát triển nhanh |
+**Giải thích:** Trên Windows nên chạy bằng Git Bash; trong Windows PowerShell gõ `curl.exe`, vì `curl` ở đó là tên gọi tắt của lệnh `Invoke-WebRequest`.
 
 **Điểm cần nhớ:**
-- Playwright: **auto-wait, setup nhanh, công cụ debug tốt**.
-- Selenium: **lâu đời, cộng đồng lớn, nhiều ngôn ngữ, nhiều dự án đang dùng**.
+- `-X` method · `-H` header · `-d` body · `-i` xem status + headers.
+- "Copy as cURL" từ DevTools để đính kèm bug report.
 
-#### PW04. Browser, BrowserContext và Page trong Playwright là gì?
+#### API24. Cookie là gì? Khác gì Bearer Token, và bạn test cookie như thế nào?
 
 **Trả lời mẫu:**
-> Browser là một phiên bản trình duyệt được khởi chạy. BrowserContext là một phiên làm việc độc lập bên trong browser, giống như một cửa sổ ẩn danh, có cookie và storage riêng — nhờ đó mỗi test có môi trường sạch và có thể mô phỏng nhiều người dùng cùng lúc. Page là một tab trong context, nơi thực hiện các thao tác như mở trang, click, nhập liệu.
+> Cookie là dữ liệu nhỏ server gửi về qua header `Set-Cookie`; trình duyệt lưu lại và tự gửi kèm trong header `Cookie` ở các request sau — thường dùng để giữ phiên đăng nhập (session). Với Bearer Token, client phải tự gắn token vào header Authorization. Khi test cookie, em kiểm tra: sau khi đăng nhập có Set-Cookie đúng không; các thuộc tính bảo mật như HttpOnly, Secure, thời hạn; request không có cookie hoặc cookie hết hạn thì phải trả 401 hoặc chuyển về trang đăng nhập; và sau khi logout, cookie cũ không còn dùng được.
 
 **Ví dụ:**
 
-```python
-from playwright.sync_api import sync_playwright
+```bash
+# Đăng nhập và lưu cookie vào file, rồi dùng lại cho request sau
+curl -c cookies.txt -X POST "https://api.example.com/login" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "an@gmail.com", "password": "Abc@1234"}'
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=False)   # Browser
-    context = browser.new_context()               # Context: phiên độc lập (như ẩn danh)
-    page = context.new_page()                     # Page: một tab
-    page.goto("https://qa.example.com/login")
-    print(page.title())
-    browser.close()
+curl -b cookies.txt "https://api.example.com/api/v1/profile"
+
+# Gửi cookie trực tiếp
+curl -b "sessionId=abc123" "https://api.example.com/api/v1/profile"
+```
+
+| Thuộc tính cookie | Ý nghĩa |
+|---|---|
+| `HttpOnly` | JavaScript không đọc được cookie → giảm rủi ro bị đánh cắp qua XSS |
+| `Secure` | Chỉ gửi qua HTTPS |
+| `Expires` / `Max-Age` | Thời hạn của cookie |
+| `SameSite` | Hạn chế gửi cookie từ trang khác (chống CSRF) |
+
+| | Cookie (session) | Bearer Token |
+|---|---|---|
+| Cách gửi | Trình duyệt tự gửi header `Cookie` | Client tự thêm `Authorization: Bearer ...` |
+| Thường dùng | Web truyền thống | REST API, mobile app |
+
+**Điểm cần nhớ:**
+- Server gửi **`Set-Cookie`**, client gửi lại **`Cookie`**.
+- Test: có cookie đúng, thuộc tính bảo mật, không cookie/hết hạn → 401, logout → cookie cũ vô hiệu.
+
+#### API25. Hoppscotch là gì? So với Postman có gì giống và khác?
+
+**Trả lời mẫu:**
+> Hoppscotch là công cụ mã nguồn mở để test API, dùng ngay trên trình duyệt tại hoppscotch.io hoặc cài bản desktop. Cách dùng giống Postman: tạo request với method, URL, params, headers, body; lưu vào Collection; dùng Environment để quản lý biến cho từng môi trường; viết script chạy trước và sau request để kiểm tra response; và chạy cả Collection bằng Runner. Điểm khác cần nhớ: biến trong Hoppscotch viết dạng `<<baseUrl>>` thay vì `{{baseUrl}}` như Postman. Em đã dùng Postman trong dự án nên làm quen với Hoppscotch khá nhanh.
+
+**Ví dụ:**
+
+```text
+Environment "QA":  baseUrl = https://qa-api.example.com
+                   token   = (lưu tự động sau khi gọi API login)
+
+Request:  GET <<baseUrl>>/api/v1/users/1
+Header:   Authorization: Bearer <<token>>
+```
+
+| | Postman | Hoppscotch |
+|---|---|---|
+| Mã nguồn | Đóng | Mở |
+| Cách dùng | Ứng dụng desktop, web | Trên trình duyệt, có bản desktop và CLI |
+| Cú pháp biến | `{{biến}}` | `<<biến>>` |
+| Script | `pm.*` | `pw.*`; bản mới có thêm `hopp.*` (thử nghiệm) và hỗ trợ `pm.*` để tương thích Postman |
+| Chạy cả collection | Collection Runner | Runner ("Run Collection"), CLI `hopp test` |
+
+**Điểm cần nhớ:**
+- Request → Collection → Environment → Script → Runner, giống Postman.
+- Biến Hoppscotch: **`<<biến>>`**.
+
+#### API26. Trong Hoppscotch, bạn viết script kiểm tra response và lưu token như thế nào?
+
+**Trả lời mẫu:**
+> Hoppscotch có hai loại script viết bằng JavaScript: Pre-request Script chạy trước khi gửi request, dùng để chuẩn bị dữ liệu như sinh email không trùng; và Tests chạy sau khi nhận response, dùng để kiểm tra kết quả. Em dùng `pw.test` để đặt tên cho từng kiểm tra, `pw.expect` để so sánh — ví dụ status bằng 200, một trường trong body có đúng kiểu — và `pw.env.set` để lưu token vào biến môi trường cho các request sau dùng bằng `<<token>>`. Phiên bản mới có thêm namespace `hopp` đang ở dạng thử nghiệm và hỗ trợ cú pháp `pm` của Postman.
+
+**Ví dụ:**
+
+```javascript
+// Pre-request Script: tạo email không trùng cho API đăng ký
+pw.env.set("randomEmail", "user_" + Date.now() + "@test.com");
+```
+
+```javascript
+// Tests của request Login
+pw.test("Status code is 200", () => {
+  pw.expect(pw.response.status).toBe(200);
+});
+
+pw.test("Response has a token", () => {
+  pw.expect(pw.response.body.token).toBeType("string");
+});
+
+// Lưu token cho các request sau: Authorization: Bearer <<token>>
+pw.env.set("token", pw.response.body.token);
+```
+
+```javascript
+// Cú pháp mới với namespace hopp (đang thử nghiệm)
+hopp.test("Status is 2xx", () => {
+  hopp.expect(hopp.response.statusCode).toBeLevel2xx();
+});
+```
+
+| Câu lệnh | Ý nghĩa |
+|---|---|
+| `pw.test("tên", () => {...})` | Định nghĩa một kiểm tra có tên |
+| `pw.expect(a).toBe(b)` | a phải bằng b |
+| `pw.expect(status).toBeLevel2xx()` | Status thuộc nhóm 2xx |
+| `pw.expect(x).toBeType("string")` | x phải có kiểu string |
+| `pw.response.status` / `.body` / `.headers` | Status, body (đã là JSON), headers của response |
+| `pw.env.set("tên", giá_trị)` / `pw.env.get("tên")` | Lưu / đọc biến môi trường |
+
+**Điểm cần nhớ:**
+- Pre-request Script chạy **trước**, Tests chạy **sau**.
+- `pw.test` + `pw.expect(...).toBe(...)`; lưu biến bằng **`pw.env.set`**, dùng lại bằng **`<<token>>`**.
+
+#### API27. Bạn thiết kế test case cho một API như thế nào? Cho ví dụ.
+
+**Trả lời mẫu:**
+> Em đọc API contract để nắm endpoint, method, tham số, body, quyền truy cập và các mã lỗi, rồi chia test case theo nhóm: positive với dữ liệu hợp lệ; validation cho từng trường — bắt buộc, kiểu dữ liệu, định dạng, độ dài theo BVA; authentication và authorization; dữ liệu không tồn tại hoặc bị trùng; và kiểm tra database sau khi gọi. Mỗi test case ghi rõ request gửi đi, status code mong đợi, nội dung response mong đợi và dữ liệu cần kiểm tra nếu có.
+
+**Ví dụ:** `POST /api/v1/products` — `name` bắt buộc, 1–100 ký tự, không trùng; `price` > 0; chỉ ADMIN được tạo.
+
+| ID | Title | Request | Expected |
+|---|---|---|---|
+| TC_API_01 | Tạo sản phẩm hợp lệ | Token ADMIN, `{"name": "Mouse M2", "price": 300000}` | 201, body có `id`; DB có bản ghi mới |
+| TC_API_02 | Thiếu `name` | `{"price": 300000}` | 400, message chỉ ra trường `name` |
+| TC_API_03 | `name` 100 ký tự (biên) | `name` dài 100 ký tự | 201 |
+| TC_API_04 | `name` 101 ký tự | `name` dài 101 ký tự | 400 |
+| TC_API_05 | `price` = 0 | `"price": 0` | 400 hoặc 422 |
+| TC_API_06 | `price` sai kiểu | `"price": "abc"` | 400 |
+| TC_API_07 | Tên sản phẩm đã tồn tại | `"name": "Mouse M1"` | 409, DB không có bản ghi mới |
+| TC_API_08 | Không có token | Không gửi Authorization | 401 |
+| TC_API_09 | Token của role USER | Token USER | 403 |
+
+**Điểm cần nhớ:**
+- Nhóm: **Positive → Validation (EP/BVA) → Auth → Không tồn tại/Trùng → Verify DB**.
+- Mỗi test case có **Request + Expected status + Expected body/DB**.
+
+#### API28. JMeter là gì? Một Test Plan trong JMeter gồm những thành phần nào?
+
+**Trả lời mẫu:**
+> Apache JMeter là công cụ mã nguồn mở viết bằng Java, chủ yếu dùng cho performance testing nhưng cũng dùng tốt để gọi và kiểm tra API. Một Test Plan gồm: Thread Group — số user ảo và số lần lặp; Sampler — request cần gửi, với API là HTTP Request; Config Element — cấu hình dùng chung như HTTP Request Defaults, HTTP Header Manager, HTTP Cookie Manager, CSV Data Set Config; Post-Processor — xử lý sau request, ví dụ JSON Extractor lấy token từ response; Assertion — kiểm tra kết quả; và Listener — hiển thị kết quả như View Results Tree, Summary Report.
+
+**Ví dụ:**
+
+```text
+Test Plan
+└── Thread Group (Users: 1, Loop Count: 1)
+    ├── HTTP Request Defaults (Protocol: https, Server: api.example.com)
+    ├── HTTP Header Manager (Content-Type: application/json)
+    ├── HTTP Cookie Manager
+    ├── HTTP Request: POST /api/v1/login
+    │   ├── JSON Extractor: token = $.token
+    │   └── Response Assertion: Response Code = 200
+    ├── HTTP Request: GET /api/v1/users/1
+    │   ├── HTTP Header Manager: Authorization = Bearer ${token}
+    │   └── JSON Assertion: $.email = an@gmail.com
+    ├── View Results Tree
+    └── Summary Report
+```
+
+**Điểm cần nhớ:**
+- **Thread Group → HTTP Request → Config → Extractor → Assertion → Listener**.
+- Biến trong JMeter viết dạng **`${token}`**.
+
+#### API29. Trong JMeter, làm sao chạy API với nhiều bộ dữ liệu từ file CSV và kiểm tra kết quả?
+
+**Trả lời mẫu:**
+> Em dùng CSV Data Set Config: trỏ tới file CSV, khai báo tên biến cho từng cột; mỗi vòng lặp JMeter đọc một dòng, và trong request em dùng `${tên_biến}`. Để lấy dữ liệu từ response như token hay id, em dùng JSON Extractor với JSON Path, ví dụ `$.token`, rồi dùng lại `${token}` ở request sau. Để kiểm tra, em thêm Response Assertion cho status code hoặc nội dung, hay JSON Assertion cho giá trị một trường. Với các case mong đợi lỗi 4xx, em tick "Ignore Status" trong Response Assertion, vì mặc định JMeter tự đánh fail các response 4xx và 5xx.
+
+**Ví dụ:** File `login_data.csv`:
+
+```text
+email,password,expected_code
+an@gmail.com,Abc@1234,200
+an@gmail.com,WrongPass,401
+,Abc@1234,400
 ```
 
 ```text
-Browser
-├── Context A (Admin)  → Page 1, Page 2
-└── Context B (User)   → Page 1
-   (cookie, session của A và B tách biệt)
+Thread Group:        Loop Count = 3 (bằng số dòng dữ liệu)
+
+CSV Data Set Config
+  Filename:          login_data.csv
+  Variable Names:    email,password,expected_code
+  Ignore first line: True   (dòng đầu là tiêu đề)
+
+HTTP Request: POST /api/v1/login
+  Body Data:         {"email": "${email}", "password": "${password}"}
+
+Response Assertion
+  Field to Test:     Response Code
+  Pattern:           ${expected_code}
+  Ignore Status:     ✓
 ```
 
 **Điểm cần nhớ:**
-- **Browser** (trình duyệt) → **Context** (phiên độc lập như ẩn danh) → **Page** (tab).
+- **CSV Data Set Config** → biến `${...}`; **JSON Extractor** lấy dữ liệu từ response; **Assertion** kiểm tra.
+- Case mong đợi 4xx: tick **Ignore Status**.
 
-#### PW05. Locator trong Playwright là gì? Có những cách tìm element nào?
+#### API30. Chạy JMeter và xem report như thế nào?
 
 **Trả lời mẫu:**
-> Locator trong Playwright là cách mô tả element cần thao tác. Playwright khuyến khích dùng các locator theo góc nhìn người dùng như `get_by_role` theo vai trò và tên hiển thị, `get_by_label` theo nhãn, `get_by_placeholder`, `get_by_text`, và `get_by_test_id`. Ngoài ra vẫn có thể dùng CSS hoặc XPath qua `page.locator()`. Locator chỉ thực sự tìm element khi thực hiện thao tác và sẽ tự thử lại cho đến khi tìm thấy hoặc hết thời gian.
+> Khi tạo và debug script, em chạy bằng giao diện và xem View Results Tree để thấy từng request, response và kết quả assertion. Khi chạy thật, nhất là với nhiều user, nên chạy ở chế độ không giao diện (non-GUI) bằng dòng lệnh để đỡ tốn tài nguyên, lưu kết quả ra file `.jtl` và tạo HTML Dashboard Report. Report cho biết số request, tỉ lệ lỗi, thời gian phản hồi trung bình, các mốc phần trăm như 90th percentile, và throughput — số request mỗi giây.
 
 **Ví dụ:**
-
-```python
-page.get_by_role("button", name="Login")         # Nút có tên "Login"
-page.get_by_label("Username")                    # Ô input gắn với label "Username"
-page.get_by_placeholder("Enter your password")   # Theo placeholder
-page.get_by_text("Forgot your password?")        # Theo text hiển thị
-page.get_by_test_id("submit-btn")                # Theo thuộc tính data-testid
-page.locator("#username")                        # CSS Selector
-page.locator("//button[text()='Login']")         # XPath
-```
-
-**Giải thích:** Playwright locator có tính **strict**: nếu một locator khớp nhiều element khi thực hiện thao tác (click, fill), Playwright báo lỗi → cần locator cụ thể hơn, hoặc dùng `.first`, `.nth(index)`.
-
-**Điểm cần nhớ:**
-- Ưu tiên locator theo người dùng: `get_by_role`, `get_by_label`, `get_by_text`, `get_by_test_id`.
-
-#### PW06. Các thao tác cơ bản trong Playwright như Navigate, Fill, Click được viết như thế nào?
-
-**Trả lời mẫu:**
-> Để mở trang em dùng `page.goto(url)`. Để nhập liệu em dùng `fill()` — lệnh này xóa nội dung cũ rồi nhập giá trị mới. Để click em dùng `click()`. Ngoài ra có `check()` cho checkbox, `select_option()` cho dropdown, `press()` để gửi phím, `go_back()` và `reload()` để điều hướng.
-
-**Ví dụ:**
-
-```python
-page.goto("https://qa.example.com/login")              # Navigate
-page.get_by_label("Username").fill("tester01")         # Fill
-page.get_by_label("Password").fill("Abc@1234")
-page.get_by_role("button", name="Login").click()       # Click
-
-page.get_by_label("Remember me").check()               # Checkbox
-page.get_by_label("Country").select_option("Vietnam")  # Dropdown <select>
-page.get_by_label("Search").press("Enter")             # Gửi phím
-page.go_back()                                         # Quay lại trang trước
-page.reload()                                          # Tải lại trang
-```
-
-**Điểm cần nhớ:**
-- `goto()` – `fill()` – `click()` – `check()` – `select_option()` – `press()`.
-
-#### PW07. Auto Wait trong Playwright là gì? Vì sao Playwright có Auto Wait?
-
-**Trả lời mẫu:**
-> Auto Wait là cơ chế Playwright tự động chờ element sẵn sàng trước khi thực hiện thao tác. Ví dụ trước khi click, Playwright kiểm tra element đã gắn vào trang, đang hiển thị, đứng yên không chuyển động, không bị phần tử khác che và đang được enable. Playwright có Auto Wait vì các trang web hiện đại tải nội dung động, nếu thao tác quá sớm sẽ lỗi. Nhờ Auto Wait, code ngắn hơn, không cần viết wait thủ công hay sleep, và test ổn định hơn.
-
-**Giải thích:** Các kiểm tra trước khi thao tác (actionability checks):
-
-| Kiểm tra | Ý nghĩa |
-|---|---|
-| Attached | Element có trong DOM |
-| Visible | Element đang hiển thị |
-| Stable | Element không đang chạy animation |
-| Receives events | Element không bị phần tử khác che |
-| Enabled | Element không bị disable |
-| Editable | (Với `fill`) element cho phép nhập |
-
-Nếu hết timeout (mặc định 30 giây cho thao tác) mà element chưa sẵn sàng → báo lỗi.
-
-**Ví dụ:** Sau khi click "Search", nút "Add to cart" xuất hiện sau 2 giây. Với Playwright chỉ cần viết `page.get_by_role("button", name="Add to cart").click()` — Playwright tự chờ. Với Selenium cần thêm Explicit Wait.
-
-**Điểm cần nhớ:**
-- Auto Wait = tự chờ element **sẵn sàng** trước khi thao tác → **ít flaky**, không cần `sleep`.
-
-#### PW08. Bạn viết Assertion trong Playwright như thế nào?
-
-**Trả lời mẫu:**
-> Playwright cung cấp hàm `expect` với các assertion gọi là web-first assertion, có khả năng tự thử lại cho đến khi điều kiện đúng hoặc hết thời gian, mặc định 5 giây. Em thường dùng `to_have_url`, `to_have_title` cho trang; `to_be_visible`, `to_have_text`, `to_contain_text`, `to_be_enabled`, `to_have_count` cho element. Em ưu tiên dùng `expect` thay vì `assert` thông thường của Python vì `assert` không tự chờ nên dễ fail khi trang chưa cập nhật kịp.
-
-**Ví dụ:**
-
-```python
-import re
-from playwright.sync_api import expect
-
-expect(page).to_have_url(re.compile(r".*/dashboard"))         # URL chứa /dashboard
-expect(page).to_have_title("Dashboard")                       # Tiêu đề trang
-expect(page.get_by_text("Welcome, tester01")).to_be_visible() # Element hiển thị
-expect(page.locator("#error-message")).to_have_text("Invalid username or password")
-expect(page.get_by_role("button", name="Login")).to_be_enabled()
-expect(page.locator(".product-item")).to_have_count(10)       # Đúng 10 sản phẩm
-expect(page.locator("#cart")).to_contain_text("1 item")       # Chứa một phần text
-
-# Không nên: không tự chờ, dễ flaky
-# assert page.locator("#error-message").inner_text() == "Invalid username or password"
-```
-
-**Điểm cần nhớ:**
-- Dùng `expect(...)` — **tự retry** (mặc định 5 giây). Hạn chế `assert` thông thường cho UI.
-
-#### PW09. Hãy mô tả một test UI cơ bản bằng Playwright Python.
-
-**Trả lời mẫu:**
-> Em dùng pytest-playwright, thư viện này cung cấp sẵn fixture `page`. Mỗi test là một hàm bắt đầu bằng `test_`, nhận tham số `page`. Trong test em mở trang, điền thông tin, click nút, sau đó dùng `expect` để kiểm tra URL, text hiển thị hoặc thông báo lỗi. Chạy test bằng lệnh `pytest`, có thể thêm `--headed` để xem trình duyệt hoặc `--browser firefox` để đổi trình duyệt.
-
-**Ví dụ:**
-
-```python
-# test_login.py
-import re
-from playwright.sync_api import Page, expect
-
-BASE_URL = "https://qa.example.com"
-
-
-def test_login_success(page: Page):
-    page.goto(f"{BASE_URL}/login")
-    page.get_by_label("Username").fill("tester01")
-    page.get_by_label("Password").fill("Abc@1234")
-    page.get_by_role("button", name="Login").click()
-
-    expect(page).to_have_url(re.compile(r".*/dashboard"))
-    expect(page.get_by_text("Welcome, tester01")).to_be_visible()
-
-
-def test_login_wrong_password(page: Page):
-    page.goto(f"{BASE_URL}/login")
-    page.get_by_label("Username").fill("tester01")
-    page.get_by_label("Password").fill("WrongPass")
-    page.get_by_role("button", name="Login").click()
-
-    expect(page.locator("#error-message")).to_have_text("Invalid username or password")
-    expect(page).to_have_url(re.compile(r".*/login"))
-```
 
 ```bash
-pytest                       # chạy headless trên Chromium
-pytest --headed              # hiện trình duyệt
-pytest --browser firefox     # chạy trên Firefox
+jmeter -n -t login_test.jmx -l results.jtl -e -o report/
 ```
 
-**Các kiểm tra UI cơ bản:** hiển thị (`to_be_visible`), nội dung (`to_have_text`), URL/tiêu đề, trạng thái enable/disable, số lượng phần tử (`to_have_count`), giá trị ô input (`to_have_value`), thuộc tính (`to_have_attribute`), chụp màn hình (`page.screenshot(path="login.png")`).
+| Tùy chọn | Ý nghĩa |
+|---|---|
+| `-n` | Chạy không giao diện (non-GUI) |
+| `-t` | File Test Plan (`.jmx`) |
+| `-l` | File lưu kết quả (`.jtl`) |
+| `-e` | Tạo HTML report sau khi chạy |
+| `-o` | Thư mục chứa report (phải trống hoặc chưa tồn tại) |
+
+| Chỉ số | Ý nghĩa |
+|---|---|
+| Samples | Số request đã gửi |
+| Error % | Tỉ lệ request lỗi |
+| Average | Thời gian phản hồi trung bình (ms) |
+| 90th percentile | 90% request phản hồi nhanh hơn mốc này |
+| Throughput | Số request xử lý mỗi giây |
 
 **Điểm cần nhớ:**
-- pytest-playwright → fixture `page` → `goto` → thao tác → `expect`.
+- Debug bằng GUI + **View Results Tree**; chạy thật bằng **non-GUI** `jmeter -n -t ... -l ... -e -o ...`.
+- Đọc report: **Error %, Average, 90th percentile, Throughput**.
 
-#### PW10. Khi nào nên dùng Playwright, khi nào nên dùng Selenium?
+### 8.6. API Test Scenarios
+
+#### API31. Bạn test API Login như thế nào?
 
 **Trả lời mẫu:**
-> Không có công cụ tốt nhất, chỉ có công cụ phù hợp với dự án. Playwright phù hợp với dự án mới, ứng dụng web hiện đại có nhiều nội dung động, khi team muốn test ổn định, cài đặt nhanh và có công cụ debug tốt. Selenium phù hợp khi dự án đã có sẵn framework Selenium, team dùng Java và quen với hệ sinh thái Selenium, cần hỗ trợ nhiều trình duyệt hoặc đã có hạ tầng như Selenium Grid. Quan trọng là tư duy test và cách thiết kế test case vẫn giống nhau ở cả hai công cụ.
+> Em test theo các nhóm. Positive: đăng nhập đúng email và password thì trả 200 kèm token, và token dùng được cho các API khác. Negative: sai password, email không tồn tại thì trả 401 với thông báo chung, không tiết lộ email có tồn tại hay không. Validation: thiếu trường, để trống, sai định dạng email thì trả 400. Ngoài ra em kiểm tra tài khoản bị khóa hoặc chưa kích hoạt, khóa tài khoản khi nhập sai nhiều lần nếu có rule, response không chứa password và thời gian phản hồi.
+
+**Ví dụ:** `POST /api/v1/login`
+
+| # | Test case | Expected |
+|---|---|---|
+| 1 | Email + password đúng | 200, có `token` |
+| 2 | Dùng token vừa nhận gọi API khác | 200 |
+| 3 | Sai password | 401, message chung "Invalid email or password" |
+| 4 | Email không tồn tại | 401, message giống case 3 |
+| 5 | Thiếu trường `password` | 400 |
+| 6 | Email và password để trống | 400 |
+| 7 | Email sai định dạng `abc@` | 400 hoặc 422 |
+| 8 | Tài khoản bị khóa / chưa kích hoạt | Theo requirement (ví dụ 403 + message rõ ràng) |
+| 9 | Sai password nhiều lần liên tiếp | Khóa tài khoản theo rule (nếu có) |
+| 10 | Response | Không chứa `password` |
+| 11 | Response time | Trong ngưỡng cho phép |
+
+**Điểm cần nhớ:**
+- Positive → Negative → Validation → Trạng thái tài khoản → Bảo mật.
+- Message lỗi không nên tiết lộ "email không tồn tại".
+
+#### API32. Bạn test API Register như thế nào?
+
+**Trả lời mẫu:**
+> Với case hợp lệ, em kiểm tra API trả 201, response chứa thông tin user vừa tạo, database có đúng một bản ghi mới và password được mã hóa. Với case không hợp lệ, em kiểm tra email đã tồn tại thì trả 409 hoặc 400, thiếu trường bắt buộc, sai định dạng email hoặc số điện thoại, password không đạt quy tắc, độ dài vượt giới hạn. Em cũng thử gửi thêm trường như `"role": "ADMIN"` để đảm bảo người dùng không thể tự tạo tài khoản admin.
+
+**Ví dụ:** `POST /api/v1/register`
+
+| # | Test case | Expected |
+|---|---|---|
+| 1 | Dữ liệu hợp lệ | 201, DB có 1 bản ghi, password đã hash |
+| 2 | Email đã tồn tại | 409 (hoặc 400), không tạo bản ghi mới |
+| 3 | Email trùng nhưng khác chữ hoa/thường (`An@Gmail.com`) | Theo requirement (thường vẫn coi là trùng) |
+| 4 | Thiếu `email` / `password` | 400 |
+| 5 | Email, số điện thoại sai định dạng | 400 hoặc 422 |
+| 6 | Password 7 ký tự / 8 ký tự (nếu min = 8) | 400 / 201 |
+| 7 | `fullName` 51 ký tự (nếu max = 50) | 400 |
+| 8 | `fullName` tiếng Việt có dấu "Nguyễn Văn Ân" | 201, lưu đúng, không lỗi font |
+| 9 | Gửi thêm `"role": "ADMIN"` | Tài khoản vẫn là USER |
+| 10 | Mọi case lỗi | Database **không** có bản ghi mới |
+
+**Điểm cần nhớ:**
+- Kiểm tra cả **response** và **database**; với case lỗi phải đảm bảo **không tạo dữ liệu**.
+
+#### API33. Bạn test API Get User như thế nào?
+
+**Trả lời mẫu:**
+> Với id hợp lệ, em kiểm tra trả 200 và dữ liệu khớp với database. Với id không tồn tại thì trả 404, id sai kiểu như chữ cái thì trả 400 hoặc 404 theo contract. Em kiểm tra không có token thì trả 401, user này xem thông tin riêng của user khác thì bị chặn với 403, còn admin thì xem được. Ngoài ra em kiểm tra response không chứa thông tin nhạy cảm như password. Nếu là API lấy danh sách thì em kiểm tra thêm phân trang, lọc và sắp xếp.
+
+**Ví dụ:** `GET /api/v1/users/{id}`
+
+| # | Test case | Expected |
+|---|---|---|
+| 1 | id tồn tại, token hợp lệ | 200, dữ liệu khớp DB |
+| 2 | id không tồn tại (99999) | 404 |
+| 3 | id sai kiểu (`abc`) | 400 hoặc 404 theo contract |
+| 4 | Không có token | 401 |
+| 5 | User A xem thông tin riêng của user B | 403 (hoặc 404) |
+| 6 | Admin xem user bất kỳ | 200 |
+| 7 | Response | Không chứa `password` |
+| 8 | API danh sách: `?page=1&limit=10` | Đúng 10 bản ghi, đúng trang |
+
+**Điểm cần nhớ:**
+- Dữ liệu đúng + id không tồn tại + sai kiểu + không token + sai quyền + bảo mật.
+
+#### API34. Bạn test API tạo mới dữ liệu như thế nào?
+
+**Trả lời mẫu:**
+> Với dữ liệu hợp lệ, em kiểm tra API trả 201, response chứa id của bản ghi vừa tạo. Sau đó em gọi API Get bằng id đó và query database để xác nhận dữ liệu được lưu đúng, kể cả giá trị mặc định và thời gian tạo. Với dữ liệu không hợp lệ như thiếu trường, sai kiểu, vượt giới hạn, trùng giá trị duy nhất, em kiểm tra trả lỗi đúng và không có dữ liệu được tạo. Em cũng kiểm tra phân quyền và việc gửi trùng request liên tiếp.
+
+**Ví dụ:** `POST /api/v1/products`
+
+```text
+1. POST hợp lệ → 201, response có "id": 6
+2. GET /api/v1/products/6 → 200, dữ liệu khớp request
+3. SQL: SELECT * FROM products WHERE id = 6; → dữ liệu đúng
+4. Thiếu "name" → 400, DB không có bản ghi mới
+5. "price": -100 → 400/422
+6. User không có quyền tạo sản phẩm → 403
+7. Gửi cùng request 2 lần liên tiếp → kiểm tra có tạo trùng không (theo requirement)
+```
+
+**Điểm cần nhớ:**
+- Tạo → **GET lại** → **query DB**. Case lỗi → **không tạo dữ liệu**.
+
+#### API35. Bạn test API cập nhật dữ liệu như thế nào?
+
+**Trả lời mẫu:**
+> Em cập nhật với dữ liệu hợp lệ và kiểm tra trả 200 hoặc 204, sau đó GET lại và query database để xác nhận dữ liệu mới, đồng thời updated_at thay đổi. Với PATCH, em kiểm tra các trường không gửi vẫn giữ nguyên. Em test các trường hợp id không tồn tại trả 404, dữ liệu không hợp lệ trả 400 và dữ liệu cũ không bị thay đổi, không có quyền trả 403. Em cũng thử sửa các trường chỉ đọc như id, created_at để đảm bảo không bị thay đổi.
+
+**Ví dụ:** `PATCH /api/v1/users/2` với body `{ "phone": "0902222222" }`
+
+| # | Test case | Expected |
+|---|---|---|
+| 1 | Cập nhật `phone` hợp lệ | 200, GET lại thấy phone mới |
+| 2 | Các trường không gửi | `fullName`, `email` giữ nguyên |
+| 3 | `updated_at` | Được cập nhật |
+| 4 | id không tồn tại | 404 |
+| 5 | `phone` sai định dạng | 400, phone cũ **không đổi** |
+| 6 | Sửa thông tin của user khác (không có quyền) | 403 |
+| 7 | Gửi `"id": 999` hoặc `"createdAt"` trong body | Bị bỏ qua hoặc bị từ chối, không thay đổi |
+
+**Điểm cần nhớ:**
+- Dữ liệu mới đúng + trường khác giữ nguyên + case lỗi **không làm hỏng dữ liệu cũ**.
+
+#### API36. Bạn test API xóa dữ liệu như thế nào?
+
+**Trả lời mẫu:**
+> Em xóa một bản ghi hợp lệ và kiểm tra trả 200 hoặc 204. Sau đó em GET lại bản ghi đó và kỳ vọng 404, query database để kiểm tra bản ghi đã bị xóa hẳn hay được đánh dấu soft delete theo thiết kế. Em gọi DELETE lần thứ hai để xem API xử lý thế nào, thường là 404. Em test id không tồn tại, không có quyền thì trả 403, và kiểm tra dữ liệu liên quan được xử lý đúng theo requirement.
+
+**Ví dụ:** `DELETE /api/v1/products/6`
+
+```text
+1. DELETE hợp lệ → 200/204
+2. GET /api/v1/products/6 → 404
+3. SQL: kiểm tra hard delete (không còn bản ghi) hoặc soft delete (is_deleted = true)
+4. DELETE lại lần 2 → 404 (trạng thái server không đổi — idempotent)
+5. DELETE id không tồn tại → 404
+6. User không có quyền → 403
+7. Sản phẩm đang nằm trong đơn hàng → xử lý theo requirement (chặn xóa hoặc soft delete)
+8. Danh sách sản phẩm không còn hiển thị sản phẩm đã xóa
+```
+
+**Điểm cần nhớ:**
+- Xóa → GET lại 404 → kiểm tra DB (hard/soft) → xóa lại → phân quyền → dữ liệu liên quan.
+
+#### API37. API trả về 200 nhưng dữ liệu sai, bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Đầu tiên em xác nhận lại expected theo requirement hoặc API Contract để chắc chắn đó thực sự là sai. Sau đó em kiểm tra lại request: đúng môi trường, đúng token của user, đúng tham số. Tiếp theo em query database để khoanh vùng: nếu database đúng mà response sai thì lỗi ở tầng API trả dữ liệu; nếu database đã sai thì lỗi ở bước lưu hoặc xử lý dữ liệu. Em reproduce lại vài lần với dữ liệu khác, rồi log bug kèm request, response, kết quả SQL và mức độ ảnh hưởng.
 
 **Giải thích:**
 
-| Chọn Playwright khi | Chọn Selenium khi |
-|---|---|
-| Dự án mới, web hiện đại (SPA), nhiều nội dung động | Dự án đã có framework Selenium |
-| Cần test ổn định, ít phải xử lý wait | Team dùng Java, quen hệ sinh thái Selenium |
-| Cần công cụ debug, trace tốt | Cần hỗ trợ nhiều trình duyệt/phiên bản |
-| Cần mô phỏng nhiều user cùng lúc (context) | Đã có hạ tầng Selenium Grid |
+```text
+1. Xác nhận expected (Requirement / API Contract)
+2. Kiểm tra request (môi trường, token, tham số, test data)
+3. Đối chiếu Database:
+   - DB đúng, Response sai → lỗi ở API (mapping, xử lý dữ liệu trả về)
+   - DB sai               → lỗi khi lưu / xử lý nghiệp vụ
+4. Reproduce, thử dữ liệu khác để khoanh vùng
+5. Log bug: request, response, SQL result, expected, actual
+```
+
+**Ví dụ:** `GET /orders/101` trả `200` nhưng `totalAmount = 0`. Database có `total_amount = 20000000` → lỗi ở tầng API → log bug cho backend kèm response và kết quả SQL.
 
 **Điểm cần nhớ:**
-- Chọn theo **dự án, team, hạ tầng hiện có** — không có tool tốt nhất tuyệt đối.
+- **Status 200 không có nghĩa là Pass** — luôn kiểm tra body.
+
+#### API38. Khi API trả về 500, Tester cần làm gì?
+
+**Trả lời mẫu:**
+> Em kiểm tra lại request có hợp lệ không. Nếu request không hợp lệ mà server trả 500 thì vẫn là bug, vì server phải trả lỗi 4xx với thông báo rõ ràng. Em reproduce lại và ghi lại thời điểm chính xác để dev tra log server, đồng thời kiểm tra môi trường có đang ổn định không. Sau đó em thu thập evidence gồm request hoặc cURL, response, thời điểm, môi trường, tài khoản, rồi log bug với mức độ phù hợp và báo dev sớm nếu ảnh hưởng luồng chính.
+
+**Giải thích:**
+
+```text
+1. Kiểm tra request hợp lệ hay không
+   → Input sai mà trả 500 = vẫn là bug (đúng ra phải 4xx)
+2. Reproduce, ghi lại TIMESTAMP chính xác
+3. Kiểm tra môi trường (đang deploy? DB có vấn đề? API khác có bình thường?)
+4. Thu thập evidence: cURL, response, thời điểm, environment, account
+5. Log bug, đánh giá severity, báo dev; nhờ dev kiểm tra server log
+6. Sau khi fix: retest + test các input tương tự
+```
+
+**Ví dụ:** `POST /api/orders` với `"quantity": "abc"` trả `500`, body chứa stack trace → 2 vấn đề: (1) thiếu validation (đúng ra phải `400`); (2) lộ thông tin hệ thống qua stack trace.
+
+**Điểm cần nhớ:**
+- 500 gần như luôn là bug. Ghi lại **timestamp** để dev tra log. Không tự đoán nguyên nhân.
+
+#### API39. Làm thế nào kiểm tra API có lưu dữ liệu đúng vào Database không?
+
+**Trả lời mẫu:**
+> Sau khi gọi API thành công, em lấy id hoặc giá trị định danh từ response, rồi query database với điều kiện đó. Em so sánh từng trường trong database với dữ liệu trong request và response, kiểm tra các giá trị hệ thống tự sinh như id, trạng thái mặc định, created_at, và các bảng liên quan nếu có. Với các case API trả lỗi, em query để chắc chắn không có dữ liệu rác nào được lưu.
+
+**Ví dụ:**
+
+```text
+Request : POST /api/v1/users  { "fullName": "Le Thi Hoa", "email": "hoa.test@gmail.com" }
+Response: 201  { "id": 15, ... }
+```
+
+```sql
+SELECT id, full_name, email, status, created_at
+FROM users
+WHERE id = 15;
+-- Expected: full_name = 'Le Thi Hoa', email = 'hoa.test@gmail.com',
+--           status = giá trị mặc định theo requirement, created_at = thời điểm gọi API
+
+-- Case lỗi (email trùng → 409): đảm bảo không có bản ghi trùng
+SELECT COUNT(*) FROM users WHERE email = 'hoa.test@gmail.com';  -- Expected: 1
+```
+
+**Điểm cần nhớ:**
+- Lấy id từ response → query DB → so sánh từng field → kiểm tra cả case lỗi.
+
+#### API40. Bạn kiểm tra API Validation như thế nào?
+
+**Trả lời mẫu:**
+> Em dựa vào API Contract để liệt kê quy tắc của từng trường: bắt buộc hay không, kiểu dữ liệu, định dạng, độ dài, khoảng giá trị, giá trị cho phép, tính duy nhất. Với mỗi quy tắc em áp dụng EP và BVA để tạo dữ liệu hợp lệ và không hợp lệ. Với dữ liệu không hợp lệ, em kiểm tra API trả đúng status 400 hoặc 422, message rõ ràng chỉ đúng trường bị lỗi, và không có dữ liệu được lưu vào database.
+
+**Ví dụ:** Trường `age` — số nguyên, bắt buộc, từ 18 đến 60:
+
+| Input | Loại | Expected |
+|---|---|---|
+| `25` | Valid | 201 |
+| `18`, `60` | Biên hợp lệ | 201 |
+| `17`, `61` | Biên không hợp lệ | 400/422 |
+| `-1` | Số âm | 400/422 |
+| `25.5` | Số thập phân | 400 |
+| `"abc"` | Sai kiểu | 400 |
+| `null` | Null | 400 |
+| (không gửi trường `age`) | Thiếu trường | 400 |
+
+**Các loại validation cần nghĩ tới:** Required, Data type, Format (email, phone, date), Length, Range, Enum (giá trị cho phép), Unique, Business rule (ví dụ `endDate` ≥ `startDate`).
+
+**Điểm cần nhớ:**
+- Validation phải có ở **backend**, không chỉ ở UI.
+- Lỗi validation → status 4xx + message rõ ràng + **không lưu DB**.
+
+#### API41. Bạn kiểm tra Authentication và Authorization của API như thế nào?
+
+**Trả lời mẫu:**
+> Với Authentication, em kiểm tra gọi API khi không có token, token sai định dạng, token bị sửa, token hết hạn và token sau khi logout — các trường hợp này đều phải trả 401. Với Authorization, em chuẩn bị tài khoản cho từng role như admin, user, lập bảng role và API được phép, rồi dùng token của từng role gọi các API. Role không có quyền phải nhận 403. Em cũng thử đổi id trên URL để xem user này có truy cập, sửa hoặc xóa được dữ liệu của user khác không.
+
+**Ví dụ:** Ma trận phân quyền:
+
+| API | ADMIN | USER |
+|---|---|---|
+| `GET /users/{id-của-chính-mình}` | 200 | 200 |
+| `GET /users/{id-người-khác}` | 200 | 403 |
+| `DELETE /users/{id}` | 200/204 | 403 |
+| `GET /admin/reports` | 200 | 403 |
+
+```text
+Authentication:
+- Không có token                 → 401
+- Token sai / bị sửa             → 401
+- Token hết hạn                  → 401
+- "Token abc" thay vì "Bearer abc" → 401
+
+Authorization:
+- USER gọi API của ADMIN         → 403
+- User A đổi id trên URL để xem/sửa/xóa dữ liệu của user B → 403 (hoặc 404)
+```
+
+**Điểm cần nhớ:**
+- Authentication → **401**. Authorization → **403**.
+- Lập **ma trận role × API**; thử **đổi id** trên URL.
 
 ---
 
-## 8. Situation-Based Questions
+## 9. Git
 
-### 8.1. Tình huống trong quy trình Testing
+### 9.1. Khái niệm & lệnh cơ bản
+
+#### GIT01. Git là gì? Git và GitHub khác nhau thế nào? Vì sao tester cần Git?
+
+**Trả lời mẫu:**
+> Git là hệ thống quản lý phiên bản phân tán: lưu lại lịch sử thay đổi của code, cho phép nhiều người cùng làm việc, quay lại phiên bản cũ và làm việc trên nhiều nhánh song song. GitHub là dịch vụ lưu trữ repository Git trên mạng, có thêm Pull Request, review code, quản lý issue; GitLab và Bitbucket là các dịch vụ tương tự. Tester cần Git để quản lý code automation, test data, cấu hình; làm việc chung với team qua nhánh và Pull Request; và lấy code mới nhất về để chạy test.
+
+**Điểm cần nhớ:**
+- **Git** = công cụ quản lý phiên bản; **GitHub** = nơi lưu repository + cộng tác.
+
+#### GIT02. Working Directory, Staging Area và Repository là gì?
+
+**Trả lời mẫu:**
+> Working Directory là thư mục chứa các file em đang sửa. Staging Area là vùng chuẩn bị — những thay đổi đã chọn bằng `git add` để đưa vào commit tiếp theo. Local Repository là nơi lưu lịch sử các commit trên máy, sau khi chạy `git commit`. Remote Repository là bản trên server như GitHub, đồng bộ bằng `git push` và `git pull`.
+
+**Ví dụ:**
+
+```text
+Working Directory --git add--> Staging Area --git commit--> Local Repository --git push--> Remote (GitHub)
+        ^                                                                                      |
+        └--------------------------------------- git pull -------------------------------------┘
+```
+
+**Điểm cần nhớ:**
+- Luồng cơ bản: **add → commit → push**.
+
+#### GIT03. Bạn dùng những lệnh Git cơ bản nào?
+
+**Trả lời mẫu:**
+> Các lệnh em dùng thường xuyên: `git clone` để lấy repository về máy; `git status` xem file nào thay đổi; `git add` đưa thay đổi vào staging; `git commit -m` tạo commit kèm mô tả; `git push` đẩy lên remote; `git pull` lấy code mới về; `git log` xem lịch sử; `git diff` xem chi tiết thay đổi; `git branch` và `git switch` để xem, tạo và chuyển nhánh.
+
+**Ví dụ:**
+
+```bash
+git clone https://github.com/team/automation-tests.git
+cd automation-tests
+git switch -c feature/login-tests          # tạo và chuyển sang nhánh mới
+# ... viết code ...
+git status
+git add src/test/java/tests/LoginTest.java
+git commit -m "Add login tests with invalid data"
+git push -u origin feature/login-tests
+```
+
+**Điểm cần nhớ:**
+- `clone` · `status` · `add` · `commit` · `push` · `pull` · `log` · `diff` · `switch`.
+
+#### GIT04. Branch là gì? Quy trình làm việc với nhánh và Pull Request như thế nào?
+
+**Trả lời mẫu:**
+> Branch là một nhánh phát triển độc lập, giúp làm việc mới mà không ảnh hưởng nhánh chính. Quy trình thường gặp: từ nhánh main tạo nhánh mới cho từng việc, ví dụ `feature/login-tests`; commit và push nhánh đó lên; tạo Pull Request để đồng đội review; sửa theo góp ý; khi được approve thì merge vào main. Trước khi tạo Pull Request, em cập nhật code mới nhất của main để xử lý conflict sớm và chạy lại test.
+
+**Điểm cần nhớ:**
+- Mỗi việc **một nhánh** → push → **Pull Request** → review → merge.
+- Không commit trực tiếp lên main.
+
+### 9.2. Đồng bộ, conflict & khôi phục
+
+#### GIT05. `git pull` và `git fetch` khác nhau thế nào?
+
+**Trả lời mẫu:**
+> `git fetch` chỉ tải các thay đổi mới từ remote về máy nhưng chưa gộp vào nhánh đang làm, nên an toàn để xem trước có gì thay đổi. `git pull` bằng `git fetch` cộng `git merge`: tải về và gộp luôn vào nhánh hiện tại, có thể phát sinh conflict.
+
+**Ví dụ:**
+
+```bash
+git fetch origin
+git log main..origin/main --oneline     # xem các commit mới có trên remote
+git pull origin main                    # tải về và gộp vào nhánh hiện tại
+```
+
+**Điểm cần nhớ:**
+- **pull = fetch + merge**.
+
+#### GIT06. Merge conflict là gì? Bạn xử lý thế nào?
+
+**Trả lời mẫu:**
+> Merge conflict xảy ra khi hai nhánh cùng sửa một đoạn trong cùng một file, Git không tự quyết định được nên giữ bản nào. Git đánh dấu đoạn xung đột bằng các ký hiệu `<<<<<<<`, `=======`, `>>>>>>>`. Em mở file, đọc cả hai phần, trao đổi với người sửa phần kia nếu cần, giữ lại nội dung đúng, xóa các ký hiệu đánh dấu, rồi `git add` và commit. Sau đó em chạy lại test để chắc mọi thứ vẫn hoạt động.
+
+**Ví dụ:**
+
+```text
+<<<<<<< HEAD
+    private By loginButton = By.id("login-btn");
+=======
+    private By loginButton = By.cssSelector("button[type='submit']");
+>>>>>>> feature/update-locators
+```
+
+→ Giữ locator đúng với giao diện hiện tại, xóa các dòng đánh dấu, rồi:
+
+```bash
+git add src/test/java/pages/LoginPage.java
+git commit -m "Resolve conflict in LoginPage locators"
+```
+
+**Điểm cần nhớ:**
+- Đọc 2 phần → chọn nội dung đúng → xóa ký hiệu → **add → commit → chạy lại test**.
+
+#### GIT07. File `.gitignore` dùng để làm gì? Những gì không nên commit?
+
+**Trả lời mẫu:**
+> `.gitignore` liệt kê những file và thư mục Git sẽ bỏ qua, không đưa vào repository. Với automation project, em không commit: thư mục build như `target/`, kết quả chạy như `test-output/`, screenshot, report; file cấu hình của IDE như `.idea/`; và tuyệt đối không commit thông tin nhạy cảm như mật khẩu, token, file `.env`. Nếu lỡ commit mật khẩu thì phải đổi mật khẩu ngay, vì xóa trong commit sau thì nó vẫn còn trong lịch sử.
+
+**Ví dụ:**
+
+```text
+# .gitignore
+target/
+test-output/
+screenshots/
+*.log
+.idea/
+*.iml
+.env
+```
+
+**Điểm cần nhớ:**
+- Không commit: **build, report, file IDE, mật khẩu/token**.
+
+#### GIT08. `git revert`, `git reset` và `git stash` dùng khi nào?
+
+**Trả lời mẫu:**
+> `git revert` tạo một commit mới đảo ngược thay đổi của một commit cũ, lịch sử vẫn giữ nguyên nên an toàn với nhánh đã push và dùng chung. `git reset` đưa nhánh về một commit trước đó: `--soft` giữ lại thay đổi trong staging, `--hard` xóa luôn thay đổi — chỉ nên dùng với commit chưa push. `git stash` cất tạm các thay đổi chưa commit để chuyển sang làm việc khác, sau đó lấy lại bằng `git stash pop`.
+
+**Ví dụ:**
+
+```bash
+git revert a1b2c3d          # đảo ngược một commit đã push — an toàn
+git reset --soft HEAD~1     # bỏ commit cuối (chưa push), giữ lại thay đổi
+git stash                   # cất tạm thay đổi đang làm
+git switch main             # chuyển nhánh xử lý việc gấp
+git switch -                # quay lại nhánh trước
+git stash pop               # lấy lại thay đổi đã cất
+```
+
+**Điểm cần nhớ:**
+- Đã push → **revert**; chưa push → có thể **reset**. `reset --hard` làm **mất** thay đổi.
+
+---
+
+## 10. Situation-Based Questions
+
+### 10.1. Tình huống trong quy trình Testing
 
 #### SI01. Nếu Requirement không rõ ràng, bạn sẽ làm gì?
 
@@ -4335,7 +5469,7 @@ Cache: tải lại trang không dùng cache (Ctrl + Shift + R)
 **Điểm cần nhớ:**
 - Kiểm tra **đúng build** + xóa cache → Retest → Còn lỗi cũ: **Reopen** / Lỗi mới: **log bug mới** và liên kết.
 
-### 8.2. Tình huống Automation — Wait và xử lý lỗi
+### 10.2. Tình huống Automation — Wait và xử lý lỗi
 
 #### SI12. Nếu Automation Test bị Fail nhưng Manual Test vẫn Pass, bạn xử lý thế nào?
 
@@ -4622,7 +5756,7 @@ Assert.assertTrue(driver.findElements(By.id("error-message")).isEmpty());
 - Kiểm tra **biến mất**: `invisibilityOfElementLocated`. Kiểm tra **không tồn tại**: `findElements(...).isEmpty()`.
 - **Không trộn** Implicit + Explicit Wait → thời gian chờ khó đoán, test chậm.
 
-### 8.3. Tình huống Automation — Locator, dữ liệu và môi trường
+### 10.3. Tình huống Automation — Locator, dữ liệu và môi trường
 
 #### SI23. Test đăng ký chạy lần đầu thì pass, chạy lần hai thì fail; hoặc test chạy riêng thì pass nhưng chạy cả suite thì fail. Bạn xử lý thế nào?
 
@@ -4727,7 +5861,9 @@ page.get_by_role("button", name="Thanh toán").click()
 
 ---
 
-## 9. Experience & Career Questions
+## 11. Experience, Working Mindset & Soft Skills
+
+### 11.1. Kinh nghiệm & định hướng
 
 #### EX01. Bạn đã làm những công việc gì trong dự án?
 
@@ -4899,11 +6035,171 @@ WHERE email = 'test_0601@gmail.com';
 **Điểm cần nhớ:**
 - Không trả lời "Em không có câu hỏi". Hỏi về **công việc, kỳ vọng, cơ hội học hỏi**, tránh hỏi về lương/phúc lợi trong buổi Audit kỹ thuật.
 
+### 11.2. Working Mindset & Soft Skills
+
+#### SK01. Theo bạn, thái độ làm việc (working mindset) tốt của một tester là gì?
+
+**Trả lời mẫu:**
+> Theo em gồm: chủ động — tự tìm hiểu requirement, hỏi sớm khi chưa rõ, báo rủi ro sớm; có trách nhiệm với chất lượng — không bỏ qua bước test quan trọng, theo dõi bug đến khi đóng; cẩn thận và kiên nhẫn với những việc lặp lại; và tinh thần học hỏi — từ Intern lên Fresher em vẫn tiếp tục tự học Selenium và TestNG để làm được nhiều việc hơn. Em cũng cam kết với deadline: nếu có nguy cơ trễ thì báo sớm và đề xuất cách xử lý.
+
+**Điểm cần nhớ:**
+- **Chủ động – Trách nhiệm – Cẩn thận – Học hỏi – Cam kết deadline**, mỗi ý kèm một ví dụ thật.
+
+#### SK02. Khi hoàn thành task sớm hoặc đang chờ build mới, bạn làm gì?
+
+**Trả lời mẫu:**
+> Em báo lead là đã xong để nhận việc tiếp theo. Trong lúc chờ, em làm những việc có ích cho team: rà lại và bổ sung test case cho các phần sắp test, chuẩn bị test data, retest các bug đang chờ, exploratory test thêm những chức năng hay lỗi, hoặc tự học những kỹ năng áp dụng được vào dự án như viết script automation cho các test case regression.
+
+**Điểm cần nhớ:**
+- Báo lead → bổ sung test case / test data → retest → exploratory → tự học.
+
+#### SK03. Bạn trao đổi một bug nghiêm trọng với developer và lead như thế nào? (Communication)
+
+**Trả lời mẫu:**
+> Em reproduce lại để chắc chắn, rồi log bug đầy đủ với các bước, kết quả mong đợi, kết quả thực tế và evidence. Với bug nghiêm trọng, em không chỉ log rồi chờ mà nhắn trực tiếp cho dev phụ trách và báo lead, nói ngắn gọn: bug gì, ảnh hưởng thế nào, kèm link Jira. Khi trao đổi, em tập trung vào sự việc và dữ liệu, không đổ lỗi, và sẵn sàng hỗ trợ dev reproduce. Khi bug được fix, em retest ngay và cập nhật trạng thái.
+
+**Điểm cần nhớ:**
+- **Đúng người – Đúng lúc – Ngắn gọn, có evidence – Không đổ lỗi**.
+
+#### SK04. Kể về một vấn đề bạn đã giải quyết trong công việc. (Problem solving)
+
+**Trả lời mẫu:**
+> **Situation:** [Bối cảnh thật — ví dụ: một chức năng có lỗi chỉ xảy ra với một số tài khoản.]
+>
+> **Task:** [Nhiệm vụ của em — ví dụ: tìm điều kiện để reproduce và báo cho dev.]
+>
+> **Action:** [Các bước em đã làm — ví dụ: so sánh dữ liệu giữa tài khoản lỗi và tài khoản bình thường bằng SQL, kiểm tra response API để khoanh vùng nguyên nhân.]
+>
+> **Result:** [Kết quả — ví dụ: tìm ra điều kiện gây lỗi, dev sửa nhanh; bài học em rút ra.]
+
+**Điểm cần nhớ:**
+- Dùng **STAR** với câu chuyện **thật**, nhấn mạnh phần **Action** của chính mình; nói khoảng 1 phút.
+- Tư duy khoanh vùng lỗi theo luồng dữ liệu UI → API → DB (xem SI07).
+
+#### SK05. Khi trong team có bất đồng ý kiến hoặc đồng đội chậm tiến độ làm ảnh hưởng tới phần việc của bạn, bạn xử lý thế nào? (Teamwork)
+
+**Trả lời mẫu:**
+> Với bất đồng ý kiến, em lắng nghe lý do của người kia, đưa ra quan điểm dựa trên dữ liệu và requirement; nếu vẫn chưa thống nhất thì nhờ BA hoặc lead quyết định — mục tiêu chung là sản phẩm tốt chứ không phải ai đúng ai sai. Khi đồng đội chậm tiến độ làm ảnh hưởng phần việc của em, em hỏi trực tiếp xem bạn có khó khăn gì, đề nghị hỗ trợ nếu em làm được, đồng thời báo lead sớm để điều chỉnh kế hoạch, không để đến sát deadline.
+
+**Điểm cần nhớ:**
+- **Lắng nghe – Dựa trên dữ liệu – Hỗ trợ – Báo sớm – Mục tiêu chung**.
+
+#### SK06. Bạn tự học kiến thức mới như thế nào?
+
+**Trả lời mẫu:**
+> Em học theo từng bước: đọc tài liệu chính thức hoặc theo một khóa học để nắm khái niệm, rồi thực hành ngay bằng bài tập nhỏ [ví dụ thật của bạn: viết script Selenium cho chức năng đăng nhập], và ghi chú lại thành tài liệu ôn tập của riêng mình. Em cũng dùng AI để hỏi khi chưa hiểu và tạo câu hỏi tự kiểm tra, nhưng luôn đối chiếu lại với tài liệu chính thức. [Bổ sung nguồn học thật của bạn.]
+
+**Điểm cần nhớ:**
+- **Học khái niệm → thực hành ngay → ghi chú → tự kiểm tra**.
+
 ---
 
-## 10. Quick Review
+## 12. Phụ lục — Playwright (Nice to know)
 
-### 10.1. Các khái niệm Testing cần nhớ
+#### PW01. Playwright là gì?
+
+**Trả lời mẫu:**
+> Playwright là framework mã nguồn mở do Microsoft phát triển, dùng để tự động hóa kiểm thử ứng dụng web. Playwright hỗ trợ nhiều ngôn ngữ như JavaScript/TypeScript, Python, Java, .NET và điều khiển được các trình duyệt Chromium, Firefox, WebKit. Điểm nổi bật là cơ chế auto-wait, assertion tự chờ, và khái niệm browser context giúp mỗi test chạy độc lập. Em đã sử dụng Playwright với Python trong graduation project.
+
+**Điểm cần nhớ:**
+- Microsoft, open-source, đa ngôn ngữ, 3 engine trình duyệt, **auto-wait**.
+
+#### PW02. Playwright và Selenium khác nhau như thế nào?
+
+**Trả lời mẫu:**
+> Cả hai đều dùng để tự động hóa trình duyệt web. Khác biệt lớn nhất là Playwright có sẵn auto-wait và assertion tự chờ, nên ít phải viết code chờ thủ công và test ổn định hơn; trong khi Selenium cần dùng Explicit Wait. Playwright cài đặt nhanh, có sẵn các công cụ như ghi lại thao tác, trace viewer, và browser context để cô lập từng test. Selenium thì lâu đời hơn, cộng đồng rất lớn, hỗ trợ nhiều ngôn ngữ và trình duyệt, nhiều dự án đang sử dụng và có Selenium Grid để chạy phân tán.
+
+**Giải thích:**
+
+| Tiêu chí | Selenium | Playwright |
+|---|---|---|
+| Phát triển bởi | Cộng đồng (SeleniumHQ) | Microsoft |
+| Ngôn ngữ | Java, Python, C#, JavaScript, Ruby... | JS/TS, Python, Java, .NET |
+| Trình duyệt | Chrome, Firefox, Edge, Safari... | Chromium, Firefox, WebKit |
+| Cơ chế chờ | Tự viết Implicit/Explicit Wait | **Auto-wait** có sẵn |
+| Assertion | Dùng TestNG/JUnit... | Có sẵn `expect` tự chờ |
+| Cách giao tiếp | Qua Browser Driver theo chuẩn W3C WebDriver | Điều khiển trình duyệt qua kết nối trực tiếp, liên tục |
+| Công cụ đi kèm | Selenium IDE, Selenium Grid | Codegen, Trace Viewer, Browser Context |
+| Cộng đồng | Rất lớn, lâu đời | Phát triển nhanh |
+
+**Điểm cần nhớ:**
+- Playwright: **auto-wait, setup nhanh, công cụ debug tốt**.
+- Selenium: **lâu đời, cộng đồng lớn, nhiều ngôn ngữ, nhiều dự án đang dùng**.
+
+#### PW03. Auto Wait trong Playwright là gì? Vì sao Playwright có Auto Wait?
+
+**Trả lời mẫu:**
+> Auto Wait là cơ chế Playwright tự động chờ element sẵn sàng trước khi thực hiện thao tác. Ví dụ trước khi click, Playwright kiểm tra element đã gắn vào trang, đang hiển thị, đứng yên không chuyển động, không bị phần tử khác che và đang được enable. Playwright có Auto Wait vì các trang web hiện đại tải nội dung động, nếu thao tác quá sớm sẽ lỗi. Nhờ Auto Wait, code ngắn hơn, không cần viết wait thủ công hay sleep, và test ổn định hơn.
+
+**Giải thích:** Các kiểm tra trước khi thao tác (actionability checks):
+
+| Kiểm tra | Ý nghĩa |
+|---|---|
+| Attached | Element có trong DOM |
+| Visible | Element đang hiển thị |
+| Stable | Element không đang chạy animation |
+| Receives events | Element không bị phần tử khác che |
+| Enabled | Element không bị disable |
+| Editable | (Với `fill`) element cho phép nhập |
+
+Nếu hết timeout (mặc định 30 giây cho thao tác) mà element chưa sẵn sàng → báo lỗi.
+
+**Ví dụ:** Sau khi click "Search", nút "Add to cart" xuất hiện sau 2 giây. Với Playwright chỉ cần viết `page.get_by_role("button", name="Add to cart").click()` — Playwright tự chờ. Với Selenium cần thêm Explicit Wait.
+
+**Điểm cần nhớ:**
+- Auto Wait = tự chờ element **sẵn sàng** trước khi thao tác → **ít flaky**, không cần `sleep`.
+
+#### PW04. Hãy mô tả một test UI cơ bản bằng Playwright Python.
+
+**Trả lời mẫu:**
+> Em dùng pytest-playwright, thư viện này cung cấp sẵn fixture `page`. Mỗi test là một hàm bắt đầu bằng `test_`, nhận tham số `page`. Trong test em mở trang, điền thông tin, click nút, sau đó dùng `expect` để kiểm tra URL, text hiển thị hoặc thông báo lỗi. Chạy test bằng lệnh `pytest`, có thể thêm `--headed` để xem trình duyệt hoặc `--browser firefox` để đổi trình duyệt.
+
+**Ví dụ:**
+
+```python
+# test_login.py
+import re
+from playwright.sync_api import Page, expect
+
+BASE_URL = "https://qa.example.com"
+
+
+def test_login_success(page: Page):
+    page.goto(f"{BASE_URL}/login")
+    page.get_by_label("Username").fill("tester01")
+    page.get_by_label("Password").fill("Abc@1234")
+    page.get_by_role("button", name="Login").click()
+
+    expect(page).to_have_url(re.compile(r".*/dashboard"))
+    expect(page.get_by_text("Welcome, tester01")).to_be_visible()
+
+
+def test_login_wrong_password(page: Page):
+    page.goto(f"{BASE_URL}/login")
+    page.get_by_label("Username").fill("tester01")
+    page.get_by_label("Password").fill("WrongPass")
+    page.get_by_role("button", name="Login").click()
+
+    expect(page.locator("#error-message")).to_have_text("Invalid username or password")
+    expect(page).to_have_url(re.compile(r".*/login"))
+```
+
+```bash
+pytest                       # chạy headless trên Chromium
+pytest --headed              # hiện trình duyệt
+pytest --browser firefox     # chạy trên Firefox
+```
+
+**Các kiểm tra UI cơ bản:** hiển thị (`to_be_visible`), nội dung (`to_have_text`), URL/tiêu đề, trạng thái enable/disable, số lượng phần tử (`to_have_count`), giá trị ô input (`to_have_value`), thuộc tính (`to_have_attribute`), chụp màn hình (`page.screenshot(path="login.png")`).
+
+**Điểm cần nhớ:**
+- pytest-playwright → fixture `page` → `goto` → thao tác → `expect`.
+
+---
+
+## 13. Quick Review
+
+### 13.1. Các khái niệm Testing cần nhớ
 
 | Khái niệm | Nhớ trong 1 câu | Mã |
 |---|---|---|
@@ -4921,7 +6217,7 @@ WHERE email = 'test_0601@gmail.com';
 | Defect Life Cycle | New → Assigned → Open → Fixed → Retest → Closed / Reopened | T21 |
 | 7 nguyên tắc | Có lỗi ≠ hết lỗi; không test hết được; test sớm; lỗi tập trung; tests wear out; theo ngữ cảnh; hết lỗi ≠ đúng nhu cầu | T13 |
 
-### 10.2. Các Testing Types dễ bị nhầm lẫn
+### 13.2. Các Testing Types dễ bị nhầm lẫn
 
 | Cặp | Khác biệt chính | Ví dụ nhanh |
 |---|---|---|
@@ -4942,7 +6238,7 @@ WHERE email = 'test_0601@gmail.com';
 | Decision Table | Nhiều điều kiện kết hợp | VIP × Đơn ≥ 500k → 4 rule |
 | State Transition | Có trạng thái, phụ thuộc lịch sử | Sai password 3 lần → Locked |
 
-### 10.3. Các SQL Query cơ bản
+### 13.3. Các SQL Query cơ bản
 
 ```sql
 -- Lọc, sắp xếp, giới hạn
@@ -4991,7 +6287,7 @@ SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
 
 **Data Validation:** Tạo mới (tồn tại, đúng dữ liệu, đúng mặc định, không trùng) — Cập nhật (trước/sau, trường khác giữ nguyên, `updated_at`) — Xóa (hard/soft delete, dữ liệu liên quan) — Toàn vẹn (PK, FK, NOT NULL, UNIQUE, phạm vi hợp lệ). **Luôn `SELECT` trước khi `UPDATE`/`DELETE`, luôn có `WHERE`.**
 
-### 10.4. HTTP Methods và Status Codes quan trọng
+### 13.4. HTTP Methods và Status Codes quan trọng
 
 | Method | Mục đích | Idempotent |
 |---|---|---|
@@ -5014,7 +6310,7 @@ SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
 | 422 | Unprocessable Content | Sai **nghiệp vụ**: tuổi âm |
 | 500 | Internal Server Error | Lỗi server → gần như luôn là bug |
 
-### 10.5. Các khái niệm API Testing cần nhớ
+### 13.5. Các khái niệm API Testing cần nhớ
 
 - **Request** = Method + URL + Headers + Body. **Response** = Status Code + Headers + Body.
 - **Path param** xác định resource (`/users/2`); **Query param** lọc/sắp xếp/phân trang (`?page=1&limit=10`).
@@ -5023,19 +6319,10 @@ SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
 - **API Contract** (Swagger/OpenAPI) = requirement của API Testing.
 - **Status 200 chưa chắc Pass** → kiểm tra body, headers, response time, dữ liệu nhạy cảm, database.
 - **Input sai phải trả 4xx, không được trả 500.**
-- **Postman:** Environment & Variables (`{{baseUrl}}`, `{{token}}`), Collection, Runner, Pre-request Script (chạy trước), Tests/Post-response (chạy sau).
-
-```javascript
-pm.test("Status code is 200", () => pm.response.to.have.status(200));
-const json = pm.response.json();
-pm.test("Correct email", () => pm.expect(json.email).to.eql("binh@gmail.com"));
-pm.test("Fast enough", () => pm.expect(pm.response.responseTime).to.be.below(1000));
-pm.environment.set("token", json.token);
-```
-
+- **Công cụ:** cURL (`-X`, `-H`, `-d`, `-i`), Hoppscotch (biến `<<token>>`, Pre-request Script, Tests), JMeter (Thread Group, HTTP Request, CSV Data Set Config, Assertion, Report) — xem bảng 13.14.
 - **Công thức test một API:** Positive → Negative → Validation (EP/BVA) → Auth (401/403) → Verify DB → Bảo mật dữ liệu trả về.
 
-### 10.6. Các Locator trong Selenium
+### 13.6. Các Locator trong Selenium
 
 | Ưu tiên | Locator | Ví dụ |
 |---|---|---|
@@ -5051,7 +6338,7 @@ pm.environment.set("token", json.token);
 - **findElement** → 1 element / `NoSuchElementException`. **findElements** → List / rỗng.
 - **Alert:** `switchTo().alert()` → `accept()` / `dismiss()`. **iframe:** `switchTo().frame()` → `defaultContent()`. **Window:** `getWindowHandles()` → `switchTo().window()`. **Dropdown `<select>`:** class `Select`.
 
-### 10.7. Các loại Wait
+### 13.7. Các loại Wait
 
 | Loại | Đặc điểm | Khi nào dùng |
 |---|---|---|
@@ -5068,7 +6355,7 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 - **Timeout** = thời gian chờ tối đa → hết giờ: Implicit → `NoSuchElementException`; Explicit → `TimeoutException`.
 - **Không trộn** Implicit và Explicit Wait.
 
-### 10.8. Những kiến thức Automation Testing cần nhớ
+### 13.8. Những kiến thức Automation Testing cần nhớ
 
 - **Nên automation:** lặp lại nhiều (regression, smoke), ổn định, luồng quan trọng, nhiều dữ liệu/trình duyệt.
 - **Không nên:** chạy 1–2 lần, exploratory, UX, chức năng thay đổi liên tục, CAPTCHA/OTP.
@@ -5078,7 +6365,7 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 - **Framework:** POM (Page = locator + action; Test = kịch bản + assertion), Test Data & Config tách khỏi code, Assertion, TestNG (`@BeforeMethod`, `@Test`, `@AfterMethod`), Report, Reusable Method (`BasePage`).
 - **Playwright:** Microsoft; Chromium/Firefox/WebKit; **Auto-wait**; `expect` tự retry; Browser → Context (như ẩn danh) → Page (tab); locator `get_by_role`, `get_by_label`, `get_by_text`, `get_by_test_id`.
 
-### 10.9. Các câu hỏi tình huống quan trọng — công thức 1 dòng
+### 13.9. Các câu hỏi tình huống quan trọng — công thức 1 dòng
 
 | Tình huống | Công thức |
 |---|---|
@@ -5093,7 +6380,7 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 | Script flaky | Wait, locator, phụ thuộc giữa test, dữ liệu dùng chung |
 | Chức năng mới chưa có TC | Requirement → hỏi → scenario → test case → review → execute |
 
-### 10.10. Lỗi Automation thường gặp
+### 13.10. Lỗi Automation thường gặp
 
 | Lỗi / hiện tượng | Nguyên nhân thường gặp | Cách xử lý | Mã |
 |---|---|---|---|
@@ -5111,9 +6398,94 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 | Pass trên máy, fail headless/CI | Kích thước cửa sổ, tốc độ, phiên bản trình duyệt | Cố định window size, Explicit Wait, screenshot | SI25 |
 | Playwright strict mode / Timeout | Locator khớp nhiều element; element bị che/ẩn | Locator cụ thể hơn; đọc call log | SI27 |
 
+### 13.11. Java & OOP
+
+| Chủ đề | Nhớ nhanh |
+|---|---|
+| JDK / JRE / JVM | JDK (phát triển, có `javac`) ⊃ JRE (chạy) ⊃ JVM (máy ảo chạy bytecode) |
+| Kiểu dữ liệu | 8 kiểu nguyên thủy: byte, short, int, long, float, double, char, boolean; String là kiểu tham chiếu |
+| `==` vs `equals()` | `==` so sánh tham chiếu; `equals()` so sánh nội dung |
+| Array vs ArrayList | Cố định, `length` / tự mở rộng, `size()` |
+| `static` / `final` | Thuộc class / không thay đổi được |
+| Checked vs Unchecked | Bắt buộc xử lý (IOException) / kế thừa RuntimeException (NullPointerException, NoSuchElementException) |
+| 4 tính chất OOP | Encapsulation (locator `private`), Inheritance (`LoginTest extends BaseTest`), Polymorphism (`WebDriver driver = new ChromeDriver()`), Abstraction (abstract `BasePage`, interface `WebDriver`) |
+| Overloading vs Overriding | Cùng class, khác tham số / class con viết lại, cùng tham số, `@Override` |
+| Abstract class vs Interface | Có code chung, `extends` một / hợp đồng, `implements` nhiều |
+
+### 13.12. TestNG
+
+```text
+@BeforeSuite → @BeforeTest → @BeforeClass → @BeforeMethod → @Test → @AfterMethod → @AfterClass → @AfterTest → @AfterSuite
+```
+
+| Tính năng | Cách dùng |
+|---|---|
+| Hard / Soft Assert | `Assert` (dừng ngay) / `SoftAssert` + `assertAll()` |
+| Data-driven | `@DataProvider` trả `Object[][]` + `@Test(dataProvider = "...")` |
+| Parameterized | `@Parameters` + `<parameter>` trong testng.xml, `@Optional` |
+| Groups / Filter | `@Test(groups = "smoke")` + `include` / `exclude` |
+| Exception | `@Test(expectedExceptions = ...)`, `Assert.assertThrows` |
+| Timeout / Retry | `@Test(timeOut = 30000)` / `IRetryAnalyzer` + `retryAnalyzer` |
+| Parallel | `parallel="methods"` + `thread-count`, `ThreadLocal<WebDriver>` |
+| ITestContext | Chia sẻ dữ liệu trong `<test>`: `setAttribute` / `getAttribute` |
+| Listener | `ITestListener.onTestFailure` → chụp screenshot |
+
+### 13.13. PostgreSQL: ER, DDL, DML
+
+- **ER:** Entity → bảng, Attribute → cột, Relationship → khóa ngoại; n-n cần **bảng trung gian**.
+- **Nhóm lệnh:** DDL (CREATE, ALTER, DROP, TRUNCATE) · DML (INSERT, UPDATE, DELETE) · DQL (SELECT) · DCL (GRANT, REVOKE) · TCL (BEGIN, COMMIT, ROLLBACK).
+- **Constraints:** PRIMARY KEY, REFERENCES, NOT NULL, UNIQUE, CHECK, DEFAULT.
+- **DELETE** (theo WHERE) · **TRUNCATE** (xóa hết, giữ bảng) · **DROP** (xóa cả bảng).
+- **PostgreSQL:** cổng 5432, tài khoản `postgres`, pgAdmin / psql; `LIKE` phân biệt hoa/thường → `ILIKE`; nối chuỗi `||`; `RETURNING`; tiền dùng `NUMERIC`.
+
+```sql
+CREATE TABLE users (
+    id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email  VARCHAR(100) NOT NULL UNIQUE
+);
+INSERT INTO users (email) VALUES ('auto1@test.com') RETURNING id;
+UPDATE users SET email = 'auto2@test.com' WHERE email = 'auto1@test.com';
+DELETE FROM users WHERE email LIKE 'auto%@test.com';
+```
+
+### 13.14. cURL, Hoppscotch, JMeter
+
+```bash
+curl -i -X POST "https://api.example.com/api/v1/login" -H "Content-Type: application/json" -d '{"email": "an@gmail.com", "password": "Abc@1234"}'
+curl -b "sessionId=abc123" "https://api.example.com/api/v1/profile"     # gửi cookie
+```
+
+- **Cookie:** server gửi `Set-Cookie`, client gửi lại `Cookie`; thuộc tính HttpOnly, Secure, Expires, SameSite.
+- **Hoppscotch:** biến `<<token>>`; Pre-request Script chạy trước, Tests chạy sau; `pw.test`, `pw.expect(pw.response.status).toBe(200)`, `pw.env.set("token", pw.response.body.token)`.
+- **JMeter:** Thread Group → HTTP Request; Header / Cookie Manager; CSV Data Set Config (`${email}`); JSON Extractor (`$.token`); Response / JSON Assertion (case 4xx: tick Ignore Status); View Results Tree, Summary Report; `jmeter -n -t plan.jmx -l results.jtl -e -o report/`.
+
+### 13.15. Git
+
+```text
+Working Directory --add--> Staging --commit--> Local Repository --push--> Remote
+```
+
+| Lệnh | Ý nghĩa |
+|---|---|
+| `clone` / `status` / `add` / `commit` / `push` / `pull` | Lấy repo / xem thay đổi / đưa vào staging / tạo commit / đẩy lên / kéo về |
+| `fetch` vs `pull` | Chỉ tải về / tải về + merge |
+| `switch -c` | Tạo và chuyển sang nhánh mới |
+| `revert` vs `reset` | Commit đảo ngược (an toàn khi đã push) / đưa nhánh về commit cũ (chỉ khi chưa push) |
+| `stash` / `stash pop` | Cất tạm / lấy lại thay đổi |
+
+- **Conflict:** đọc phần giữa `<<<<<<<` `=======` `>>>>>>>` → giữ nội dung đúng → `add` → `commit` → chạy lại test.
+- **Quy trình:** nhánh riêng → push → Pull Request → review → merge.
+
+### 13.16. AI for Tester
+
+- **LLM:** prompt → nội dung; token, context window.
+- **Prompt tốt:** Vai trò – Bối cảnh – Nhiệm vụ – Ràng buộc – Định dạng. Kỹ thuật: zero-shot, few-shot, làm từng bước, chia nhỏ, lặp lại.
+- **Ứng dụng:** phân tích requirement, test case & test data, SQL, API (cURL, script), automation (locator, script, giải thích lỗi), phân tích lỗi, báo cáo chất lượng.
+- **Rủi ro:** hallucination → review và chạy thử; bảo mật/NDA → không đưa dữ liệu thật vào AI công cộng.
+
 ---
 
-## 11. Mock Audit
+## 14. Mock Audit
 
 ### Vòng 1 — Khởi động
 
@@ -5144,7 +6516,7 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 16. PUT và PATCH khác nhau như thế nào?
 17. Status code 401 và 403 khác nhau như thế nào?
 18. Bạn sẽ test API Login như thế nào?
-19. Trong Postman, bạn kiểm tra status code và lưu token vào biến để dùng cho request khác như thế nào?
+19. Trong Hoppscotch, bạn viết script kiểm tra status code và lưu token vào biến để dùng cho request khác như thế nào?
 20. API trả về 200 nhưng dữ liệu trả về sai, bạn xử lý như thế nào?
 
 ### Vòng 5 — Automation, Selenium, Playwright
@@ -5165,11 +6537,22 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 31. Điểm yếu của bạn là gì và bạn đang cải thiện như thế nào?
 32. Bạn muốn phát triển như thế nào trong 2–3 năm tới?
 
-**Thang tự chấm:** 2 = đúng, đủ ý, có ví dụ · 1 = đúng một phần · 0 = sai hoặc không trả lời được. Đạt từ 52/64 là sẵn sàng.
+### Vòng 7 — Java, TestNG, SQL, AI, Git
+
+33. JDK, JRE, JVM khác nhau thế nào? `==` và `equals()` khác nhau thế nào khi so sánh String?
+34. OOP có 4 tính chất nào? Overloading và Overriding khác nhau thế nào?
+35. TestNG có những annotation nào và thứ tự chạy ra sao?
+36. Soft Assert và Hard Assert khác nhau thế nào? Làm sao chạy một test với nhiều bộ dữ liệu trong TestNG?
+37. Viết câu lệnh tạo bảng `users` có khóa chính và email không được trùng. DELETE, TRUNCATE và DROP khác nhau thế nào?
+38. Bạn dùng AI hỗ trợ công việc testing như thế nào và cần lưu ý gì?
+39. `git pull` và `git fetch` khác nhau thế nào? Bạn xử lý merge conflict ra sao?
+40. Viết lệnh cURL gọi API đăng nhập. Trong JMeter, làm sao chạy API với nhiều bộ dữ liệu từ file CSV?
+
+**Thang tự chấm:** 2 = đúng, đủ ý, có ví dụ · 1 = đúng một phần · 0 = sai hoặc không trả lời được. Đạt từ 64/80 là sẵn sàng.
 
 ---
 
-## 12. Mock Audit Answer Key
+## 15. Mock Audit Answer Key
 
 **1. Self Introduction** *(Mục 1)*
 3 đoạn: **Bản thân** (tên, Fresher Full Stack Tester tại FPT Software Nha Trang, ngành Computer Science, Intern → Fresher, 4 tháng kinh nghiệm dự án thực tế) → **Kinh nghiệm** (requirement, test case, execution, Jira bug report, Postman, SQL, Agile/Scrum) → **Định hướng** (đang học Selenium Java, mục tiêu vững cả manual và automation). Khoảng 45–60 giây, nói chậm, rõ.
@@ -5243,16 +6626,16 @@ PUT cập nhật toàn bộ resource (gửi đủ các trường, trường thi�
 **18. Test API Login** *(API31)*
 Positive: đúng thông tin → 200 + token, token dùng được. Negative: sai password / email không tồn tại → 401, message chung. Validation: thiếu trường, để trống, sai định dạng → 400. Tài khoản bị khóa/chưa kích hoạt, khóa sau nhiều lần sai (nếu có rule). Response không chứa password; response time.
 
-**19. Postman: kiểm tra status và lưu token** *(API28, API29)*
+**19. Hoppscotch: kiểm tra status và lưu token** *(API26)*
 
 ```javascript
-pm.test("Status code is 200", function () {
-    pm.response.to.have.status(200);
+pw.test("Status code is 200", () => {
+  pw.expect(pw.response.status).toBe(200);
 });
-pm.environment.set("token", pm.response.json().token);
+pw.env.set("token", pw.response.body.token);
 ```
 
-Các request khác dùng Authorization: Bearer Token `{{token}}` (có thể đặt ở cấp Collection).
+Các request sau dùng header `Authorization: Bearer <<token>>`.
 
 **20. Status 200 nhưng dữ liệu sai** *(API37)*
 Xác nhận expected theo requirement/contract → kiểm tra request (môi trường, token, tham số) → đối chiếu DB (DB đúng – response sai: lỗi API; DB sai: lỗi lưu/xử lý) → reproduce, thử dữ liệu khác → log bug kèm request, response, SQL. Status 200 không có nghĩa là Pass.
@@ -5272,7 +6655,7 @@ Mỗi trang là một class chứa locator + action; test class chỉ gọi meth
 **25. findElement vs findElements** *(SE09)*
 findElement: trả 1 WebElement, không thấy → NoSuchElementException. findElements: trả List, không thấy → List rỗng; dùng để đếm hoặc kiểm tra element không tồn tại.
 
-**26. Playwright vs Selenium, Auto-wait** *(PW03, PW07)*
+**26. Playwright vs Selenium, Auto-wait** *(PW02, PW03)*
 Playwright (Microsoft): auto-wait, `expect` tự retry, setup nhanh, Browser Context, công cụ debug (codegen, trace). Selenium: lâu đời, cộng đồng lớn, nhiều ngôn ngữ, cần Explicit Wait. Auto-wait: tự kiểm tra element attached, visible, stable, nhận sự kiện, enabled trước khi thao tác → ít flaky.
 
 **27. Requirement không rõ** *(SI01)*
@@ -5293,50 +6676,101 @@ Risk-based: smoke → chức năng business critical → phần mới thay đổ
 **32. Định hướng 2–3 năm** *(EX14)*
 Năm đầu: vững manual, API, SQL, nghiệp vụ dự án; hoàn thành Selenium Java và áp dụng khi có cơ hội. 2–3 năm: Full Stack Tester vững cả manual và automation, viết và bảo trì script trong framework dự án, hiểu automation trong CI/CD.
 
+**33. JDK/JRE/JVM, `==` và `equals()`** *(J01, J05)*
+JDK (bộ phát triển, có `javac`) ⊃ JRE (môi trường chạy) ⊃ JVM (máy ảo chạy bytecode). `==` so sánh tham chiếu; `equals()` so sánh nội dung — so sánh text luôn dùng `equals()`.
+
+**34. 4 tính chất OOP, Overloading và Overriding** *(OOP01, OOP02)*
+Encapsulation, Inheritance, Polymorphism, Abstraction — mỗi tính chất kèm một ví dụ trong framework. Overloading: cùng class, cùng tên, khác tham số. Overriding: class con viết lại method của class cha, cùng tham số, đánh dấu `@Override`.
+
+**35. Annotation TestNG** *(TNG02)*
+@BeforeSuite → @BeforeTest → @BeforeClass → @BeforeMethod → @Test → @AfterMethod → @AfterClass → @AfterTest → @AfterSuite. @BeforeMethod/@AfterMethod chạy quanh mỗi @Test (mở/đóng trình duyệt); @BeforeTest gắn với thẻ `<test>` trong testng.xml.
+
+**36. Soft/Hard Assert, Data-driven** *(TNG03, TNG05)*
+Hard Assert dừng ngay khi fail; Soft Assert chạy tiếp và tổng hợp bằng `assertAll()`. Data-driven: `@DataProvider` trả về `Object[][]`, `@Test(dataProvider = "...")` chạy test một lần cho mỗi hàng dữ liệu.
+
+**37. CREATE TABLE, DELETE/TRUNCATE/DROP** *(SQL41, SQL42)*
+
+```sql
+CREATE TABLE users (
+    id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email  VARCHAR(100) NOT NULL UNIQUE
+);
+```
+
+DELETE (DML): xóa các dòng theo WHERE. TRUNCATE (DDL): xóa toàn bộ dữ liệu, giữ cấu trúc. DROP (DDL): xóa cả bảng.
+
+**38. AI trong testing** *(AI01, AI02, AI03, AI09)*
+Dùng để phân tích requirement, gợi ý test case và test data, viết SQL, sinh request/script API, hỗ trợ script automation, phân tích log, soạn báo cáo. Prompt gồm vai trò, bối cảnh, nhiệm vụ, ràng buộc, định dạng. Lưu ý: hallucination → luôn review và chạy thử; không đưa dữ liệu dự án/khách hàng vào AI công cộng.
+
+**39. pull và fetch, merge conflict** *(GIT05, GIT06)*
+`fetch`: tải về, chưa gộp; `pull` = `fetch` + `merge`. Conflict: đọc phần giữa `<<<<<<<`, `=======`, `>>>>>>>` → giữ nội dung đúng (trao đổi với người sửa nếu cần) → xóa ký hiệu → `add` → `commit` → chạy lại test.
+
+**40. cURL, JMeter với CSV** *(API23, API29)*
+
+```bash
+curl -i -X POST "https://api.example.com/api/v1/login" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "an@gmail.com", "password": "Abc@1234"}'
+```
+
+JMeter: CSV Data Set Config (file, tên biến) → dùng `${email}`, `${password}` trong HTTP Request → Response Assertion kiểm tra kết quả (case mong đợi 4xx tick Ignore Status) → Loop Count bằng số dòng dữ liệu.
+
 ---
 
-## 13. Study Priority
+## 16. Study Priority
+
+### Trọng số chấm điểm (Interview Evaluation)
+
+| Nhóm | Tiêu chí | Trọng số | Mục ôn |
+|---|---|---|---|
+| Software Technology | Basic Java | 10% | Mục 3 |
+| | Unit Test – TestNG | 10% | Mục 4 |
+| | SQL (ER Model, DML, DDL) | 10% | Mục 5 |
+| | AI for Tester | 7% | Mục 6 |
+| | Software Testing Foundation | 10% | Mục 2 |
+| Design | OOP · Page Object Model | 5% · 5% | Mục 3 · Mục 7 |
+| Experience | Web Automation Test · API Testing · Git | 10% · 10% · 5% | Mục 7 · Mục 8 · Mục 9 |
+| Work Hard | Working mindset | 5% | Mục 11 |
+| Soft skill | Communication · Problem solving · Teamwork | 3% · 3% · 3% | Mục 10 · Mục 11 |
+| Language | English (Listening, Speaking, Writing, Reading) | 4% | Mục 1 |
 
 ### Priority 1 — Must Know (chắc chắn cần nắm)
 
 | Nhóm | Nội dung | Mã |
 |---|---|---|
-| Self Introduction | Bản đầy đủ + bản 30 giây, nói trôi chảy | Mục 1 |
-| Testing cơ bản | Software Testing, QA/QC, Verification/Validation, Error/Defect/Failure, Test Case, Test Scenario, Expected/Actual | T01–T07, T11 |
-| Process | STLC, Bug Report, Severity/Priority, Defect Life Cycle | T14, T19–T21 |
-| Testing Types | Smoke/Sanity, Regression/Retest, Functional/Non-functional, Positive/Negative | T23–T27, T32 |
-| Test Design | EP, BVA, bài tập ô nhập liệu | T35, T36, T39 |
-| SQL | SELECT, WHERE, AND/OR, ORDER BY, LIKE, IN, IS NULL, Aggregate, GROUP BY, HAVING, WHERE vs HAVING, INNER/LEFT JOIN, PK/FK | SQL03–SQL04, SQL06–SQL09, SQL12–SQL13, SQL15–SQL22 |
-| SQL Data Validation | Kiểm tra tạo mới, cập nhật, xóa; tìm dữ liệu trùng | SQL27–SQL30, SQL34 |
-| API | API, Request/Response, HTTP Methods, PUT/PATCH, Status Codes (đặc biệt 401/403, 400/422/409), Authentication/Authorization | API01–API02, API05, API09–API10, API12–API16, API21 |
-| Postman | Tạo request, Environment & Variables, Tests (status, body), lưu token | API24–API25, API28–API29 |
-| API Scenarios | Login, Register, CRUD, 200 nhưng sai dữ liệu, 500 | API31–API38 |
-| Automation | Automation là gì, nên/không nên automation, có thay thế manual không | AT01, AT04–AT07 |
-| Selenium | Locator, cách chọn locator, findElement/findElements, thao tác cơ bản, các loại Wait | SE04, SE08–SE10, SE16–SE21 |
-| Tình huống | Requirement không rõ, dev không đồng ý, bug trước release, thiếu thời gian, UI/API/DB lệch | SI01–SI04, SI07 |
-| Tình huống Automation | Automation fail nhưng manual pass, flaky, element chưa tải kịp (Wait), click bị che, StaleElement | SI12–SI15, SI17 |
-| Kinh nghiệm | Công việc trong dự án, công việc hằng ngày, test case, bug report, Postman, SQL, Automation đang học, Playwright trong graduation project, điểm mạnh/yếu | EX01–EX11 |
+| Self Introduction & English | Bài giới thiệu, trả lời tiếng Anh, bug report tiếng Anh | EN01–EN05 |
+| Software Testing Foundation | Khái niệm cơ bản, STLC, Bug Report, Severity/Priority, Defect Life Cycle, Testing Types, EP/BVA | T01–T07, T11, T14, T19–T21, T23–T27, T32, T35–T36, T39 |
+| Java | JDK/JRE/JVM, kiểu dữ liệu, vòng lặp, Array/ArrayList, `==`/`equals()`, static/final, exception, bài tập code | J01–J08 |
+| OOP | 4 tính chất, Overloading/Overriding, Abstract class/Interface | OOP01–OOP03 |
+| TestNG | Annotation & thứ tự, Assertion, testng.xml, DataProvider, Parameters, Groups, Timeout & Retry | TNG01–TNG07, TNG09 |
+| SQL | Query cơ bản, JOIN, GROUP BY/HAVING, PK/FK; ER Model, PostgreSQL, DDL, DML | SQL03–SQL04, SQL06–SQL09, SQL12–SQL13, SQL15–SQL22, SQL36–SQL43 |
+| AI for Tester | GenAI, rủi ro, Prompt Engineering, ứng dụng cho SQL/API/Automation, trải nghiệm thật | AI01–AI03, AI07–AI09 |
+| Selenium & POM | Automation cơ bản, Locator, thao tác, Wait, POM | AT01, AT04–AT07, SE04, SE08–SE10, SE16–SE21, SE24–SE25 |
+| API | Fundamentals, HTTP Methods, Status Codes, Auth; cURL, Cookie, Hoppscotch, thiết kế test case, JMeter; Login/CRUD | API01–API02, API05, API09–API10, API12–API16, API21, API23–API29, API31–API38 |
+| Git | Khái niệm, lệnh cơ bản, branch & Pull Request, pull/fetch, conflict | GIT01–GIT06 |
+| Tình huống | Quy trình testing + Automation/Wait | SI01–SI04, SI07, SI12–SI15, SI17 |
+| Kinh nghiệm & thái độ | Công việc dự án, bug report, Postman, SQL, Automation đang học, điểm mạnh/yếu, working mindset, communication, problem solving, teamwork | EX01–EX11, SK01, SK03–SK05 |
 
 ### Priority 2 — Should Know (nên nắm)
 
 | Nhóm | Nội dung | Mã |
 |---|---|---|
-| Testing | Test Plan, Test Data, Test Suite, Coverage, 7 nguyên tắc, Test Closure, Integration/System/UAT, Exploratory, Decision Table, State Transition | T08–T10, T12–T13, T15–T18, T22, T28–T31, T37–T38 |
-| SQL | DISTINCT, LIMIT/TOP, BETWEEN, RIGHT JOIN, phân biệt JOIN, JOIN 3 bảng, Subquery, kiểm tra giữa các bảng, toàn vẹn dữ liệu, so sánh API với DB, an toàn khi dùng SQL | SQL10–SQL11, SQL14, SQL23–SQL26, SQL31–SQL33, SQL35 |
-| API | REST, Endpoint, API Contract, Idempotent, Headers, Query/Path Params, JSON, Bearer Token, Collection & Runner, Pre-request Script, Validation, Auth testing | API06–API08, API11, API17–API20, API22, API26–API27, API30, API39–API41 |
-| Automation | Regression với automation, CI/CD cơ bản | AT08–AT09 |
-| Java | Class/Object, Method/Constructor, Inheritance, Encapsulation, Interface, Exception, Collections | J01–J08 |
-| Selenium | WebDriver hoạt động thế nào, Browser Driver, CSS/XPath, Dropdown, Checkbox/Radio, Alert, iframe, Window/Tab, script hoàn chỉnh | SE01–SE03, SE05–SE07, SE11–SE15, SE22 |
-| Framework | Framework là gì, POM, tách Page/Test, Assertion, TestNG | SE23–SE25, SE27–SE28 |
-| Playwright | Playwright là gì, khác Selenium, Browser/Context/Page, Locator, thao tác, Auto-wait, Assertion | PW01–PW08 |
+| Software Testing Foundation | Các khái niệm còn lại, Tester Competency, quy trình ISTQB | T08–T10, T12–T13, T15–T18, T22, T28–T31, T34, T37–T38, T40–T41 |
+| Java & OOP trong Selenium | `this`/`super`, Class/Object, Constructor, Inheritance, Encapsulation, Interface, Exception, Collections | OOP04, J09–J16 |
+| TestNG | Exception test, Parallel, ITestContext, priority/dependsOnMethods, Listener | TNG08, TNG10–TNG13 |
+| SQL | Các câu còn lại, toán tử PostgreSQL | SQL01–SQL02, SQL05, SQL10–SQL11, SQL14, SQL23–SQL35, SQL44 |
+| AI for Tester | Kỹ thuật prompt, AI trong defect analysis và reporting | AI04–AI06 |
+| Selenium & Framework | WebDriver, CSS/XPath, Dropdown, Alert, iframe, Window, Framework | SE01–SE03, SE05–SE07, SE11–SE15, SE22–SE23, SE26–SE31 |
+| API | REST, Endpoint, Contract, Idempotent, Headers, Params, JSON, Bearer Token, JMeter report, Validation, Auth testing | API03–API04, API06–API08, API11, API17–API20, API22, API30, API39–API41 |
+| Git | `.gitignore`, revert/reset/stash | GIT07–GIT08 |
 | Tình huống | Các tình huống còn lại | SI05–SI06, SI08–SI11, SI16, SI18–SI27 |
-| Định hướng | Khó khăn, deadline, 2–3 năm, vì sao dự án, vì sao automation, câu hỏi cho interviewer | EX12–EX17 |
+| Định hướng & tự học | Khó khăn, deadline, 2–3 năm, vì sao automation, tự học | EX12–EX17, SK02, SK06 |
 
 ### Priority 3 — Nice to Know (bổ sung nếu còn thời gian)
 
 | Nhóm | Nội dung | Mã |
 |---|---|---|
 | Testing | Black-box / White-box / Grey-box | T33 |
-| Selenium & Framework | Fluent Wait chi tiết, Test Data & Config (DataProvider, properties), Test Report, Reusable Method, cấu trúc project | SE19, SE26, SE29–SE31 |
-| Playwright | Ví dụ test hoàn chỉnh bằng pytest, khi nào chọn Playwright/Selenium | PW09–PW10 |
+| Automation | Vì sao cần automation, ưu nhược điểm, Regression & CI/CD | AT02–AT03, AT08–AT09 |
+| Playwright (phụ lục) | Playwright là gì, so với Selenium, Auto-wait, ví dụ test | PW01–PW04 |
 | Đọc thêm | Kiến thức nâng cao trong `01_sql.md`, `02_selenium_java.md` | — |

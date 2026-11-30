@@ -21,8 +21,8 @@
     last: 'tiv:last',
   };
 
-  // Question IDs used in the document: T01, SQL01, API01, AT01, J01, SE01, PW01, SI01, EX01
-  const ID_PATTERN = '\\b(?:T|SQL|API|AT|J|SE|PW|SI|EX)\\d{2}\\b';
+  // Question IDs used in the document, e.g. T01, J01, OOP01, TNG01, SQL01, AI01, AT01, SE01, API01, GIT01, SI01, EX01, SK01, EN01, PW01
+  const ID_PATTERN = '\\b(?:T|J|OOP|TNG|SQL|AI|AT|SE|API|GIT|SI|EX|SK|EN|PW)\\d{2}\\b';
   const QUESTION_HEADING = /^([A-Z]{1,3}\d{2})\.\s+(.+)$/;
   const IDS_ONLY = new RegExp(
     `^[\\s(]*${ID_PATTERN}(?:\\s*[–—-]\\s*${ID_PATTERN})?` +
