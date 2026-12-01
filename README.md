@@ -1,41 +1,49 @@
-# Testing Interview — Ôn tập Audit Full Stack Tester
+# Testing Interview — Ôn tập Full Stack Tester
 
-Web ôn tập Audit/Interview vị trí **Fresher Full Stack Tester**, sắp xếp theo phiếu Interview Evaluation: Self Introduction & English, Software Testing Foundation, Java & OOP, TestNG, SQL (PostgreSQL), AI for Tester, Web Automation (Selenium & POM), API Testing (cURL, Hoppscotch, JMeter), Git, câu hỏi tình huống, Soft Skills và Mock Audit.
+Web học lý thuyết cho vị trí **Fresher Full Stack Tester**: Software Testing Foundation, Java & OOP, TestNG, SQL (PostgreSQL), AI for Tester, Web Automation (Selenium & POM), API Testing (cURL, Hoppscotch, JMeter), Git, phụ lục Playwright và Quick Review.
 
 **Xem web:** https://baovr125.github.io/Testing_interview/
 
 ## Tính năng
 
-- Mỗi mục một trang riêng, có sidebar và mục lục nhỏ ở đầu trang.
-- **Tự kiểm tra:** ẩn câu trả lời, bấm để hiện từng câu.
-- **Đã thuộc:** đánh dấu từng câu, xem tiến độ theo từng mục (lưu trên trình duyệt của bạn).
-- **Tìm kiếm** theo mã câu hỏi hoặc từ khóa, không cần gõ dấu. Nhấn `/` để mở nhanh.
-- Answer Key của Mock Audit được ẩn sẵn; các mã câu hỏi (T24, SQL21…) bấm được để nhảy tới câu đó.
-- Self Introduction: nghe đọc mẫu và bấm giờ khi luyện nói.
-- Dark mode, hiển thị tốt trên điện thoại, nút Copy cho code.
+- Mỗi bài học là một trang riêng, có sidebar và mục lục nhanh theo từng mục `##` ở đầu trang.
+- Phần **Ghi nhớ nhanh** cuối mỗi bài được đóng khung để ôn lại nhanh.
+- **Đã học:** đánh dấu từng bài và xem tiến độ (lưu trên trình duyệt của bạn).
+- **Tìm kiếm** trong mọi mục của các bài, kể cả trong code, không cần gõ dấu. Nhấn `/` để mở nhanh.
+- Dark mode, hiển thị tốt trên điện thoại, tô màu và nút Copy cho code.
 
 ## Cập nhật nội dung
 
-Toàn bộ nội dung nằm trong `content/audit.md`. Sửa file này rồi đẩy lên GitHub:
+Nội dung gốc là các file Markdown trong thư mục `learning/` (nằm cạnh repo). Web chỉ đăng những bài có tên trong `content/lessons.json`.
 
-```bash
-git add content/audit.md
-git commit -m "Update audit content"
-git push
-```
+1. Sửa bài trong `learning/`.
+2. Chép sang web:
+
+   ```bash
+   python tools/sync_learning.py
+   ```
+
+   Script chỉ chép các file có trong `content/lessons.json`, nên những bài không có tên trong danh sách sẽ không bao giờ được đẩy lên.
+3. Đẩy lên GitHub:
+
+   ```bash
+   git add content
+   git commit -m "Update lessons"
+   git push
+   ```
 
 Sau 1–2 phút web tự cập nhật.
+
+**Thêm một bài mới:** thêm một dòng vào `content/lessons.json` (`file`, `slug`; tùy chọn `badge`, `title`, `eyebrow`) rồi chạy lại script.
 
 Quy ước Markdown để web nhận diện đúng:
 
 | Markdown | Web hiển thị |
 |---|---|
-| `## 1. Tên mục` | Một trang riêng trong sidebar |
-| `### 2.1. Tiểu mục` | Nút trong mục lục nhỏ đầu trang |
-| `#### T01. Câu hỏi?` | Thẻ câu hỏi có ô "Đã thuộc" (mã = 1–3 chữ in hoa + 2 chữ số) |
-| `**Trả lời mẫu:**` rồi `> ...` | Khung câu trả lời |
-| `**Điểm cần nhớ:**` rồi danh sách | Khung màu xanh |
-| `**1. Tiêu đề**` trong mục Answer Key | Đáp án ẩn, bấm để hiện |
+| `# Bài 2 — Tên bài` (dòng đầu file) | Tiêu đề trang; "Bài 2" là nhãn phía trên |
+| `## 1. Tên mục` | Một mục trong bài, có nút ở mục lục nhanh |
+| `### Tiểu mục` | Tiểu mục, tìm kiếm được |
+| `## Ghi nhớ nhanh` | Khung tóm tắt màu xanh |
 
 ## Chạy trên máy
 
@@ -50,10 +58,12 @@ Sau đó mở http://localhost:8000
 ## Cấu trúc
 
 ```text
-index.html            Khung trang
-assets/css/style.css  Giao diện (sáng/tối, responsive)
-assets/js/app.js      Tách mục, điều hướng, tính năng học tập
-assets/vendor/        marked 18.3.0 (MIT), highlight.js 11.12.0 (BSD-3-Clause)
-content/audit.md      Nội dung ôn tập
-PLAN.md               Kế hoạch xây dựng
+index.html               Khung trang
+assets/css/style.css     Giao diện (sáng/tối, responsive)
+assets/js/app.js         Đọc bài học, điều hướng, tìm kiếm, tiến độ
+assets/vendor/           marked 18.3.0 (MIT), highlight.js 11.12.0 (BSD-3-Clause)
+content/lessons.json     Danh sách bài được đăng
+content/lessons/         Các bài học (chép từ learning/)
+tools/sync_learning.py   Chép bài từ learning/ sang content/lessons/
+PLAN.md                  Kế hoạch xây dựng bản đầu (dạng hỏi – đáp)
 ```

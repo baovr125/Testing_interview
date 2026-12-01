@@ -1,0 +1,15 @@
+{
+  "title": "Ôn tập Full Stack Tester",
+  "lessons": [
+    { "file": "02_software_testing_foundation.md", "slug": "testing-foundation" },
+    { "file": "03_java_oop.md", "slug": "java-oop" },
+    { "file": "04_testng.md", "slug": "testng" },
+    { "file": "05_sql_postgresql.md", "slug": "sql-postgresql" },
+    { "file": "06_ai_for_tester.md", "slug": "ai-for-tester" },
+    { "file": "07_selenium_pom.md", "slug": "selenium-pom" },
+    { "file": "08_api_testing.md", "slug": "api-testing" },
+    { "file": "09_git.md", "slug": "git" },
+    { "file": "12_phu_luc_playwright.md", "slug": "playwright", "badge": "PL" },
+    { "file": "13_quick_review.md", "slug": "quick-review", "badge": "QR", "title": "Quick Review", "eyebrow": "Ôn nhanh trước giờ Audit" }
+  ]
+}

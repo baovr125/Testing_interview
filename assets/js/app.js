@@ -1,41 +1,24 @@
 /*
- * Audit Full Stack Tester — study site
+ * Ôn tập Full Stack Tester — study site
  *
- * Loads content/audit.md, splits it into pages at every "## N. Title" heading
- * and renders each page with study tools:
- *   - question cards for "#### ID. Question" headings
- *   - self-test mode (hide answers), "Đã thuộc" checkboxes and progress
- *   - accent-insensitive search, dark mode
- *   - hidden-by-default answer key, speaking tools for the self introduction
+ * Reads the lesson list from content/lessons.json, loads every lesson from
+ * content/lessons/ and renders one page per lesson:
+ *   - "##" headings become the mini table of contents, "###" are sub-sections
+ *   - a "## Ghi nhớ nhanh" section is shown as a summary box
+ *   - accent-insensitive search over every section, "Đã học" per lesson, dark mode
  */
 (() => {
   'use strict';
 
-  const CONTENT_URL = 'content/audit.md';
+  const MANIFEST_URL = 'content/lessons.json';
+  const LESSON_DIR = 'content/lessons/';
+  const WORDS_PER_MINUTE = 200;
 
   const KEYS = {
-    learned: 'tiv:learned',
-    selfTest: 'tiv:selftest',
-    hideLearned: 'tiv:hidelearned',
+    done: 'tiv:lessons-done',
     theme: 'tiv:theme',
-    last: 'tiv:last',
+    last: 'tiv:last-lesson',
   };
-
-  // Question IDs used in the document, e.g. T01, J01, OOP01, TNG01, SQL01, AI01, AT01, SE01, API01, GIT01, SI01, EX01, SK01, EN01, PW01
-  const ID_PATTERN = '\\b(?:T|J|OOP|TNG|SQL|AI|AT|SE|API|GIT|SI|EX|SK|EN|PW)\\d{2}\\b';
-  const QUESTION_HEADING = /^([A-Z]{1,3}\d{2})\.\s+(.+)$/;
-  const IDS_ONLY = new RegExp(
-    `^[\\s(]*${ID_PATTERN}(?:\\s*[–—-]\\s*${ID_PATTERN})?` +
-    `(?:\\s*[,;]\\s*${ID_PATTERN}(?:\\s*[–—-]\\s*${ID_PATTERN})?)*[\\s).,;:]*$`
-  );
-  const SEE_IDS = `xem\\s+${ID_PATTERN}(?:\\s*[–—-]\\s*${ID_PATTERN})?`;
-
-  const LABELS = [
-    { prefix: 'Trả lời mẫu', kind: 'answer' },
-    { prefix: 'Giải thích', kind: 'explain' },
-    { prefix: 'Ví dụ', kind: 'example' },
-    { prefix: 'Điểm cần nhớ', kind: 'key' },
-  ];
 
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
@@ -93,13 +76,6 @@
     return fold(text).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'muc';
   }
 
-  function firstTextNode(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node = walker.nextNode();
-    while (node && !node.textContent.trim()) node = walker.nextNode();
-    return node;
-  }
-
   /** Append text to `target`, wrapping every occurrence of the tokens in <mark>. */
   function appendMarked(target, text, folded, tokens) {
     const ranges = [];
@@ -135,167 +111,146 @@
   /* State                                                               */
   /* ------------------------------------------------------------------ */
 
-  const savedLearned = store.get(KEYS.learned, {});
+  const savedDone = store.get(KEYS.done, {});
 
   const state = {
-    title: 'Audit Full Stack Tester',
-    sections: [],
+    title: 'Ôn tập Full Stack Tester',
+    lessons: [],
     bySlug: new Map(),
-    questions: new Map(), // id -> { id, title, text, titleFold, textFold, section, order }
-    learned: savedLearned && typeof savedLearned === 'object' && !Array.isArray(savedLearned) ? savedLearned : {},
-    selfTest: store.get(KEYS.selfTest, false) === true,
-    hideLearned: store.get(KEYS.hideLearned, false) === true,
+    index: [], // searchable entries: lessons and their "##"/"###" sections
+    done: savedDone && typeof savedDone === 'object' && !Array.isArray(savedDone) ? savedDone : {},
     current: null, // slug of the rendered page ('' = home, null = nothing yet)
   };
-
-  const activeTimers = new Set();
-  let speakingButton = null;
 
   /* ------------------------------------------------------------------ */
   /* Parsing                                                             */
   /* ------------------------------------------------------------------ */
 
   const FENCE = /^\s{0,3}(```|~~~)/;
+  const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
+  const SUMMARY_TITLE = 'ghi nho nhanh';
 
-  function plainText(line) {
-    return line
-      .replace(/^\s*>\s?/, '')
-      .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/, '')
-      .replace(/^\s*[-*+]\s+/, '')
+  /** Markdown inline syntax → plain text (links, bold, code, html tags). */
+  function inlinePlain(text) {
+    return text
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
       .replace(/<br\s*\/?>/gi, ' ')
-      .replace(/\|/g, ' ')
-      .replace(/\*\*|`/g, '');
+      .replace(/<[^>]+>/g, '')
+      .replace(/\*\*|__|`/g, '')
+      .trim();
   }
 
-  function parseDocument(markdown) {
+  function plainLine(line) {
+    return inlinePlain(
+      line
+        .replace(/^\s*>\s?/, '')
+        .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/, '')
+        .replace(/^\s*(?:[-*+]|\d+\.)\s+/, '')
+        .replace(/\|/g, ' ')
+    );
+  }
+
+  const isSummary = (title) => fold(title.trim()) === SUMMARY_TITLE;
+
+  function parseLesson(entry, markdown, order) {
     const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
-    const raw = [];
-    let current = null;
+    const body = [];
+    const blocks = [];
+    const usedIds = new Set();
+    let h1 = '';
     let inCode = false;
-    let title = '';
+    let block = null;
+    let parent = null;
+    let words = 0;
 
     lines.forEach((line) => {
       const fence = FENCE.test(line);
-      if (!inCode && !fence) {
-        const h1 = /^#\s+(.+?)\s*#*\s*$/.exec(line);
-        if (h1 && !title && !current) {
-          title = h1[1];
-          return;
-        }
-        const h2 = /^##\s+(.+?)\s*#*\s*$/.exec(line);
-        if (h2) {
-          current = { heading: h2[1], lines: [] };
-          raw.push(current);
-          return;
-        }
+      const heading = inCode || fence ? null : HEADING.exec(line);
+      if (heading && heading[1].length === 1 && !h1) {
+        h1 = inlinePlain(heading[2]); // shown in the page header instead
+        return;
       }
-      if (fence) inCode = !inCode;
-      if (current) current.lines.push(line);
+      body.push(line);
+      if (fence) {
+        inCode = !inCode;
+        return;
+      }
+      if (heading && (heading[1].length === 2 || heading[1].length === 3)) {
+        const level = heading[1].length;
+        const title = inlinePlain(heading[2]);
+        const base = `h-${slugify(title)}`;
+        let id = base;
+        for (let n = 2; usedIds.has(id); n++) id = `${base}-${n}`;
+        usedIds.add(id);
+        block = { level, title, id, parent: level === 3 && parent ? parent.title : '', lines: [] };
+        if (level === 2) parent = block;
+        blocks.push(block);
+        return;
+      }
+      const text = inCode ? line : plainLine(heading ? heading[2] : line);
+      if (!text.trim()) return;
+      words += text.trim().split(/\s+/).length;
+      if (block) block.lines.push(text);
     });
 
-    const sections = [];
-    raw.forEach((item) => {
-      if (fold(item.heading.trim()) === 'muc luc') return; // the sidebar replaces the TOC
-      const match = /^(\d+)\.\s+(.+)$/.exec(item.heading);
-      const body = item.lines.slice();
-      while (body.length && /^\s*(-{3,}|\*{3,})?\s*$/.test(body[body.length - 1])) body.pop();
-      while (body.length && !body[0].trim()) body.shift();
+    // "Bài 2 — Software Testing Foundation" → eyebrow "Bài 2", title "Software Testing Foundation"
+    const split = /^(.+?)\s+[—–-]\s+(.+)$/.exec(h1);
+    const eyebrow = entry.eyebrow || (split ? split[1] : 'Bài học');
+    const title = entry.title || (split ? split[2] : h1 || entry.file);
+    const number = split ? /^Bài\s+(\d+)$/i.exec(split[1]) : null;
 
-      const sectionTitle = match ? match[2] : item.heading;
-      const base = slugify(sectionTitle);
-      let slug = base;
-      for (let n = 2; sections.some((s) => s.slug === slug); n++) slug = `${base}-${n}`;
+    const lesson = {
+      slug: entry.slug || slugify(title),
+      file: entry.file,
+      badge: entry.badge || (number ? number[1] : '•'),
+      eyebrow,
+      title,
+      md: body.join('\n'),
+      html: null,
+      blocks,
+      sections: blocks.filter((b) => b.level === 2 && !isSummary(b.title)),
+      minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+      order,
+    };
 
-      sections.push({
-        num: match ? match[1] : '',
-        title: sectionTitle,
-        slug,
-        md: body.join('\n'),
-        html: null,
-        questions: [],
-      });
+    blocks.forEach((b) => {
+      b.text = b.lines.join(' ').replace(/\s+/g, ' ').trim();
+      delete b.lines;
+      b.lesson = lesson;
+      b.titleFold = fold(b.title);
+      b.textFold = fold(b.text);
     });
+    return lesson;
+  }
 
+  function buildIndex() {
+    const index = [];
     let order = 0;
-    sections.forEach((section) => {
-      let inFence = false;
-      let question = null;
-      const flush = () => {
-        if (!question) return;
-        question.text = question.body.join(' ').replace(/\s+/g, ' ').trim();
-        delete question.body;
-        question.titleFold = fold(question.title);
-        question.textFold = fold(question.text);
-        if (!state.questions.has(question.id)) {
-          state.questions.set(question.id, question);
-          section.questions.push(question);
-        }
-        question = null;
-      };
-
-      section.md.split('\n').forEach((line) => {
-        const fence = FENCE.test(line);
-        if (!inFence && !fence && /^#{1,4}\s/.test(line)) {
-          flush();
-          const m = /^####\s+([A-Z]{1,3}\d{2})\.\s+(.+?)\s*$/.exec(line);
-          if (m) {
-            question = {
-              id: m[1],
-              title: m[2].replace(/\*\*|`/g, ''),
-              body: [],
-              section,
-              order: order++,
-            };
-          }
-          return;
-        }
-        if (fence) {
-          inFence = !inFence;
-          return;
-        }
-        if (question) question.body.push(plainText(line));
+    state.lessons.forEach((lesson) => {
+      index.push({
+        level: 1,
+        title: lesson.title,
+        id: '',
+        parent: '',
+        text: '',
+        lesson,
+        titleFold: fold(`${lesson.eyebrow} ${lesson.title}`),
+        textFold: '',
+        order: order++,
       });
-      flush();
+      lesson.blocks.forEach((block) => {
+        block.order = order++;
+        index.push(block);
+      });
     });
-
-    return { title, sections };
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Section helpers                                                     */
-  /* ------------------------------------------------------------------ */
-
-  const isAnswerKey = (s) => /answer-key|dap-an/.test(s.slug);
-  const isSelfIntro = (s) => /^self-intro|gioi-thieu/.test(s.slug);
-  const isMockAudit = (s) => /mock-audit/.test(s.slug) && !isAnswerKey(s);
-
-  function learnedCount(section) {
-    return section.questions.reduce((n, q) => n + (state.learned[q.id] ? 1 : 0), 0);
-  }
-
-  function totals() {
-    let total = 0;
-    let done = 0;
-    state.sections.forEach((s) => {
-      total += s.questions.length;
-      done += learnedCount(s);
-    });
-    return { total, done };
-  }
-
-  function sectionKind(section) {
-    if (isSelfIntro(section)) return 'Bài nói mẫu';
-    if (isAnswerKey(section)) return 'Đáp án Mock Audit';
-    if (isMockAudit(section)) {
-      const count = section.md.split('\n').filter((l) => /^\d+\.\s/.test(l)).length;
-      return count ? `${count} câu luyện tập` : 'Luyện tập';
-    }
-    return 'Tóm tắt';
+    state.index = index;
   }
 
   /* ------------------------------------------------------------------ */
   /* Navigation & progress                                               */
   /* ------------------------------------------------------------------ */
+
+  const lessonLabel = (lesson) => (/^Bài\s+\d+$/i.test(lesson.eyebrow) ? lesson.eyebrow : lesson.badge);
 
   function buildNav() {
     const list = $('#navList');
@@ -309,13 +264,14 @@
     homeItem.append(home);
     list.append(homeItem);
 
-    state.sections.forEach((section) => {
+    state.lessons.forEach((lesson) => {
       const item = el('li');
       const link = el('a', 'nav-link');
-      link.href = `#/${section.slug}`;
-      link.dataset.slug = section.slug;
-      link.append(el('span', 'nav-num', section.num || '•'), el('span', 'nav-label', section.title));
-      if (section.questions.length) link.append(el('span', 'nav-count'));
+      link.href = `#/${lesson.slug}`;
+      link.dataset.slug = lesson.slug;
+      const check = el('span', 'nav-check', '✓');
+      check.title = 'Đã học';
+      link.append(el('span', 'nav-num', lesson.badge), el('span', 'nav-label', lesson.title), check);
       item.append(link);
       list.append(item);
     });
@@ -330,84 +286,59 @@
     });
   }
 
-  function progressBox(slug, compact) {
-    const box = el('div', compact ? 'progress compact' : 'progress');
-    box.dataset.progress = slug;
+  function progressBox() {
+    const box = el('div', 'progress');
+    box.dataset.progress = '*';
     const bar = el('div', 'progress-bar');
     bar.setAttribute('role', 'progressbar');
     bar.setAttribute('aria-valuemin', '0');
     bar.setAttribute('aria-valuemax', '100');
-    bar.setAttribute('aria-label', 'Tiến độ đã thuộc');
+    bar.setAttribute('aria-label', 'Số bài đã học');
     bar.append(el('div', 'progress-fill'));
     box.append(bar, el('span', 'progress-text'));
     return box;
   }
 
-  function updateProgressUI() {
-    $$('.nav-link').forEach((link) => {
-      const section = state.bySlug.get(link.dataset.slug);
-      const counter = $('.nav-count', link);
-      if (!section || !counter) return;
-      const done = learnedCount(section);
-      counter.textContent = `${done}/${section.questions.length}`;
-      counter.classList.toggle('done', done > 0 && done === section.questions.length);
+  function doneButton(lesson, extraClass) {
+    const button = el('button', `btn done-btn${extraClass ? ` ${extraClass}` : ''}`);
+    button.type = 'button';
+    button.dataset.done = lesson.slug;
+    button.addEventListener('click', () => setDone(lesson.slug, !state.done[lesson.slug]));
+    return button;
+  }
+
+  function updateDoneUI() {
+    $$('[data-done]').forEach((button) => {
+      const done = Boolean(state.done[button.dataset.done]);
+      button.classList.toggle('is-done', done);
+      button.setAttribute('aria-pressed', String(done));
+      button.textContent = done ? '✓ Đã học' : 'Đánh dấu đã học';
     });
 
+    $$('.nav-link').forEach((link) => {
+      const check = $('.nav-check', link);
+      if (check) check.hidden = !state.done[link.dataset.slug];
+    });
+
+    $$('.section-card[data-slug]').forEach((card) => {
+      card.classList.toggle('done', Boolean(state.done[card.dataset.slug]));
+    });
+
+    const total = state.lessons.length;
+    const done = state.lessons.filter((lesson) => state.done[lesson.slug]).length;
+    const pct = total ? Math.round((done * 100) / total) : 0;
     $$('[data-progress]').forEach((box) => {
-      let done;
-      let total;
-      if (box.dataset.progress === '*') {
-        ({ done, total } = totals());
-      } else {
-        const section = state.bySlug.get(box.dataset.progress);
-        if (!section) return;
-        done = learnedCount(section);
-        total = section.questions.length;
-      }
-      const pct = total ? Math.round((done * 100) / total) : 0;
       $('.progress-fill', box).style.width = `${pct}%`;
       $('.progress-bar', box).setAttribute('aria-valuenow', String(pct));
-      $('.progress-text', box).textContent = box.classList.contains('compact')
-        ? `${done}/${total}`
-        : `Đã thuộc ${done}/${total} (${pct}%)`;
+      $('.progress-text', box).textContent = `Đã học ${done}/${total} bài (${pct}%)`;
     });
-
-    updateHiddenNotice();
   }
 
-  function updateHiddenNotice() {
-    const notice = $('.hidden-notice');
-    if (!notice) return;
-    const count = state.hideLearned ? $$('.qcard.learned:not(.force-show)', $('#main')).length : 0;
-    notice.hidden = count === 0;
-    notice.textContent = count ? `Đang ẩn ${count} câu đã thuộc.` : '';
-  }
-
-  function applyModes() {
-    document.body.classList.toggle('selftest', state.selfTest);
-    document.body.classList.toggle('hide-learned', state.hideLearned);
-    $('#selfTestToggle').checked = state.selfTest;
-    $$('.hide-learned-toggle').forEach((input) => { input.checked = state.hideLearned; });
-    updateHiddenNotice();
-  }
-
-  function setLearned(id, value) {
-    if (value) state.learned[id] = true;
-    else delete state.learned[id];
-    store.set(KEYS.learned, state.learned);
-    const card = document.getElementById(id);
-    if (card && card.classList.contains('qcard')) {
-      card.classList.toggle('learned', value);
-      if (!value) card.classList.remove('force-show');
-    }
-    updateProgressUI();
-  }
-
-  function toggleReveal(card, force) {
-    const open = force === undefined ? !card.classList.contains('revealed') : force;
-    card.classList.toggle('revealed', open);
-    const button = $(':scope > .reveal-btn', card);
-    if (button) button.setAttribute('aria-expanded', String(open));
+  function setDone(slug, value) {
+    if (value) state.done[slug] = true;
+    else delete state.done[slug];
+    store.set(KEYS.done, state.done);
+    updateDoneUI();
   }
 
   /* ------------------------------------------------------------------ */
@@ -422,42 +353,39 @@
     });
   }
 
-  function styleLabels(root) {
-    $$('p > strong:first-child', root).forEach((strong) => {
-      const p = strong.parentElement;
-      const before = p.firstChild;
-      if (before !== strong && !(before.nodeType === 3 && !before.textContent.trim() && before.nextSibling === strong)) return;
-
-      const label = LABELS.find((l) => strong.textContent.trim().startsWith(l.prefix));
-      if (!label) return;
-      strong.classList.add('lbl', `lbl-${label.kind}`);
-
-      const onlyLabel = p.textContent.trim() === strong.textContent.trim();
-      if (!onlyLabel) return;
-      p.classList.add('lbl-line');
-
-      const next = p.nextElementSibling;
-      if (label.kind === 'answer' && next && next.tagName === 'BLOCKQUOTE') {
-        next.classList.add('answer');
+  /** Give the rendered "##"/"###" headings the ids computed while parsing (same order). */
+  function assignHeadingIds(root, lesson) {
+    const headings = $$('h2, h3', root);
+    if (headings.length !== lesson.blocks.length && window.console) {
+      console.warn(`${lesson.file}: ${headings.length} headings rendered, ${lesson.blocks.length} parsed`);
+    }
+    const used = new Set(lesson.blocks.map((b) => b.id));
+    headings.forEach((heading, i) => {
+      const block = lesson.blocks[i];
+      if (block) {
+        heading.id = block.id;
+        return;
       }
-      if (label.kind === 'key') {
-        const box = el('div', 'keypoints');
-        p.parentNode.insertBefore(box, p);
-        box.append(p);
-        if (next && (next.tagName === 'UL' || next.tagName === 'OL')) box.append(next);
-      }
-    });
-  }
-
-  function assignHeadingIds(root) {
-    const used = new Set();
-    $$('h2, h3, h4', root).forEach((heading) => {
-      if (QUESTION_HEADING.test(heading.textContent.trim())) return;
       const base = `h-${slugify(heading.textContent)}`;
       let id = base;
       for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
       used.add(id);
       heading.id = id;
+    });
+  }
+
+  /** Put a "## Ghi nhớ nhanh" heading and everything up to the next "##" into a box. */
+  function wrapSummary(root) {
+    $$(':scope > h2', root).forEach((h2) => {
+      if (!isSummary(h2.textContent)) return;
+      const box = el('section', 'summary-box');
+      root.insertBefore(box, h2);
+      let node = h2;
+      while (node && !(node !== h2 && node.nodeType === 1 && node.tagName === 'H2')) {
+        const next = node.nextSibling;
+        box.append(node);
+        node = next;
+      }
     });
   }
 
@@ -507,307 +435,13 @@
     });
   }
 
-  function createQuestionCard(id, heading) {
-    const card = el('article', 'qcard');
-    card.id = id;
-    card.classList.toggle('learned', Boolean(state.learned[id]));
-
-    const head = el('div', 'qcard-head');
-    const title = el('h4', 'qtitle');
-    while (heading.firstChild) title.append(heading.firstChild);
-    const first = firstTextNode(title);
-    if (first) first.textContent = first.textContent.replace(/^\s*[A-Z]{1,3}\d{2}\.\s*/, '');
-
-    const learned = el('label', 'learned-toggle');
-    const box = el('input');
-    box.type = 'checkbox';
-    box.checked = Boolean(state.learned[id]);
-    box.setAttribute('aria-label', `Đánh dấu ${id} đã thuộc`);
-    box.addEventListener('change', () => setLearned(id, box.checked));
-    learned.append(box, el('span', '', 'Đã thuộc'));
-
-    head.append(el('span', 'qid', id), title, learned);
-
-    const reveal = el('button', 'reveal-btn');
-    reveal.type = 'button';
-    reveal.setAttribute('aria-expanded', 'false');
-    reveal.setAttribute('aria-controls', `${id}-body`);
-    reveal.append(el('span', 'when-hidden', 'Hiện câu trả lời'), el('span', 'when-shown', 'Ẩn câu trả lời'));
-    reveal.addEventListener('click', () => toggleReveal(card));
-
-    const body = el('div', 'qcard-body');
-    body.id = `${id}-body`;
-
-    card.append(head, reveal, body);
-    return card;
-  }
-
-  function buildQuestionCards(root) {
-    let body = null;
-    Array.from(root.childNodes).forEach((node) => {
-      if (node.nodeType === 1 && /^H[1-4]$/.test(node.tagName)) {
-        body = null;
-        if (node.tagName === 'H4') {
-          const m = QUESTION_HEADING.exec(node.textContent.trim());
-          if (m && state.questions.has(m[1]) && !document.getElementById(m[1])) {
-            const card = createQuestionCard(m[1], node);
-            root.replaceChild(card, node);
-            body = $('.qcard-body', card);
-          }
-        }
-        return;
-      }
-      if (node.nodeType === 1 && node.tagName === 'HR') {
-        body = null;
-        return;
-      }
-      if (body) body.append(node);
-    });
-  }
-
-  function answerItemNumber(p) {
-    const first = Array.from(p.childNodes).find((n) => n.nodeType === 1 || n.textContent.trim());
-    if (!first || first.nodeType !== 1 || first.tagName !== 'STRONG') return null;
-    const m = /^(\d+)\.\s/.exec(first.textContent.trim());
-    return m ? m[1] : null;
-  }
-
-  /**
-   * An item can be written as "**N. Title** *(refs)*" with the answer on the next line,
-   * which Markdown merges into the same paragraph. Keep only the title (and refs) in
-   * the head and move the rest into a new paragraph for the hidden body.
-   */
-  function splitAnswerHead(p) {
-    const tail = [];
-    let seenStrong = false;
-    let seenRefs = false;
-    Array.from(p.childNodes).forEach((node) => {
-      if (!seenStrong) {
-        if (node.nodeType === 1 && node.tagName === 'STRONG') seenStrong = true;
-        return;
-      }
-      if (!seenRefs && !tail.length) {
-        if (node.nodeType === 3 && !node.textContent.trim()) return;
-        if (node.nodeType === 1 && node.tagName === 'EM') {
-          seenRefs = true;
-          return;
-        }
-      }
-      tail.push(node);
-    });
-    if (!tail.length) return null;
-    const rest = el('p');
-    tail.forEach((node) => rest.append(node));
-    const first = rest.firstChild;
-    if (first && first.nodeType === 3) first.textContent = first.textContent.replace(/^\s+/, '');
-    if (first && first.nodeType === 1 && first.tagName === 'BR') first.remove();
-    return rest.textContent.trim() || rest.querySelector('img, code') ? rest : null;
-  }
-
-  function buildAnswerCards(root) {
-    let body = null;
-    Array.from(root.childNodes).forEach((node) => {
-      if (node.nodeType === 1 && (/^H[1-4]$/.test(node.tagName) || node.tagName === 'HR')) {
-        body = null;
-        return;
-      }
-      const num = node.nodeType === 1 && node.tagName === 'P' ? answerItemNumber(node) : null;
-      if (num) {
-        const card = el('article', 'akcard');
-        card.id = `AK${num}`;
-        const head = el('div', 'ak-head');
-        root.replaceChild(card, node);
-        head.append(node);
-
-        const reveal = el('button', 'reveal-btn');
-        reveal.type = 'button';
-        reveal.setAttribute('aria-expanded', 'false');
-        reveal.setAttribute('aria-controls', `AK${num}-body`);
-        reveal.append(el('span', 'when-hidden', 'Hiện đáp án'), el('span', 'when-shown', 'Ẩn đáp án'));
-        reveal.addEventListener('click', () => toggleReveal(card));
-
-        body = el('div', 'ak-body');
-        body.id = `AK${num}-body`;
-        const rest = splitAnswerHead(node);
-        if (rest) body.append(rest);
-        card.append(head, reveal, body);
-        return;
-      }
-      if (body) body.append(node);
-    });
-  }
-
-  function formatTime(ms) {
-    const seconds = Math.floor(ms / 1000);
-    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-  }
-
-  function createStopwatch() {
-    const wrap = el('div', 'stopwatch');
-    const button = el('button', 'btn btn-small', 'Bấm giờ');
-    button.type = 'button';
-    const output = el('span', 'stopwatch-time', '0:00');
-    let timer = null;
-    let start = 0;
-    button.addEventListener('click', () => {
-      if (timer) {
-        clearInterval(timer);
-        activeTimers.delete(timer);
-        timer = null;
-        output.textContent = formatTime(Date.now() - start);
-        button.textContent = 'Bấm giờ lại';
-        return;
-      }
-      start = Date.now();
-      output.textContent = '0:00';
-      timer = setInterval(() => { output.textContent = formatTime(Date.now() - start); }, 250);
-      activeTimers.add(timer);
-      button.textContent = '■ Dừng';
-    });
-    wrap.append(button, output);
-    return wrap;
-  }
-
-  function pickVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    const english = voices.filter((v) => /^en([-_]|$)/i.test(v.lang));
-    return (
-      english.find((v) => v.localService && /en[-_]US/i.test(v.lang)) ||
-      english.find((v) => v.localService) ||
-      english.find((v) => /en[-_]US/i.test(v.lang)) ||
-      english[0] ||
-      null
-    );
-  }
-
-  function resetSpeakButton(button) {
-    button.textContent = '▶ Nghe mẫu';
-    if (speakingButton === button) speakingButton = null;
-  }
-
-  function speak(quote, button) {
-    const synth = window.speechSynthesis;
-    if (speakingButton) {
-      const previous = speakingButton;
-      synth.cancel();
-      resetSpeakButton(previous);
-      if (previous === button) return;
-    }
-    const text = quote.textContent.replace(/\[Your Name\]/gi, 'your name').replace(/\s+/g, ' ').trim();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.9;
-    const voice = pickVoice();
-    if (voice) utterance.voice = voice;
-    utterance.onend = () => resetSpeakButton(button);
-    utterance.onerror = () => resetSpeakButton(button);
-    speakingButton = button;
-    button.textContent = '■ Dừng';
-    synth.speak(utterance);
-  }
-
-  function addSpeakingTools(root) {
-    const canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
-    $$('blockquote', root).forEach((quote) => {
-      const tools = el('div', 'speak-tools');
-      if (canSpeak) {
-        const play = el('button', 'btn btn-small', '▶ Nghe mẫu');
-        play.type = 'button';
-        play.addEventListener('click', () => speak(quote, play));
-        tools.append(play);
-      }
-      tools.append(createStopwatch());
-      quote.insertAdjacentElement('afterend', tools);
-    });
-  }
-
-  function linkTextNode(node) {
-    const text = node.textContent;
-    const spans = [];
-    const overlaps = (start, end) => spans.some((s) => start < s.end && end > s.start);
-
-    const addIds = (from, to) => {
-      const re = new RegExp(ID_PATTERN, 'g');
-      const chunk = text.slice(from, to);
-      let m = re.exec(chunk);
-      while (m) {
-        const question = state.questions.get(m[0]);
-        const start = from + m.index;
-        const end = start + m[0].length;
-        if (question && !overlaps(start, end)) {
-          spans.push({ start, end, href: `#/${question.section.slug}/${question.id}`, title: question.title });
-        }
-        m = re.exec(chunk);
-      }
-    };
-
-    if (IDS_ONLY.test(text)) {
-      addIds(0, text.length);
-    } else {
-      const see = new RegExp(SEE_IDS, 'gi');
-      let m = see.exec(text);
-      while (m) {
-        addIds(m.index, m.index + m[0].length);
-        m = see.exec(text);
-      }
-    }
-
-    const sectionRef = /Mục (\d+)/g;
-    let m = sectionRef.exec(text);
-    while (m) {
-      const num = m[1];
-      const section = state.sections.find((s) => s.num === num);
-      const start = m.index;
-      const end = start + m[0].length;
-      if (section && !overlaps(start, end)) {
-        spans.push({ start, end, href: `#/${section.slug}`, title: section.title, kind: 'section' });
-      }
-      m = sectionRef.exec(text);
-    }
-
-    if (!spans.length) return;
-    spans.sort((a, b) => a.start - b.start);
-    const fragment = document.createDocumentFragment();
-    let pos = 0;
-    spans.forEach((span) => {
-      if (span.start > pos) fragment.append(text.slice(pos, span.start));
-      const link = el('a', span.kind === 'section' ? 'ref ref-section' : 'ref', text.slice(span.start, span.end));
-      link.href = span.href;
-      link.title = span.title;
-      fragment.append(link);
-      pos = span.end;
-    });
-    if (pos < text.length) fragment.append(text.slice(pos));
-    node.replaceWith(fragment);
-  }
-
-  function linkReferences(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
-        const parent = node.parentElement;
-        if (!parent || parent.closest('pre, code, a, h1, h2, h3, h4, button, label, .qid')) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      },
-    });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(linkTextNode);
-  }
-
-  function enhanceContent(root, section) {
+  function enhanceContent(root, lesson) {
     // marked auto-links sample e-mail addresses (an@gmail.com…) — keep them as plain text
     $$('a[href^="mailto:"]', root).forEach((a) => a.replaceWith(document.createTextNode(a.textContent)));
+    assignHeadingIds(root, lesson);
     wrapTables(root);
-    styleLabels(root);
-    assignHeadingIds(root);
     enhanceCode(root);
-    if (section.questions.length) buildQuestionCards(root);
-    if (isAnswerKey(section)) buildAnswerCards(root);
-    if (isSelfIntro(section)) addSpeakingTools(root);
-    linkReferences(root);
+    wrapSummary(root);
     $$('a[href^="http"]', root).forEach((a) => {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -818,13 +452,6 @@
   /* Page rendering                                                      */
   /* ------------------------------------------------------------------ */
 
-  function stopMedia() {
-    activeTimers.forEach((timer) => clearInterval(timer));
-    activeTimers.clear();
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    speakingButton = null;
-  }
-
   function pageHead(eyebrow, title) {
     const head = el('header', 'page-head');
     head.append(el('p', 'eyebrow', eyebrow));
@@ -834,139 +461,93 @@
     return head;
   }
 
-  function buildQuestionToolbar(section) {
-    const bar = el('div', 'toolbar');
-    bar.append(progressBox(section.slug));
-
-    const controls = el('div', 'toolbar-controls');
-
-    const hide = el('label', 'chip-toggle');
-    const hideInput = el('input', 'hide-learned-toggle');
-    hideInput.type = 'checkbox';
-    hideInput.checked = state.hideLearned;
-    hideInput.addEventListener('change', () => {
-      state.hideLearned = hideInput.checked;
-      store.set(KEYS.hideLearned, state.hideLearned);
-      $$('.qcard.force-show').forEach((card) => card.classList.remove('force-show'));
-      applyModes();
-    });
-    hide.append(hideInput, el('span', '', 'Ẩn câu đã thuộc'));
-
-    const revealAll = el('button', 'btn btn-small selftest-only reveal-all', 'Hiện tất cả câu trả lời');
-    revealAll.type = 'button';
-    revealAll.addEventListener('click', () => {
-      const cards = $$('.qcard', $('#main'));
-      const open = !cards.every((card) => card.classList.contains('revealed'));
-      cards.forEach((card) => toggleReveal(card, open));
-      revealAll.textContent = open ? 'Ẩn tất cả câu trả lời' : 'Hiện tất cả câu trả lời';
-    });
-
-    controls.append(hide, revealAll);
-    bar.append(controls);
-
-    const notice = el('p', 'toolbar-note hidden-notice');
-    notice.hidden = true;
-    bar.append(notice);
-    return bar;
-  }
-
-  function buildAnswerKeyToolbar(content) {
-    const bar = el('div', 'toolbar');
-    const controls = el('div', 'toolbar-controls');
-    const button = el('button', 'btn btn-small', 'Hiện tất cả đáp án');
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      const cards = $$('.akcard', content);
-      const open = !cards.every((card) => card.classList.contains('revealed'));
-      cards.forEach((card) => toggleReveal(card, open));
-      button.textContent = open ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án';
-    });
-    controls.append(button);
-    bar.append(controls, el('p', 'toolbar-note', 'Đáp án đang được ẩn — tự trả lời Mock Audit trước rồi mở từng câu để đối chiếu.'));
-    return bar;
-  }
-
-  function buildMiniToc(content, section) {
-    const headings = $$('h3', content);
-    if (headings.length < 2) return null;
+  function buildMiniToc(lesson) {
+    const items = lesson.blocks.filter((b) => b.level === 2);
+    if (items.length < 2) return null;
     const nav = el('nav', 'mini-toc');
-    nav.setAttribute('aria-label', 'Trong mục này');
-    headings.forEach((heading) => {
-      const link = el('a', 'toc-chip', heading.textContent);
-      link.href = `#/${section.slug}/${heading.id}`;
+    nav.setAttribute('aria-label', 'Các mục trong bài');
+    items.forEach((block) => {
+      const link = el('a', isSummary(block.title) ? 'toc-chip toc-chip-summary' : 'toc-chip', block.title);
+      link.href = `#/${lesson.slug}/${block.id}`;
       nav.append(link);
     });
     return nav;
   }
 
-  function pagerLink(section, direction) {
+  function pagerLink(lesson, direction) {
     const link = el('a', `pager-link ${direction}`);
-    link.href = `#/${section.slug}`;
+    link.href = `#/${lesson.slug}`;
     link.append(
-      el('span', 'pager-dir', direction === 'prev' ? '← Mục trước' : 'Mục sau →'),
-      el('span', 'pager-title', `${section.num ? `${section.num}. ` : ''}${section.title}`)
+      el('span', 'pager-dir', direction === 'prev' ? '← Bài trước' : 'Bài sau →'),
+      el('span', 'pager-title', `${lessonLabel(lesson)} · ${lesson.title}`)
     );
     return link;
   }
 
-  function buildPager(section) {
-    const index = state.sections.indexOf(section);
+  function buildPager(lesson) {
+    const index = state.lessons.indexOf(lesson);
     const nav = el('nav', 'pager');
-    nav.setAttribute('aria-label', 'Chuyển mục');
-    const prev = state.sections[index - 1];
-    const next = state.sections[index + 1];
+    nav.setAttribute('aria-label', 'Chuyển bài');
+    const prev = state.lessons[index - 1];
+    const next = state.lessons[index + 1];
     nav.append(prev ? pagerLink(prev, 'prev') : el('span'), next ? pagerLink(next, 'next') : el('span'));
     return nav;
   }
 
-  function renderSection(section) {
-    stopMedia();
-    state.current = section.slug;
-    store.set(KEYS.last, section.slug);
-    document.title = `${section.title} — ${state.title}`;
-    setActiveNav(section.slug);
+  function buildFinish(lesson) {
+    const box = el('div', 'lesson-finish');
+    box.append(el('p', '', 'Đọc xong bài này? Đánh dấu để theo dõi tiến độ.'), doneButton(lesson, 'btn-primary-soft'));
+    return box;
+  }
 
-    if (section.html === null) section.html = marked.parse(section.md);
+  function renderLesson(lesson) {
+    state.current = lesson.slug;
+    store.set(KEYS.last, lesson.slug);
+    document.title = `${lesson.title} — ${state.title}`;
+    setActiveNav(lesson.slug);
+
+    if (lesson.html === null) lesson.html = marked.parse(lesson.md);
 
     const main = $('#main');
     main.innerHTML = '';
-    const head = pageHead(section.num ? `Mục ${section.num}` : 'Mục', section.title);
-    const content = el('div', 'md');
-    content.innerHTML = section.html;
-    main.append(head, content);
-
-    enhanceContent(content, section);
-
-    if (section.questions.length) head.append(buildQuestionToolbar(section));
-    else if (isAnswerKey(section)) head.append(buildAnswerKeyToolbar(content));
-
-    const toc = buildMiniToc(content, section);
+    const head = pageHead(lesson.eyebrow, lesson.title);
+    const meta = el('div', 'lesson-meta');
+    meta.append(
+      el('span', 'muted small', `${lesson.sections.length} mục · khoảng ${lesson.minutes} phút đọc`),
+      doneButton(lesson, 'btn-small')
+    );
+    head.append(meta);
+    const toc = buildMiniToc(lesson);
     if (toc) head.append(toc);
 
-    main.append(buildPager(section));
-    applyModes();
-    updateProgressUI();
+    const content = el('div', 'md');
+    content.innerHTML = lesson.html;
+    main.append(head, content);
+    enhanceContent(content, lesson);
+
+    main.append(buildFinish(lesson), buildPager(lesson));
+    updateDoneUI();
   }
 
   function renderHome() {
-    stopMedia();
     state.current = '';
-    document.title = `${state.title} — Ôn tập`;
+    document.title = state.title;
     setActiveNav('');
 
     const main = $('#main');
     main.innerHTML = '';
 
     const head = pageHead('Ôn tập Audit / Interview', state.title);
-    const { total } = totals();
-    head.append(el('p', 'lead', `${state.sections.length} mục · ${total} câu hỏi có câu trả lời mẫu`));
-    head.append(progressBox('*'));
+    const sectionCount = state.lessons.reduce((n, lesson) => n + lesson.sections.length, 0);
+    const minutes = state.lessons.reduce((n, lesson) => n + lesson.minutes, 0);
+    head.append(el('p', 'lead', `${state.lessons.length} bài lý thuyết · ${sectionCount} mục · khoảng ${Math.round(minutes / 6) / 10} giờ đọc`));
+    head.append(progressBox());
 
     const actions = el('div', 'home-actions');
     const last = state.bySlug.get(store.get(KEYS.last, ''));
-    const target = last || state.sections[0];
+    const target = last || state.lessons[0];
     if (target) {
-      const start = el('a', 'btn btn-primary', last ? `Tiếp tục: ${target.num}. ${target.title}` : 'Bắt đầu ôn tập');
+      const start = el('a', 'btn btn-primary', last ? `Tiếp tục: ${target.title}` : 'Bắt đầu học');
       start.href = `#/${target.slug}`;
       actions.append(start);
     }
@@ -974,15 +555,17 @@
     main.append(head);
 
     const grid = el('div', 'section-grid');
-    state.sections.forEach((section) => {
+    state.lessons.forEach((lesson) => {
       const card = el('a', 'section-card');
-      card.href = `#/${section.slug}`;
+      card.href = `#/${lesson.slug}`;
+      card.dataset.slug = lesson.slug;
+      const top = el('span', 'section-card-top');
+      top.append(el('span', 'section-card-num', lesson.badge), el('span', 'section-card-done', '✓ Đã học'));
       card.append(
-        el('span', 'section-card-num', section.num || '•'),
-        el('span', 'section-card-title', section.title),
-        el('span', 'section-card-meta', section.questions.length ? `${section.questions.length} câu hỏi` : sectionKind(section))
+        top,
+        el('span', 'section-card-title', lesson.title),
+        el('span', 'section-card-meta', `${lesson.sections.length} mục · ${lesson.minutes} phút đọc`)
       );
-      if (section.questions.length) card.append(progressBox(section.slug, true));
       grid.append(card);
     });
     main.append(grid);
@@ -992,27 +575,26 @@
     const reset = el('button', 'btn btn-ghost btn-small', 'Đặt lại tiến độ');
     reset.type = 'button';
     reset.addEventListener('click', () => {
-      if (!window.confirm('Xóa toàn bộ đánh dấu "Đã thuộc"?')) return;
-      state.learned = {};
-      store.set(KEYS.learned, state.learned);
-      updateProgressUI();
+      if (!window.confirm('Xóa toàn bộ đánh dấu "Đã học"?')) return;
+      state.done = {};
+      store.set(KEYS.done, state.done);
+      updateDoneUI();
     });
     foot.append(reset);
     main.append(foot);
 
-    applyModes();
-    updateProgressUI();
+    updateDoneUI();
   }
 
   function renderNotFound() {
-    stopMedia();
     state.current = null;
     setActiveNav(null);
     document.title = `Không tìm thấy — ${state.title}`;
     const main = $('#main');
     main.innerHTML = '';
     const box = el('div', 'error-box');
-    box.append(el('h1', 'page-title', 'Không tìm thấy mục này'));
+    box.append(el('h1', 'page-title', 'Không tìm thấy bài này'));
+    box.append(el('p', 'muted', 'Web đã chuyển sang dạng bài lý thuyết, nên một số đường dẫn cũ không còn dùng được.'));
     const back = el('a', 'btn btn-primary', 'Về trang chủ');
     back.href = '#/';
     box.append(back);
@@ -1053,11 +635,6 @@
       window.scrollTo(0, 0);
       return;
     }
-    if (target.classList.contains('akcard')) toggleReveal(target, true);
-    if (target.classList.contains('qcard') && target.classList.contains('learned')) {
-      target.classList.add('force-show');
-      updateHiddenNotice();
-    }
     target.scrollIntoView({ block: 'start' });
     target.classList.remove('flash');
     void target.offsetWidth; // restart the animation
@@ -1082,14 +659,14 @@
       return;
     }
 
-    const section = state.bySlug.get(slug);
-    if (!section) {
+    const lesson = state.bySlug.get(slug);
+    if (!lesson) {
       renderNotFound();
       return;
     }
 
     const changed = state.current !== slug;
-    if (changed) renderSection(section);
+    if (changed) renderLesson(lesson);
 
     if (anchor) {
       scrollToAnchor(anchor);
@@ -1102,22 +679,24 @@
     }
   }
 
+  /** Go to a route; re-run routing when the hash is already the target. */
+  function navigate(href) {
+    if (location.hash === href) route();
+    else location.hash = href;
+  }
+
   /* ------------------------------------------------------------------ */
   /* Search                                                              */
   /* ------------------------------------------------------------------ */
 
   function search(query) {
     const q = fold(query.trim()).replace(/\s+/g, ' ');
-    if (!q) return [];
+    if (q.length < 2) return [];
     const tokens = q.split(' ').filter(Boolean);
     const results = [];
-    state.questions.forEach((item) => {
-      const id = item.id.toLowerCase();
+    state.index.forEach((item) => {
       let score = 0;
-      if (id === q) score = 100;
-      else if (tokens.length === 1 && /\d/.test(q) && id.startsWith(q)) score = 50;
-      else if (q.length < 2) score = 0;
-      else if (tokens.every((t) => item.titleFold.includes(t))) score = 10;
+      if (tokens.every((t) => item.titleFold.includes(t))) score = item.level === 1 ? 20 : 10;
       else if (tokens.every((t) => item.titleFold.includes(t) || item.textFold.includes(t))) score = 1;
       if (score) results.push({ item, score, tokens });
     });
@@ -1151,7 +730,6 @@
   function setupSearch() {
     const input = $('#searchInput');
     const box = $('#searchResults');
-    let results = [];
     let active = -1;
     let timer = null;
 
@@ -1164,20 +742,24 @@
         closeSearch();
         return;
       }
-      results = search(query);
-      box.append(el('div', 'search-meta', results.length ? `${results.length} kết quả` : 'Không tìm thấy câu hỏi phù hợp'));
+      const results = search(query);
+      let meta = `${results.length} kết quả`;
+      if (!results.length) meta = fold(query.trim()).length < 2 ? 'Gõ ít nhất 2 ký tự' : 'Không tìm thấy mục phù hợp';
+      box.append(el('div', 'search-meta', meta));
       results.slice(0, 40).forEach((result, index) => {
         const { item, tokens } = result;
+        const lesson = item.lesson;
         const link = el('a', 'search-item');
-        link.href = `#/${item.section.slug}/${item.id}`;
+        link.href = item.id ? `#/${lesson.slug}/${item.id}` : `#/${lesson.slug}`;
         link.id = `sr-${index}`;
         link.setAttribute('role', 'option');
 
         const top = el('div', 'search-item-top');
         const title = el('span', 'search-item-title');
-        appendMarked(title, item.title, item.titleFold, tokens);
-        top.append(el('span', 'qid', item.id), title);
-        link.append(top, el('div', 'search-item-meta', `Mục ${item.section.num} · ${item.section.title}`));
+        appendMarked(title, item.title, fold(item.title), tokens);
+        top.append(el('span', 'qid', lesson.badge), title);
+        const where = item.level === 1 ? `${lesson.eyebrow} · cả bài` : `${lessonLabel(lesson)} · ${lesson.title}${item.parent ? ` › ${item.parent}` : ''}`;
+        link.append(top, el('div', 'search-item-meta', where));
 
         const snippet = snippetFor(item, tokens);
         if (snippet) {
@@ -1240,12 +822,6 @@
     });
   }
 
-  /** Go to a route; re-run routing when the hash is already the target. */
-  function navigate(href) {
-    if (location.hash === href) route();
-    else location.hash = href;
-  }
-
   /* ------------------------------------------------------------------ */
   /* Page chrome                                                         */
   /* ------------------------------------------------------------------ */
@@ -1288,14 +864,6 @@
     });
     updateThemeButton();
 
-    $('#selfTestToggle').addEventListener('change', (event) => {
-      state.selfTest = event.target.checked;
-      store.set(KEYS.selfTest, state.selfTest);
-      $$('.qcard').forEach((card) => toggleReveal(card, false));
-      $$('.reveal-all').forEach((button) => { button.textContent = 'Hiện tất cả câu trả lời'; });
-      applyModes();
-    });
-
     const toTop = $('#toTop');
     window.addEventListener('scroll', () => { toTop.hidden = window.scrollY < 600; }, { passive: true });
     toTop.addEventListener('click', () => {
@@ -1328,12 +896,17 @@
     });
 
     setupSearch();
-    applyModes();
   }
 
   /* ------------------------------------------------------------------ */
   /* Start                                                               */
   /* ------------------------------------------------------------------ */
+
+  async function fetchText(url) {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`Không tải được ${url} (HTTP ${response.status}).`);
+    return response.text();
+  }
 
   async function init() {
     setupChrome();
@@ -1341,14 +914,16 @@
       if (!window.marked || typeof window.marked.parse !== 'function') {
         throw new Error('Thiếu thư viện marked.js (assets/vendor/marked.umd.js).');
       }
-      const response = await fetch(CONTENT_URL, { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`Không tải được ${CONTENT_URL} (HTTP ${response.status}).`);
-      const markdown = await response.text();
+      const manifest = JSON.parse(await fetchText(MANIFEST_URL));
+      if (!manifest || !Array.isArray(manifest.lessons) || !manifest.lessons.length) {
+        throw new Error(`${MANIFEST_URL} chưa có bài học nào.`);
+      }
+      if (manifest.title) state.title = manifest.title;
 
-      const doc = parseDocument(markdown);
-      if (!doc.sections.length) throw new Error('Không tìm thấy mục nào (tiêu đề dạng "## 1. Tên mục").');
-      state.sections = doc.sections;
-      state.sections.forEach((section) => state.bySlug.set(section.slug, section));
+      const texts = await Promise.all(manifest.lessons.map((entry) => fetchText(LESSON_DIR + entry.file)));
+      state.lessons = manifest.lessons.map((entry, i) => parseLesson(entry, texts[i], i));
+      state.lessons.forEach((lesson) => state.bySlug.set(lesson.slug, lesson));
+      buildIndex();
 
       buildNav();
       window.addEventListener('hashchange', route);
