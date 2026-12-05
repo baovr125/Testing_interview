@@ -61,7 +61,7 @@ Content-Type: application/json
 | **201** Created | Tạo mới thành công; thường kèm header `Location` trỏ tới resource mới | `POST /users` hợp lệ |
 | **202** Accepted | Đã **nhận** request, sẽ xử lý **sau** (job, hàng đợi) — chưa phải đã xong | Xuất báo cáo lớn, gửi email hàng loạt |
 | **204** No Content | Thành công, không có body | `DELETE /users/5` |
-| **301 / 302** | Chuyển hướng sang URL khác; client tự đi theo | `http://` → `https://` |
+| **301 / 302** | Chuyển hướng sang URL khác; trình duyệt, Hoppscotch, Postman mặc định tự đi theo (cURL cần `-L`) | `http://` → `https://` |
 | **304** Not Modified | Dữ liệu chưa đổi, client dùng bản trong cache | Tải lại tài nguyên đã cache |
 | **400** Bad Request | Sai **hình thức**: thiếu trường, sai kiểu, JSON lỗi | Thiếu `email` |
 | **401** Unauthorized | Chưa **xác thực**: thiếu/sai/hết hạn token — "Bạn là ai?"; kèm header `WWW-Authenticate` | Không gửi token |
