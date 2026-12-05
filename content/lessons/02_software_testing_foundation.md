@@ -37,8 +37,10 @@ Testing là một hoạt động thuộc **QC**.
 | | Verification | Validation |
 |---|---|---|
 | Câu hỏi | *Are we building the product **right**?* | *Are we building the **right** product?* |
-| So với | Requirement, design, spec | Nhu cầu thực tế của người dùng |
-| Cách làm | Review, walkthrough, inspection (static) | Chạy phần mềm: System Testing, UAT (dynamic) |
+| So với | Đặc tả: requirement, design, spec | Nhu cầu thực tế của người dùng/stakeholder |
+| Ví dụ | Review tài liệu với spec (static); System Testing đối chiếu requirement (dynamic) | Cho khách hàng xem prototype (static); UAT, beta test (dynamic) |
+
+Theo ISTQB, V&V phân biệt bằng **so với cái gì** (đặc tả hay nhu cầu), không phải bằng static hay dynamic: cả hai đều có thể review lẫn chạy phần mềm.
 
 ### Error → Defect (Bug) → Failure
 
@@ -115,6 +117,38 @@ Test case tốt: một mục tiêu, rõ ràng để người khác chạy lại 
 
 STLC nằm trong SDLC. Trong **Agile/Scrum**, các giai đoạn diễn ra gọn và lặp lại trong từng sprint.
 
+### SDLC — Software Development Life Cycle
+
+Quy trình phát triển phần mềm: **Requirement → Design → Development → Testing → Deployment → Maintenance**. Tester tham gia **từ giai đoạn Requirement** (review, đặt câu hỏi), không đợi có code.
+
+| Mô hình | Cách làm | Tester |
+|---|---|---|
+| **Waterfall** | Tuần tự, xong giai đoạn này mới sang giai đoạn sau | Test dồn về cuối → lỗi requirement phát hiện muộn, sửa tốn kém |
+| **V-Model** | Mỗi giai đoạn phát triển có một mức test tương ứng: Requirement ↔ Acceptance, System design ↔ System, Architecture ↔ Integration, Module design ↔ Unit | Thiết kế test sớm, song song với giai đoạn phát triển tương ứng |
+| **Agile (Scrum)** | Lặp theo sprint ngắn, mỗi sprint giao một phần chạy được | Test liên tục trong sprint, làm việc hằng ngày với dev và PO |
+
+### Agile và Scrum
+
+- **Agile**: phát triển lặp, giao từng phần nhỏ, đón nhận thay đổi, ưu tiên phần mềm chạy được và hợp tác với khách hàng. **Scrum** là một framework theo tinh thần Agile.
+- **Vai trò**: **Product Owner** (quản lý Product Backlog, quyết định ưu tiên) · **Scrum Master** (giúp team áp dụng Scrum, gỡ trở ngại) · **Developers** (những người làm ra sản phẩm — gồm cả tester).
+- **Sự kiện**: **Sprint** (≤ 1 tháng, hay gặp 2 tuần) · **Sprint Planning** · **Daily Scrum** (15 phút) · **Sprint Review** (demo cho stakeholder) · **Sprint Retrospective** (cải tiến cách làm).
+- **Artifact**: **Product Backlog** · **Sprint Backlog** · **Increment**. **Definition of Done (DoD)**: tiêu chí chung để một hạng mục được coi là xong (ví dụ: code đã review, test case pass, không còn bug Critical/Major mở).
+- **User story**: *As a [vai trò], I want [mục tiêu], so that [lợi ích]* + **Acceptance Criteria (AC)** — cơ sở để tester viết test case. AC hay viết dạng **Given – When – Then**:
+
+```text
+Given  tài khoản tester01 đang active
+When   nhập sai mật khẩu 5 lần liên tiếp
+Then   tài khoản bị khóa 15 phút và hiển thị thông báo khóa
+```
+
+| Thời điểm | Tester làm gì |
+|---|---|
+| Sprint Planning | Đọc story, hỏi rõ AC, ước lượng công việc test, nêu rủi ro |
+| Trong sprint | Viết test case, chuẩn bị data, test story khi dev xong, log bug, retest, regression |
+| Daily Scrum | Đã test gì, sẽ test gì, đang bị chặn bởi gì (môi trường, bug blocker) |
+| Sprint Review | Hỗ trợ demo, báo cáo chất lượng (bug còn mở, rủi ro) |
+| Retrospective | Góp ý cải tiến (requirement rõ hơn, môi trường ổn định hơn) |
+
 ### Quy trình test theo ISTQB
 
 | ISTQB | Tương ứng trong STLC |
@@ -152,7 +186,9 @@ Severity: Critical | Priority: High
 Evidence: login_whitespace.mp4
 ```
 
-Nguyên tắc: reproduce trước khi log · kiểm tra bug trùng · **1 bug = 1 report** · viết khách quan, không đổ lỗi.
+Nguyên tắc: reproduce trước khi log · kiểm tra bug trùng · **1 bug = 1 report** · viết khách quan, không đổ lỗi · **che token, mật khẩu, dữ liệu cá nhân** trong screenshot, cURL, file HAR trước khi đính kèm.
+
+Lỗi API cần thêm: cURL (đã che token), status + body lỗi, request ID, timestamp kèm múi giờ, kết quả SQL — mẫu ở Bài 8 §9.
 
 ### Severity và Priority
 
@@ -206,6 +242,13 @@ Workflow cụ thể trên Jira tùy cấu hình dự án.
 
 Thứ tự khi có bug fix: **Retest trước, Regression sau**. Smoke và Regression rất phù hợp để automation.
 
+### Chọn phạm vi regression
+
+- Hỏi dev đã sửa gì (màn hình, API, bảng dữ liệu nào) và phần đó còn được dùng ở đâu.
+- Phạm vi = chức năng vừa sửa + chức năng **dùng chung** code/API/dữ liệu đó + luồng nghiệp vụ chính đi qua đó + khu vực từng hay lỗi.
+- Ví dụ sửa cách tính phí ship ở giỏ hàng → test lại giỏ hàng (thêm, xóa, đổi số lượng), mã giảm giá, tổng tiền, checkout, chi tiết đơn, email xác nhận; không cần test lại đăng ký hay profile.
+- Thiếu thời gian → ưu tiên theo rủi ro và báo lead phần chưa test; có bộ regression automation thì chạy toàn bộ.
+
 ## 10. Kỹ thuật thiết kế test case
 
 Mục đích: số test case **ít** nhưng **bao phủ nhiều**, tìm lỗi hiệu quả, có cơ sở rõ ràng.
@@ -255,10 +298,38 @@ Công thức: **EP → BVA → trường hợp đặc biệt**.
 | -5, 1.5, `abc`, trống | Báo lỗi |
 | `  5  ` (khoảng trắng) | Theo requirement (tự trim hoặc báo lỗi) |
 
+### Kỹ thuật dựa trên kinh nghiệm
+
+- **Error Guessing**: dựa vào kinh nghiệm để đoán chỗ hay lỗi — trường trống, chỉ có khoảng trắng, ký tự đặc biệt (`'`, `<script>`), số 0/âm/rất lớn, ngày 29/02, double-click, Back/Refresh giữa chừng, mất mạng, phiên đăng nhập hết hạn.
+- **Exploratory Testing** — cách làm:
+  1. Viết **charter**: *Explore [đối tượng] with [tài nguyên/cách thức] to discover [thông tin cần tìm]*. Ví dụ: "Explore trang Checkout với mã giảm giá và các phương thức thanh toán để tìm lỗi tính tổng tiền".
+  2. **Time-box** 45–90 phút cho một charter.
+  3. **Ghi chép** trong lúc test: đã thử gì, dữ liệu nào, bug, câu hỏi, ý tưởng test tiếp.
+  4. Kết thúc: log bug, bổ sung test case cho các case quan trọng, báo lead ngắn gọn.
+- **Checklist-based**: kiểm tra theo danh sách chuẩn bị sẵn (checklist UI ở §11, checklist API ở Bài 8 §7).
+
+## 11. UI testing
+
+| Nhóm | Kiểm tra |
+|---|---|
+| **Bố cục & hiển thị** | Đúng mockup (vị trí, màu, font, khoảng cách); chữ không bị cắt/tràn; ảnh, icon hiển thị đủ; tiếng Việt có dấu đúng |
+| **Form & field** | Label, placeholder, trường bắt buộc có dấu `*`; giới hạn độ dài; message lỗi đúng chỗ, dễ hiểu, mất đi khi sửa đúng; dữ liệu đã nhập không mất khi submit lỗi; Tab đúng thứ tự; Enter để submit |
+| **Nút & trạng thái** | Disable khi chưa đủ điều kiện; loading khi đang xử lý; chống double-click; hover/focus; thông báo thành công/thất bại |
+| **Điều hướng** | Link đúng trang; Back/Refresh giữa chừng; mở trong tab mới; trang 404 |
+| **Dữ liệu hiển thị** | Khớp API/DB; định dạng số tiền, ngày giờ, múi giờ; danh sách rỗng có thông báo; phân trang, sắp xếp, lọc |
+| **Responsive** | Desktop, tablet, mobile (DevTools → Toggle device toolbar); không có thanh cuộn ngang thừa |
+| **Cross-browser** | Chrome, Edge, Firefox, Safari theo phạm vi dự án |
+| **Accessibility cơ bản** | Tương phản chữ/nền đủ đọc (WCAG: ≥ 4,5:1 với chữ thường); dùng được bằng bàn phím; ảnh có `alt` |
+
+Ví dụ form Đăng ký — ngoài chức năng, kiểm tra thêm: thứ tự Tab, ẩn/hiện mật khẩu, message từng trường, giữ dữ liệu đã nhập khi lỗi, nút "Đăng ký" bị khóa khi đang gửi, hiển thị trên mobile.
+
 ## Ghi nhớ nhanh
-- QA = quy trình, phòng ngừa · QC = sản phẩm, phát hiện. Verification = đúng spec · Validation = đúng nhu cầu.
+- QA = quy trình, phòng ngừa · QC = sản phẩm, phát hiện. Verification = so với đặc tả · Validation = so với nhu cầu (không phải static/dynamic).
 - Error → Defect → Failure. 7 nguyên tắc: nhớ ý nghĩa của ít nhất 4.
+- SDLC: Requirement → Design → Development → Testing → Deployment → Maintenance; Waterfall / V-Model / Agile.
+- Scrum: PO, Scrum Master, Developers · Sprint, Planning, Daily (15 phút), Review, Retrospective · Product Backlog, Sprint Backlog, Increment + DoD · AC dạng Given–When–Then.
 - STLC 6 giai đoạn; ISTQB tách Monitoring & Control, Analysis (cái gì) / Design (như thế nào).
 - Severity = ảnh hưởng, Priority = khẩn cấp; ví dụ "sai logo" là Severity thấp – Priority cao.
-- Smoke rộng–nông–build mới · Sanity hẹp–phần vừa sửa · Retest = bug đã fix chưa · Regression = có lỗi mới không.
+- Smoke rộng–nông–build mới · Sanity hẹp–phần vừa sửa · Retest = bug đã fix chưa · Regression = có lỗi mới không; phạm vi regression = phần sửa + phần dùng chung + luồng chính.
 - EP chọn đại diện nhóm · BVA test tại biên `min-1, min, max, max+1`.
+- Exploratory = charter + time-box + ghi chép · Error guessing = đoán chỗ hay lỗi theo kinh nghiệm.

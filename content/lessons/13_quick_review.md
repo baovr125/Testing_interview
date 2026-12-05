@@ -9,7 +9,9 @@
 |---|--- |
 | Software Testing | Kiểm tra + đánh giá chất lượng, tìm lỗi sớm; gồm Static và Dynamic |
 | QA vs QC | QA = quy trình, phòng ngừa; QC = sản phẩm, phát hiện; Testing thuộc QC |
-| Verification vs Validation | Build the product **right** (đúng spec) vs build the **right** product (đúng nhu cầu) |
+| Verification vs Validation | Build the product **right** (đúng spec) vs build the **right** product (đúng nhu cầu); cả hai đều có thể dùng static lẫn dynamic |
+| SDLC | Requirement → Design → Development → Testing → Deployment → Maintenance; Waterfall (tuần tự), V-Model (mỗi giai đoạn phát triển có mức test tương ứng), Agile (lặp theo sprint) |
+| Scrum | 3 vai trò: PO, Scrum Master, Developers (gồm tester) · 5 sự kiện: Sprint, Planning, Daily, Review, Retrospective · 3 artifact: Product Backlog, Sprint Backlog, Increment (+ DoD) |
 | Error → Defect → Failure | Con người sai → lỗi trong code → kết quả sai khi chạy; Bug = Defect |
 | Test Scenario vs Test Case | What to test (tổng quát) vs How to test (chi tiết) |
 | Test Plan | Scope, Approach, Resources, Schedule, Environment, Entry/Exit, Risks |
@@ -104,27 +106,40 @@ SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
 | Code | Ý nghĩa | Nhớ nhanh |
 |---|---|---|
 | 200 | OK | Thành công, có dữ liệu |
-| 201 | Created | Tạo mới thành công (POST) |
+| 201 | Created | Tạo mới thành công (POST; PUT nếu tạo mới) |
+| 202 | Accepted | Đã nhận, xử lý sau (job) — chưa phải đã xong |
 | 204 | No Content | Thành công, không có body |
 | 400 | Bad Request | Sai **hình thức**: thiếu trường, sai kiểu, JSON lỗi |
 | 401 | Unauthorized | Chưa **xác thực**: thiếu/sai/hết hạn token |
-| 403 | Forbidden | Không có **quyền** |
+| 403 | Forbidden | Không có **quyền** (có thể trả 404 để ẩn resource) |
 | 404 | Not Found | Không tìm thấy resource |
-| 409 | Conflict | **Xung đột**: email đã tồn tại |
-| 422 | Unprocessable Content | Sai **nghiệp vụ**: tuổi âm |
-| 500 | Internal Server Error | Lỗi server → gần như luôn là bug |
+| 405 | Method Not Allowed | Sai method; header `Allow` liệt kê method được phép |
+| 409 | Conflict | **Xung đột**: email đã tồn tại, hủy đơn đã giao |
+| 415 | Unsupported Media Type | Sai `Content-Type` / loại body |
+| 422 | Unprocessable Content | Sai **nghiệp vụ**: tuổi âm (tên cũ: Unprocessable Entity) |
+| 429 | Too Many Requests | Vượt rate limit; `Retry-After` |
+| 500 | Internal Server Error | Lỗi ứng dụng → gần như luôn là bug |
+| 502 | Bad Gateway | Gateway nhận phản hồi lỗi từ service phía sau (deploy, crash) |
+| 503 | Service Unavailable | Tạm thời không phục vụ: bảo trì, quá tải |
+| 504 | Gateway Timeout | Service phía sau trả lời quá chậm; API ghi → kiểm tra DB trước khi gửi lại |
+
+- Nhóm: 1xx thông tin · 2xx thành công · 3xx chuyển hướng · 4xx lỗi client · 5xx lỗi server.
+- **Non-2xx chưa chắc là bug**: case negative trả đúng mã lỗi theo contract = Pass; 502/503/504 → kiểm tra môi trường trước khi kết luận.
 
 ## 13.5. Các khái niệm API Testing cần nhớ
 
 - **Request** = Method + URL + Headers + Body. **Response** = Status Code + Headers + Body.
 - **Path param** xác định resource (`/users/2`); **Query param** lọc/sắp xếp/phân trang (`?page=1&limit=10`).
 - **Authentication** (bạn là ai → 401) vs **Authorization** (bạn được làm gì → 403).
-- **Bearer Token**: `Authorization: Bearer <token>`; test: không token, token sai, hết hạn, sai chủ sở hữu.
+- **Bearer Token**: `Authorization: Bearer <token>`; test 401: không token, token sai, hết hạn, sai scheme. Dùng token của user khác để xem dữ liệu không phải của mình là test **phân quyền** → 403/404.
+- **Token & session**: access token ngắn hạn, refresh token xin token mới; JWT có `exp`; dùng token cũ sau logout → 401 **nếu requirement yêu cầu thu hồi**.
 - **API Contract** (Swagger/OpenAPI) = requirement của API Testing.
-- **Status 200 chưa chắc Pass** → kiểm tra body, headers, response time, dữ liệu nhạy cảm, database.
+- **Status 200 chưa chắc Pass** → kiểm tra body, schema, headers, response time, dữ liệu nhạy cảm, database.
 - **Input sai phải trả 4xx, không được trả 500.**
-- **Công cụ:** cURL (`-X`, `-H`, `-d`, `-i`), Hoppscotch (biến `<<token>>`, Pre-request Script, Tests), JMeter (Thread Group, HTTP Request, CSV Data Set Config, Assertion, Report) — xem bảng 13.14.
-- **Công thức test một API:** Positive → Negative → Validation (EP/BVA) → Auth (401/403) → Verify DB → Bảo mật dữ liệu trả về.
+- **API chaining**: lưu `token`, `id` từ response trước cho request sau; request đầu chuỗi fail thì các request sau fail theo.
+- **Công cụ:** cURL (`-X`, `-H`, `-d`, `-i`), Hoppscotch (biến `<<token>>`, Pre-request Script, Tests), Postman/Bruno (`{{token}}`), JMeter (Thread Group, HTTP Request, CSV Data Set Config, Assertion, Report) — xem bảng 13.14.
+- **Công thức test một API** (giống Bài 8 §6): Positive → Validation (EP/BVA từng trường) → Auth (401/403) → Không tồn tại/Trùng → Verify DB; response nào cũng kiểm tra không lộ dữ liệu nhạy cảm.
+- **Xử lý lỗi API** (Bài 8 §9): Context → Expected → Reproduce → Request → Response → Khoanh vùng → DB → **Classify** (bug / đúng thiết kế / môi trường / dữ liệu test / requirement chưa rõ) → Evidence → Report → Retest/Regression.
 
 ## 13.6. Các Locator trong Selenium
 
@@ -179,7 +194,12 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 | Thiếu thời gian | Risk-based: smoke → business critical → mới đổi → hay lỗi; báo sớm phần chưa test |
 | TC pass, user vẫn lỗi | Thu thập thông tin → reproduce → tìm khác biệt → log bug → bổ sung test case |
 | API đúng, UI sai | DevTools Network/Console → lỗi frontend → log bug kèm response |
-| UI/API/DB lệch | DB → API → UI; chỗ đầu tiên lệch là nơi có lỗi |
+| Tool chạy được, UI báo lỗi | Console (CORS?) → Network (payload, token, base URL) → Copy as cURL chạy lại: vẫn lỗi → backend/dữ liệu; chạy được → frontend/trình duyệt |
+| UI/API/DB lệch | **Ghi**: request UI gửi → DB → response; **đọc**: DB → API → UI. Chỗ đầu tiên lệch là nơi có lỗi; request UI đã sai → frontend |
+| API lỗi bất kỳ | Context → Expected → Reproduce → Request/Response → Khoanh vùng → DB → Classify → Evidence → Retest |
+| 502/503 hàng loạt | Kiểm tra deploy/health → lỗi môi trường → báo theo quy trình, test Blocked, chạy lại sau |
+| 504 với API ghi | Kiểm tra DB **trước khi** gửi lại (tránh dữ liệu trùng); so ngưỡng thời gian trong requirement |
+| API phụ thuộc lỗi | Gọi thẳng API phụ thuộc → test Blocked; kiểm tra hệ thống báo lỗi thân thiện, không để dữ liệu dở dang |
 | Auto fail, manual pass | Phân tích log/screenshot → script / môi trường / bug thật |
 | Script flaky | Wait, locator, phụ thuộc giữa test, dữ liệu dùng chung |
 | Chức năng mới chưa có TC | Requirement → hỏi → scenario → test case → review → execute |
@@ -238,6 +258,7 @@ wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcome")));
 
 - **ER:** Entity → bảng, Attribute → cột, Relationship → khóa ngoại; n-n cần **bảng trung gian**.
 - **Nhóm lệnh:** DDL (CREATE, ALTER, DROP, TRUNCATE) · DML (INSERT, UPDATE, DELETE) · DQL (SELECT) · DCL (GRANT, REVOKE) · TCL (BEGIN, COMMIT, ROLLBACK).
+- **Transaction:** nhóm câu lệnh thành công hết hoặc không gì cả (ACID). Đặt hàng lỗi giữa chừng → không được có đơn mà kho không trừ (hoặc ngược lại). Thử câu lệnh sửa dữ liệu: `BEGIN` → lệnh → `SELECT` kiểm tra → `ROLLBACK`; SQL client thường **auto-commit**.
 - **Constraints:** PRIMARY KEY, REFERENCES, NOT NULL, UNIQUE, CHECK, DEFAULT.
 - **DELETE** (theo WHERE) · **TRUNCATE** (xóa hết, giữ bảng) · **DROP** (xóa cả bảng).
 - **PostgreSQL:** cổng 5432, tài khoản `postgres`, pgAdmin / psql; `LIKE` phân biệt hoa/thường → `ILIKE`; nối chuỗi `||`; `RETURNING`; tiền dùng `NUMERIC`.
@@ -252,7 +273,7 @@ UPDATE users SET email = 'auto2@test.com' WHERE email = 'auto1@test.com';
 DELETE FROM users WHERE email LIKE 'auto%@test.com';
 ```
 
-## 13.14. cURL, Hoppscotch, JMeter
+## 13.14. cURL, Hoppscotch, Postman, JMeter
 
 ```bash
 curl -i -X POST "https://api.example.com/api/v1/login" -H "Content-Type: application/json" -d '{"email": "an@gmail.com", "password": "Abc@1234"}'
@@ -261,6 +282,7 @@ curl -b "sessionId=abc123" "https://api.example.com/api/v1/profile"     # gửi 
 
 - **Cookie:** server gửi `Set-Cookie`, client gửi lại `Cookie`; thuộc tính HttpOnly, Secure, Expires, SameSite.
 - **Hoppscotch:** biến `<<token>>`; Pre-request Script chạy trước, Tests chạy sau; `pw.test`, `pw.expect(pw.response.status).toBe(200)`, `pw.env.set("token", pw.response.body.token)`.
+- **Postman:** biến `{{token}}`; `pm.test`, `pm.response.to.have.status(200)`, `pm.environment.set("token", pm.response.json().token)`; Console xem request thật đã gửi; Newman chạy trong CI. **Bruno:** `{{token}}`, collection là file `.bru` trong Git, CLI `bru run`.
 - **JMeter:** Thread Group → HTTP Request; Header / Cookie Manager; CSV Data Set Config (`${email}`); JSON Extractor (`$.token`); Response / JSON Assertion (case 4xx: tick Ignore Status); View Results Tree, Summary Report; `jmeter -n -t plan.jmx -l results.jtl -e -o report/`.
 
 ## 13.15. Git

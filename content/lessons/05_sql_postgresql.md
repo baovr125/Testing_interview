@@ -60,6 +60,8 @@ FK đảm bảo **toàn vẹn tham chiếu** (không tạo đơn hàng cho user 
 
 Kiểu và độ dài cột là nguồn để thiết kế test case biên: `VARCHAR(50)` → test 50 và 51 ký tự.
 
+**Múi giờ:** `TIMESTAMP` lưu ngày giờ **không** kèm múi giờ; `TIMESTAMPTZ` quy về UTC khi lưu và hiển thị theo múi giờ của phiên kết nối (`SHOW timezone;`). Server lưu UTC mà UI không đổi sang giờ Việt Nam (UTC+7) → lệch **7 giờ**; đơn đặt lúc 06:30 sáng giờ Việt Nam là 23:30 **ngày hôm trước** theo UTC → báo cáo theo ngày có thể sai. Khi so sánh UI, API và DB, ghi rõ mỗi nơi đang dùng múi giờ nào.
+
 ## 4. Các nhóm lệnh SQL
 
 | Nhóm | Lệnh | Tác động |
@@ -139,6 +141,32 @@ DELETE FROM users WHERE email LIKE 'auto%@test.com';
 
 - UPDATE/DELETE **luôn có WHERE**; chạy SELECT với cùng điều kiện trước.
 - Chỉ sửa dữ liệu trên môi trường test khi được phép; không thao tác trên production; không DROP/TRUNCATE trên database dùng chung.
+
+### Transaction và Rollback
+
+- **Transaction**: gom nhiều câu lệnh thành **một đơn vị** — thành công hết (`COMMIT`) hoặc không có gì thay đổi (`ROLLBACK`).
+- Ví dụ đặt hàng: tạo đơn và trừ tồn kho nằm trong cùng một transaction. Lỗi ở bước trừ kho → rollback → **không** còn đơn đã tạo mà kho chưa trừ.
+- **ACID** (nhớ ý chính): Atomicity — tất cả hoặc không gì cả · Consistency — dữ liệu luôn thỏa constraint · Isolation — transaction chạy đồng thời không thấy dữ liệu dở dang của nhau · Durability — đã COMMIT thì không mất.
+- PostgreSQL mặc định mức cô lập **READ COMMITTED**: mỗi câu lệnh chỉ thấy dữ liệu đã commit.
+
+```sql
+BEGIN;
+INSERT INTO orders (user_id, product_id, quantity, total_amount) VALUES (1, 2, 1, 15000000);
+UPDATE products SET stock = stock - 1 WHERE id = 2;
+COMMIT;        -- câu nào lỗi thì ROLLBACK: cả hai thay đổi bị hủy
+```
+
+**Thử câu lệnh sửa dữ liệu an toàn:**
+
+```sql
+BEGIN;
+UPDATE products SET stock = 0 WHERE id = 5;
+SELECT id, stock FROM products WHERE id = 5;   -- xem kết quả
+ROLLBACK;                                      -- hoàn tác; muốn giữ thì COMMIT
+```
+
+- pgAdmin, DBeaver, psql mặc định **auto-commit**: mỗi câu lệnh tự commit ngay → chưa `BEGIN` thì không ROLLBACK được.
+- Tester dùng kiến thức này để: kiểm tra case lỗi không để lại **dữ liệu dở dang**; hiểu vì sao phiên khác chưa thấy dữ liệu (transaction chưa commit); thử dữ liệu an toàn trên môi trường test.
 
 ## 7. Database mẫu cho các ví dụ query
 
@@ -273,7 +301,8 @@ SELECT id, full_name FROM users WHERE id IN (SELECT user_id FROM orders);       
 | Sau thao tác UI | Xác định bảng/cột → (ghi dữ liệu trước) → thao tác → query theo id/email → so từng field với input và business rule → kiểm tra bảng liên quan |
 | **Tạo mới** | Đúng **1** bản ghi, dữ liệu khớp input, giá trị mặc định đúng (status, created_at), password đã hash, double-click không tạo trùng |
 | **Cập nhật** | So sánh trước – sau: trường sửa đã đổi, trường khác giữ nguyên, `updated_at` thay đổi, không ảnh hưởng bản ghi khác |
-| **Xóa** | Hard delete: không còn bản ghi · Soft delete: còn bản ghi, cờ `is_deleted = true` / `status = 'DELETED'`; dữ liệu liên quan xử lý đúng requirement |
+| **Xóa** | Hard delete: không còn bản ghi · Soft delete: còn bản ghi, cờ `is_deleted = true` / `status = 'DELETED'`; dữ liệu liên quan xử lý đúng requirement. DELETE trả 204 mà bản ghi vẫn còn → xem cờ soft delete trước khi kết luận bug; GET qua API phải trả 404 |
+| **Dữ liệu dở dang** | Thao tác lỗi giữa chừng (API trả 4xx/5xx, timeout) → không có đơn mới, kho không bị trừ, bảng liên quan không có bản ghi nửa vời (transaction đã rollback) |
 | **Giữa các bảng** | Bản ghi "mồ côi" bằng `LEFT JOIN … WHERE bảng_cha.id IS NULL`; tồn kho giảm đúng sau khi đặt hàng |
 | **Toàn vẹn dữ liệu** | PK không trùng, FK hợp lệ, trường bắt buộc không NULL/rỗng, UNIQUE không trùng, giá trị trong phạm vi (`price > 0`, `stock >= 0`, status hợp lệ) |
 | **API vs Database** | Gọi API → query cùng id → so từng field (chú ý `fullName` ↔ `full_name`, định dạng ngày, múi giờ) → API không trả password |
@@ -288,6 +317,30 @@ SELECT * FROM products WHERE price <= 0 OR stock < 0;
 SELECT * FROM orders WHERE status NOT IN ('PENDING', 'COMPLETED', 'CANCELLED');
 ```
 
+### Mẫu SQL trước / sau khi gọi API
+
+Ví dụ: An (user 1) đặt 2 Phone X; requirement trừ kho ngay khi tạo đơn.
+
+```sql
+-- 1. TRƯỚC: ghi lại trạng thái
+SELECT stock FROM products WHERE id = 2;                -- 5
+SELECT COUNT(*) FROM orders WHERE user_id = 1;           -- 2
+
+-- 2. Gọi API: POST /api/v1/orders  {"productId": 2, "quantity": 2}  → 201, id = 105
+
+-- 3. SAU: so với trước
+SELECT user_id, product_id, quantity, total_amount, status FROM orders WHERE id = 105;
+-- Expected: 1 | 2 | 2 | 30000000 | PENDING   (total_amount = 2 × 15.000.000)
+SELECT stock FROM products WHERE id = 2;                -- Expected: 3 (5 − 2)
+SELECT COUNT(*) FROM orders WHERE user_id = 1;           -- Expected: 3 (thêm đúng 1 đơn)
+
+-- 4. Case lỗi: quantity = 10 (lớn hơn tồn kho) → 4xx; chạy lại bước 3: không có đơn mới, stock vẫn 5
+```
+
+- Query **đúng database của môi trường** đang test.
+- API xử lý bất đồng bộ (202, job) → chờ theo thiết kế rồi mới query lại.
+- Ghi kết quả SQL trước/sau vào bug report làm evidence.
+
 ## Ghi nhớ nhanh
 - ER: Entity → bảng, Attribute → cột, Relationship → FK; n-n cần bảng trung gian.
 - DDL = cấu trúc (CREATE, ALTER, DROP, TRUNCATE) · DML = dữ liệu (INSERT, UPDATE, DELETE).
@@ -295,3 +348,5 @@ SELECT * FROM orders WHERE status NOT IN ('PENDING', 'COMPLETED', 'CANCELLED');
 - DELETE (dòng, có WHERE) · TRUNCATE (hết dữ liệu) · DROP (cả bảng).
 - PostgreSQL: cổng 5432, user `postgres`, pgAdmin/psql, `ILIKE`, `||`, `RETURNING`, tiền dùng `NUMERIC`.
 - WHERE lọc dòng trước nhóm, HAVING lọc nhóm. INNER = khớp cả hai; LEFT = toàn bộ trái.
+- Transaction: `BEGIN` → lệnh → `COMMIT` / `ROLLBACK`; tất cả hoặc không gì cả; SQL client thường auto-commit. Case lỗi không được để lại dữ liệu dở dang.
+- Verify API: SQL **trước** → gọi API → SQL **sau** → so sánh; đúng DB của môi trường. `TIMESTAMPTZ` lưu UTC → lệch 7 giờ là dấu hiệu quên đổi múi giờ.
